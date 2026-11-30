@@ -1,0 +1,7 @@
+{
+  "overall": "Definitions help: 51% without an ontology, 66% with definitions (v1). Adding rules (v2) adds nothing on top, at 65%.",
+  "type": "The gain is concentrated in category questions (56% → 97%): the definitions explain our own category words. The ontology does not help with location chains, and long set answers fail in every version. On missing-fact questions the model correctly says \"can't tell\" 92% of the time without an ontology and 100% with one, so the ontology does not make it overconfident.",
+  "difficulty": "Easy tasks are solved with any ontology (75% → 100%). On hard tasks the ontology lifts the score from 29% to 50%, but medium and hard both stay at or below 50%: long chains among many distractors still defeat the model.",
+  "format": "Plain English works best. In Turtle or JSON, the model often fails to apply the category tree and answers \"can't tell\" instead (category questions: 97% in English vs 75% Turtle and 67% JSON for v1).",
+  "names": "No sign of memorised London geography: without an ontology, real names and anonymised IDs score the same (51%). With an ontology, IDs cost 3–8 points, mostly on category questions, where a real name such as \"Amazon Locker\" hints at the category."
+}

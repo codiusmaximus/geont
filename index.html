@@ -177,6 +177,17 @@
     table.compare td:first-child, table.compare th:first-child { text-align: left; }
     table.compare .up { color: #2f6b4f; } table.compare .down { color: #9f2d2d; }
     table.compare .group { border-left: 1px solid var(--line); padding-left: 10px; }
+    .howto { max-width: 78ch; background: white; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin: 4px 0 8px; }
+    .howto p { margin: 0 0 10px; }
+    .steps { display: flex; flex-wrap: wrap; gap: 6px 16px; font: 12px/1.4 var(--mono); }
+    .step { border-top: 1px solid var(--line); margin-top: 26px; padding-top: 4px; scroll-margin-top: 12px; }
+    .step h3 { display: flex; align-items: center; gap: 10px; font-size: 16px; margin: 14px 0 8px; }
+    .step .num { font: 600 12px/1 var(--mono); width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: white; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+    .takeaway { max-width: 78ch; border-left: 3px solid var(--ink); padding: 4px 0 4px 12px; margin: 10px 0 14px; }
+    .takeaway .label { display: block; font: 11px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+    table.metrics.types { max-width: 900px; margin: 6px 0; }
+    table.metrics.types td:not(:first-child) { white-space: nowrap; }
+    details { margin: 8px 0; } summary { cursor: pointer; color: var(--muted); font: 12px var(--mono); }
     @media (max-width: 800px) {
       .split, #map-view { grid-template-columns: 1fr; }
       .chips { display: none; }
@@ -573,10 +584,27 @@ ${INSTRUCTION}</div>
     }
 
     const FORMAT_LABEL = { en: "English", ttl: "Turtle", json: "JSON" };
-    const TYPE_LABEL = {
-      spatial_inference: "spatial", category_inference: "category",
-      combined_filter: "combined filter", not_determinable: "abstain",
+    // short: chart axis; name and help: tables and captions.
+    const TYPES = {
+      category_inference: { short: "category", name: "Category membership", help: "Is a place a member of a broad category? Needs the category tree." },
+      spatial_inference: { short: "find region", name: "Find the region", help: "Which region at a given level contains a place? Needs a chain of 2–4 \"within\" links." },
+      combined_filter: { short: "list places", name: "List places of a type in a region", help: "Needs both the location chain and the category tree, for up to 12 places at once." },
+      not_determinable: { short: "can't tell", name: "Missing fact: should answer \"can't tell\"", help: "One link of the chain was removed. Guessing a region is wrong; the only correct answer is CANNOT_DETERMINE. This is the overconfidence test." },
     };
+    const TYPE_LABEL = Object.fromEntries(Object.entries(TYPES).map(([key, value]) => [key, value.name]));
+    const PRESET_HELP = {
+      easy: "2-step chain, no distractors, facts in order",
+      medium: "3-step chain, 25 distractors, shuffled",
+      hard: "4-step chain, 100 distractors, shuffled",
+    };
+    const STEPS = [
+      ["m-overall", "Does the ontology help?"],
+      ["m-type", "Where does it help?"],
+      ["m-difficulty", "When does it help?"],
+      ["m-format", "Does the format matter?"],
+      ["m-names", "Is the model using what it knows?"],
+      ["m-tasks", "Each task"],
+    ];
     const pct = (value) => `${Math.round(value * 100)}%`;
     const spread = (cell) => cell ? `${pct(cell.mean)} <span class="muted">(${pct(cell.min)}–${pct(cell.max)})</span>` : "–";
 
@@ -586,25 +614,66 @@ ${INSTRUCTION}</div>
 
     async function loadMetrics() {
       const response = await fetch("explore/data/results.json?t=" + Date.now());
-      if (response.ok) return renderResults(await response.json());
-      return loadSingleRunMetrics();
+      if (!response.ok) return loadSingleRunMetrics();
+      const notesResponse = await fetch("explore/data/results-notes.json?t=" + Date.now());
+      const notes = notesResponse.ok ? await notesResponse.json() : {};
+      return renderResults(await response.json(), notes);
     }
 
-    function renderResults(data) {
+    function renderResults(data, notes) {
       const body = document.getElementById("metrics-body");
       const chart = document.getElementById("metrics-chart");
-      body.innerHTML = `<span class="pill">Pilot</span> ${escapeText(data.model)}, ${escapeText(data.when)}. ${data.n_tasks} tasks × ${data.n_runs} runs at temperature ${data.temperature}, with real and anonymised names. ${data.calls.toLocaleString()} calls, ${data.tokens.toLocaleString()} tokens. Bars show the mean over runs; whiskers span the lowest and highest run. <a href="#experiment" data-goto="experiment">How we got here</a>.`;
+      body.innerHTML = `<span class="pill">Pilot</span> ${escapeText(data.model)}, ${escapeText(data.when)}. ${data.n_tasks} tasks × ${data.n_runs} runs at temperature ${data.temperature}, with real and anonymised names. ${data.calls.toLocaleString()} calls. <a href="#experiment" data-goto="experiment">How we got here</a>.`;
       const versions = data.versions;
       const formats = data.formats;
       const conditions = formats.flatMap((format) => versions.map((version) => [version, format]))
         .filter(([version, format]) => findCell(data.overall, version, format, "real"));
       const condLabel = ([version, format]) => `${version} ${FORMAT_LABEL[format]}`;
+      const typeInfo = (type) => TYPES[type] || { short: type, name: type, help: "" };
+      const note = (key) => notes[key] ? `<p class="takeaway"><span class="label">What this shows</span>${escapeText(notes[key])}</p>` : "";
+      const step = (index, title, content) =>
+        `<div class="step" id="${STEPS[index][0]}"><h3><span class="num">${index + 1}</span>${escapeText(title)}</h3>${content}</div>`;
+      const english = (cells) => Object.fromEntries(versions.map((version) => [version, findCell(cells, version, "en", "real")]));
+      const versionCells = (cells) => versions.map((version) => `<td>${spread(findCell(cells, version, "en", "real"))}</td>`).join("");
+      const versionHead = versions.map((version) => `<th>${version}</th>`).join("");
+      const n = (findCell(data.overall, versions[0], "en", "real") || {}).n;
+      const typeOrder = Object.keys(TYPES);
+      data.by_type = [...data.by_type].sort((a, b) => typeOrder.indexOf(a.type) - typeOrder.indexOf(b.type));
+
+      const howTo = `<div class="howto">
+        <p><b>How to read this.</b> A task is one question plus the facts it may use. A score is the share of tasks answered exactly right, averaged over ${data.n_runs} runs; the red whisker spans the lowest and highest run. <b>v0</b> gets the facts only, <b>v1</b> adds definitions (region levels, relations, category tree), <b>v2</b> adds rules. Steps 1–3 use English prompts and real place names.</p>
+        <div class="steps">${STEPS.map(([id, title], index) => `<button type="button" class="link" data-scroll="${id}">${index + 1}. ${escapeText(title)}</button>`).join("")}</div>
+      </div>`;
+
+      const s1 = step(0, "Does the ontology help?",
+        rangeChart([{ label: "all tasks", cells: english(data.overall) }], versions, `All ${n} tasks, English, real names.`) + note("overall"));
+
+      const typeRows = data.by_type.map((group) => {
+        const info = typeInfo(group.type);
+        const example = data.tasks.find((task) => task.type === group.type);
+        return `<tr><td><b>${escapeText(info.name)}</b><div class="muted">${escapeText(info.help)}</div>${example ? `<div class="muted">e.g. “${escapeText(example.question)}”</div>` : ""}</td>${versionCells(group.cells)}</tr>`;
+      }).join("");
+      const typeN = ((data.by_type[0] || {}).cells || [])[0];
+      const s2 = step(1, "Where does it help? By kind of question",
+        rangeChart(data.by_type.map((group) => ({ label: typeInfo(group.type).short, cells: english(group.cells) })), versions, `English, real names. Each bar is ${typeN ? typeN.n : "?"} tasks.`)
+        + `<table class="metrics types"><tr><th>Kind of question</th>${versionHead}</tr>${typeRows}</table>` + note("type"));
+
+      const presetRows = data.by_preset.map((group) => `<tr><td><b>${group.preset}</b><div class="muted">${escapeText(PRESET_HELP[group.preset] || "")}</div></td>${versionCells(group.cells)}</tr>`).join("");
+      const s3 = step(2, "When does it help? By difficulty",
+        rangeChart(data.by_preset.map((group) => ({ label: group.preset, cells: english(group.cells) })), versions, `English, real names. Each bar is ${(findCell((data.by_preset[0] || {}).cells, versions[0], "en", "real") || {}).n} tasks, an equal share of each kind.`)
+        + `<table class="metrics types"><tr><th>Difficulty</th>${versionHead}</tr>${presetRows}</table>` + note("difficulty"));
 
       const formatGroups = formats.map((format) => ({
         label: FORMAT_LABEL[format],
         cells: Object.fromEntries(versions.map((version) => [version, findCell(data.overall, version, format, "real")])),
       }));
-      const n = (findCell(data.overall, versions[0], "en", "real") || {}).n;
+      const detailHead = `<tr><th>Kind of question</th>${conditions.map((cond) => `<th>${condLabel(cond)}</th>`).join("")}</tr>`;
+      const detailRows = data.by_type.map((group) => `<tr><td>${escapeText(typeInfo(group.type).name)}</td>${conditions.map((cond) => `<td>${spread(findCell(group.cells, cond[0], cond[1], "real"))}</td>`).join("")}</tr>`).join("");
+      const s4 = step(3, "Does the format of the ontology matter?",
+        `<p class="muted">The same ontology written as plain English, Turtle (RDF) or JSON. The facts are English sentences in every format. v0 has no ontology, so it appears only under English.</p>`
+        + rangeChart(formatGroups, versions, `All ${n} tasks, real names.`)
+        + note("format")
+        + `<details><summary>Detail: every kind of question in every format</summary><table class="metrics compare">${detailHead}${detailRows}</table></details>`);
 
       const splitHead = `<tr><th>Condition</th><th>Real names</th><th>Anonymised</th><th>Real − anon</th></tr>`;
       const splitRows = conditions.map((cond) => {
@@ -613,45 +682,39 @@ ${INSTRUCTION}</div>
         const diff = real && anon ? Math.round((real.mean - anon.mean) * 100) : null;
         return `<tr><td>${condLabel(cond)}</td><td>${spread(real)}</td><td>${spread(anon)}</td><td>${diff === null ? "–" : (diff > 0 ? "+" : "") + diff + " pts"}</td></tr>`;
       }).join("");
+      const s5 = step(4, "Is the model using what it already knows about London?",
+        `<p class="muted">Every task is also asked with names replaced by IDs (F001, U001). If the model relied on its own knowledge of London, real names would score clearly higher.</p>`
+        + `<table class="metrics compare">${splitHead}${splitRows}</table>` + note("names"));
 
-      const groupBy = (list, key, label) => list.map((group) => ({
-        label: label(group[key]),
-        cells: Object.fromEntries(versions.map((version) => [version, findCell(group.cells, version, "en", "real")])),
-      }));
-      const tableBy = (list, key, label) => {
-        const head = `<tr><th></th>${conditions.map((cond) => `<th>${condLabel(cond)}</th>`).join("")}</tr>`;
-        const rows = list.map((group) => `<tr><td>${escapeText(label(group[key]))}</td>${conditions.map((cond) => `<td>${spread(findCell(group.cells, cond[0], cond[1], "real"))}</td>`).join("")}</tr>`).join("");
-        return `<table class="metrics compare">${head}${rows}</table>`;
-      };
-      const typeLabel = (type) => TYPE_LABEL[type] || type;
-      const typeN = ((data.by_type[0] || {}).cells || [])[0];
-
-      const taskHead = `<tr><th>Question</th><th>Gold</th>${versions.map((version) => `<th>${version}</th>`).join("")}</tr>`;
+      const typeOptions = `<option value="">All kinds of question</option>` + data.by_type.map((group) => `<option value="${group.type}">${escapeText(typeInfo(group.type).name)}</option>`).join("");
+      const taskHead = `<tr><th>Question</th><th>Gold</th>${versionHead}</tr>`;
       const taskRows = data.tasks.map((task) => {
         const cells = task.cells.map((cell) => {
           const miss = cell.correct < cell.runs ? "miss" : "";
           const answers = [...new Set(cell.answers)].join(" | ");
           return `<td class="${miss}" title="${escapeText(cell.answers.join("\n"))}">${cell.correct}/${cell.runs}<div class="muted">${escapeText(answers)}</div></td>`;
         }).join("");
-        return `<tr><td><button type="button" class="link" data-task="${task.task_id}">${escapeText(task.question)}</button><div class="muted">${escapeText(typeLabel(task.type))} · ${task.preset}</div></td><td>${escapeText(task.gold)}</td>${cells}</tr>`;
+        return `<tr data-type="${task.type}"><td><button type="button" class="link" data-task="${task.task_id}">${escapeText(task.question)}</button><div class="muted">${escapeText(typeInfo(task.type).name)} · ${task.preset}</div></td><td>${escapeText(task.gold)}</td>${cells}</tr>`;
       }).join("");
+      const s6 = step(5, "Each task",
+        `<p class="muted">English, real names. How many of the ${data.n_runs} runs were right, with the distinct answers given. Click a question to see its full prompt.</p>
+        <div class="filters"><select id="metrics-type">${typeOptions}</select></div>
+        <table class="metrics" id="metrics-tasks">${taskHead}${taskRows}</table>`);
 
-      chart.innerHTML = `
-        <h3>Ontology version and format</h3>
-        ${rangeChart(formatGroups, versions, `Real names. Each bar is ${n} tasks, averaged over ${data.n_runs} runs. v0 has no ontology, so it has no Turtle or JSON form.`)}
-        <h3>Real vs anonymised names</h3>
-        <p class="muted">If the model used what it knows about London, real names would score higher than F001 / U001.</p>
-        <table class="metrics compare">${splitHead}${splitRows}</table>
-        <h3>By task type</h3>
-        ${rangeChart(groupBy(data.by_type, "type", typeLabel), versions, `English, real names. Each bar is ${typeN ? typeN.n : "?"} tasks.`)}
-        ${tableBy(data.by_type, "type", typeLabel)}
-        <h3>By difficulty</h3>
-        ${rangeChart(groupBy(data.by_preset, "preset", (preset) => preset), versions, "English, real names.")}
-        ${tableBy(data.by_preset, "preset", (preset) => preset)}
-        <h3>Each task</h3>
-        <p class="muted">English, real names. Correct in how many of the ${data.n_runs} runs, with the distinct answers given. Click a question to see its prompt.</p>
-        <table class="metrics">${taskHead}${taskRows}</table>`;
+      chart.innerHTML = howTo + s1 + s2 + s3 + s4 + s5 + s6;
     }
+
+    document.getElementById("metrics-chart").addEventListener("change", (event) => {
+      if (event.target.id !== "metrics-type") return;
+      const wanted = event.target.value;
+      document.querySelectorAll("#metrics-tasks tr[data-type]").forEach((row) => {
+        row.hidden = Boolean(wanted) && row.dataset.type !== wanted;
+      });
+    });
+    document.getElementById("metrics-chart").addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-scroll]");
+      if (button) document.getElementById(button.dataset.scroll).scrollIntoView({ behavior: "smooth", block: "start" });
+    });
 
     function rangeChart(groups, ids, caption) {
       if (!groups.length) return "";
@@ -702,7 +765,7 @@ ${INSTRUCTION}</div>
       const versions = summary.versions;
       const difficulty = (summary.by_preset || []).map((group) => countGroup(group.preset, group.versions));
       const byType = (summary.by_type || []).map((group) => countGroup(
-        group.type.replace("_inference", "").replace("_filter", "").replace("not_determinable", "abstain"),
+        group.type.replace("_inference", "").replace("_filter", "").replace("not_determinable", "can't tell"),
         group.versions,
       ));
       const typeHead = `<tr><th>Type</th>${versions.map((version) => `<th>${version}</th>`).join("")}</tr>`;
@@ -948,7 +1011,7 @@ Respond with JSON only: {"answer": <bool | string | list of names | "CANNOT_DETE
       if (runs.length < 2) return "";
       const [before, after] = runs;
       const versions = after.summary.versions;
-      const label = (type) => type.replace("_inference", "").replace("_filter", " filter").replace("not_determinable", "abstain (not determinable)");
+      const label = (type) => type.replace("_inference", "").replace("_filter", " filter").replace("not_determinable", "missing fact (should say can't tell)");
       const cell = (a, b) => {
         const delta = b - a;
         const cls = delta > 0 ? "up" : delta < 0 ? "down" : "";
