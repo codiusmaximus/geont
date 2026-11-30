@@ -1,8 +1,8 @@
 Ground truth validation: PASS
 Regions: NUTS0=1, NUTS1=1, NUTS2=5, NUTS3=21, MUNI=33 (total 61)
 Places: 300
-  Clinic: 14
-  ConvenienceStore: 36
+  Clinic: 7
+  ConvenienceStore: 43
   Hospital: 25
   ParcelLocker: 25
   ParcelShop: 25

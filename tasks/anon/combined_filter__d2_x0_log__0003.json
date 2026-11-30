@@ -14,32 +14,62 @@
     "is_a_inheritance"
   ],
   "anonymised": true,
-  "question": "Which Mobility places are within U012?",
+  "question": "Which Healthcare places are within U028?",
   "facts": [
+    [
+      "P0015",
+      "within",
+      "E09000018"
+    ],
+    [
+      "E09000018",
+      "within",
+      "UKI75"
+    ],
+    [
+      "P0015",
+      "is_a",
+      "Hospital"
+    ],
     [
       "P0182",
       "within",
-      "E09000025"
+      "E09000027"
     ],
     [
-      "E09000025",
+      "E09000027",
       "within",
-      "UKI41"
+      "UKI75"
     ],
     [
       "P0182",
       "is_a",
-      "TrainStation"
+      "Pharmacy"
     ],
     [
-      "E09000025",
+      "P0295",
+      "within",
+      "E09000018"
+    ],
+    [
+      "P0295",
+      "is_a",
+      "Hospital"
+    ],
+    [
+      "E09000018",
       "is_a",
       "Municipality"
     ],
     [
-      "UKI41",
+      "UKI75",
       "is_a",
       "NUTS3"
+    ],
+    [
+      "E09000027",
+      "is_a",
+      "Municipality"
     ]
   ],
   "proof_facts": [
@@ -47,11 +77,19 @@
     1,
     2,
     3,
-    4
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
   ],
   "answer_type": "set",
   "answer": [
-    "P0182"
+    "P0015",
+    "P0182",
+    "P0295"
   ],
   "seed": 42
 }

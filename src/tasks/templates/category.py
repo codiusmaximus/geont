@@ -5,11 +5,14 @@ from src.tasks.templates.common import ARTICLE, answer_with, pick_place, tops
 from src.tasks.world import World, category_of
 
 
-def anchor(world: World, rng) -> dict:
+def anchor(world: World, rng, truth: bool | None = None) -> dict:
+    """``truth`` fixes whether the asked category is the place's own; None draws it."""
     place = pick_place(world, rng)
     true_top = category_of(place["subcategory"])
     others = [top for top in tops() if top != true_top]
-    asked = true_top if rng.randrange(2) == 0 else rng.choice(others)
+    if truth is None:
+        truth = rng.randrange(2) == 0
+    asked = true_top if truth else rng.choice(others)
     return {"place": place, "asked": asked}
 
 

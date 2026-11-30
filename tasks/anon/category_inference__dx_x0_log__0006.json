@@ -1,6 +1,6 @@
 {
-  "task_id": "category_inference__dx_x0_log__0001",
-  "base_id": "category_inference__0001",
+  "task_id": "category_inference__dx_x0_log__0006",
+  "base_id": "category_inference__0006",
   "type": "category_inference",
   "preset": "easy",
   "dials": {
@@ -12,19 +12,19 @@
   "rule_tags": [
     "is_a_inheritance"
   ],
-  "anonymised": false,
-  "question": "Is Gidea Park railway station an Education place?",
+  "anonymised": true,
+  "question": "Is F013 a Retail place?",
   "facts": [
     [
-      "P0141",
+      "P0013",
       "is_a",
-      "TrainStation"
+      "ConvenienceStore"
     ]
   ],
   "proof_facts": [
     0
   ],
   "answer_type": "bool",
-  "answer": false,
+  "answer": true,
   "seed": 42
 }

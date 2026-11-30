@@ -18,13 +18,13 @@
     [
       "P0167",
       "is_a",
-      "ParcelLocker"
+      "PetrolStation"
     ]
   ],
   "proof_facts": [
     0
   ],
   "answer_type": "bool",
-  "answer": false,
+  "answer": true,
   "seed": 42
 }

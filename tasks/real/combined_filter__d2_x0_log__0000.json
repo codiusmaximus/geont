@@ -14,82 +14,42 @@
     "is_a_inheritance"
   ],
   "anonymised": false,
-  "question": "Which Retail places are within Harrow and Hillingdon?",
+  "question": "Which Mobility places are within Bromley?",
   "facts": [
     [
-      "P0028",
+      "P0159",
       "within",
-      "E09000015"
+      "E09000006"
     ],
     [
-      "E09000015",
+      "E09000006",
       "within",
-      "UKI74"
+      "UKI61"
     ],
     [
-      "P0028",
+      "P0159",
       "is_a",
-      "Supermarket"
-    ],
-    [
-      "P0145",
-      "within",
-      "E09000017"
-    ],
-    [
-      "E09000017",
-      "within",
-      "UKI74"
-    ],
-    [
-      "P0145",
-      "is_a",
-      "Supermarket"
-    ],
-    [
-      "P0150",
-      "within",
-      "E09000015"
-    ],
-    [
-      "P0150",
-      "is_a",
-      "ConvenienceStore"
+      "PetrolStation"
     ],
     [
       "P0234",
       "within",
-      "E09000017"
+      "E09000006"
     ],
     [
       "P0234",
       "is_a",
-      "Supermarket"
+      "PetrolStation"
     ],
     [
-      "P0259",
-      "within",
-      "E09000017"
-    ],
-    [
-      "P0259",
-      "is_a",
-      "Supermarket"
-    ],
-    [
-      "E09000015",
+      "E09000006",
       "is_a",
       "Municipality"
     ],
     [
-      "UKI74",
+      "UKI61",
       "is_a",
       "NUTS3"
-    ],
-    [
-      "E09000017",
-      "is_a",
-      "Municipality"
     ]
   ],
   "proof_facts": [
@@ -99,23 +59,12 @@
     3,
     4,
     5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14
+    6
   ],
   "answer_type": "set",
   "answer": [
-    "P0028",
-    "P0145",
-    "P0150",
-    "P0234",
-    "P0259"
+    "P0159",
+    "P0234"
   ],
   "seed": 42
 }

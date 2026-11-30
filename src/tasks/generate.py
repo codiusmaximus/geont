@@ -47,33 +47,45 @@ def build_tasks(config: dict | None = None) -> tuple[list[dict], dict]:
     count = int(config["tasks"].get("base_tasks_per_type", config["tasks"].get("per_type_per_difficulty", 4)))
     context_mode = config["tasks"].get("context_mode", "crafted")
     tasks = []
+    distinct = set(config["tasks"].get("distinct_per_preset", []))
     for task_type in config["tasks"]["types"]:
         builder = BUILDERS[task_type]
-        for index in range(count):
+        # Most types reuse one base question across the presets, so the presets
+        # differ only in their dials. A type in distinct_per_preset has no depth
+        # to vary, so each preset gets its own base questions instead.
+        plan = [
+            (index * len(presets) + offset if task_type in distinct else index, preset, dials)
+            for index in range(count)
+            for offset, (preset, dials) in enumerate(presets.items())
+        ]
+        for index, preset, dials in plan:
             base_rng = random.Random(f"{seed}:{task_type}:{index}")
-            base = builder.anchor(world, base_rng)
+            if task_type in distinct:
+                # half true, half false, so always answering one way scores 50%
+                base = builder.anchor(world, base_rng, truth=index % 2 == 0)
+            else:
+                base = builder.anchor(world, base_rng)
             base_id = f"{task_type}__{index:04d}"
-            for preset, dials in presets.items():
-                variant_rng = random.Random(f"{seed}:{task_type}:{index}:{preset}")
-                draft = builder.materialise(world, base, dict(dials), variant_rng)
-                task_id = f"{task_type}__{_token(draft['dials'])}__{index:04d}"
-                for anonymised in (False, True):
-                    tasks.append({
-                        "task_id": task_id,
-                        "base_id": base_id,
-                        "type": draft["type"],
-                        "preset": preset,
-                        "dials": draft["dials"],
-                        "context_mode": context_mode,
-                        "rule_tags": draft["rule_tags"],
-                        "anonymised": anonymised,
-                        "question": render(draft["question_template"], draft["slots"], anonymised, world),
-                        "facts": draft["facts"],
-                        "proof_facts": draft["proof_facts"],
-                        "answer_type": draft["answer_type"],
-                        "answer": draft["answer"],
-                        "seed": seed,
-                    })
+            variant_rng = random.Random(f"{seed}:{task_type}:{index}:{preset}")
+            draft = builder.materialise(world, base, dict(dials), variant_rng)
+            task_id = f"{task_type}__{_token(draft['dials'])}__{index:04d}"
+            for anonymised in (False, True):
+                tasks.append({
+                    "task_id": task_id,
+                    "base_id": base_id,
+                    "type": draft["type"],
+                    "preset": preset,
+                    "dials": draft["dials"],
+                    "context_mode": context_mode,
+                    "rule_tags": draft["rule_tags"],
+                    "anonymised": anonymised,
+                    "question": render(draft["question_template"], draft["slots"], anonymised, world),
+                    "facts": draft["facts"],
+                    "proof_facts": draft["proof_facts"],
+                    "answer_type": draft["answer_type"],
+                    "answer": draft["answer"],
+                    "seed": seed,
+                })
     return tasks, world.entities
 
 

@@ -13,18 +13,18 @@
     "is_a_inheritance"
   ],
   "anonymised": true,
-  "question": "Is F077 a ParcelServices place?",
+  "question": "Is F077 an Education place?",
   "facts": [
     [
       "P0077",
       "is_a",
-      "PostOffice"
+      "ParcelShop"
     ]
   ],
   "proof_facts": [
     0
   ],
   "answer_type": "bool",
-  "answer": true,
+  "answer": false,
   "seed": 42
 }

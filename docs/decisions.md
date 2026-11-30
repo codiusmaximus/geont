@@ -32,3 +32,11 @@ Two limits of this study area:
 - Every top-level category has more than 12 places in Greater London, and a set answer may not be longer than 12. A combined-filter task whose preset asks for depth 4 is generated at the deepest depth that still has 1–12 places. In this build that is depth 3.
 
 Layout (`shuffled` vs `grouped`) and the neighbourhood context are specified and not generated. The one-dial-at-a-time sweep is not generated either. `make tasks` writes the three presets only.
+
+## 2026-11-30 — Fixes after the first run
+
+- **Region levels are facts.** Every region named in a task carries `X is_a NUTS3` (or `Municipality`, …). The reasoner reads levels only from facts, so the answer key cannot use anything the model does not see. Level facts for regions that only a distractor names are not counted against the distractor dial.
+- **Names are distinct.** A borough that shares its NUTS3 region's name takes its official name (London Borough of Barnet, City of Westminster). Repeated place names are numbered in id order (Lidl #1, Lidl #2).
+- **One instruction for every version.** Use only the facts for locations and links, but general understanding of type words is allowed. Only the ontology block differs between v0, v1 and v2.
+- **Junk rows dropped.** `subcategory_exclude` in the category map removes clinic adverts (COVID test listings, slimming, homeopathy, pharmacy-run clinics, non-Latin listings), university sub-units (departments, centres, the training corps) and a hospital delivery bay. Clinic falls from 14 to 7 places, and the sampler fills the gap from other categories. The redraw keeps 196 of the previous 300 places, so this task set is not the one used in attempts 1 and 2.
+- **Category questions are distinct per preset.** A category question has no depth, so the three presets used to repeat four questions. Each preset now gets four new questions, 12 in all, half with a true answer.

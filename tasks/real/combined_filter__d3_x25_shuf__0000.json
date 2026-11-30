@@ -14,225 +14,25 @@
     "is_a_inheritance"
   ],
   "anonymised": false,
-  "question": "Which Retail places are within Outer London \u2014 West and North West?",
+  "question": "Which Mobility places are within Outer London \u2014 South?",
   "facts": [
     [
-      "P0197",
-      "within",
-      "E09000006"
-    ],
-    [
-      "E09000013",
-      "within",
-      "UKI33"
-    ],
-    [
-      "P0101",
-      "within",
-      "E09000032"
-    ],
-    [
-      "P0046",
-      "within",
-      "E09000005"
-    ],
-    [
-      "E09000018",
-      "within",
-      "UKI75"
-    ],
-    [
-      "UKI72",
-      "is_a",
-      "NUTS3"
-    ],
-    [
-      "E09000009",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "E09000006",
+      "UKI34",
       "adjacent_to",
-      "E09000008"
+      "UKI45"
     ],
     [
-      "P0234",
-      "within",
-      "E09000017"
-    ],
-    [
-      "P0044",
-      "is_a",
-      "TrainStation"
-    ],
-    [
-      "P0299",
-      "is_a",
-      "PetrolStation"
-    ],
-    [
-      "UKI53",
-      "is_a",
-      "NUTS3"
-    ],
-    [
-      "E09000015",
+      "E09000033",
       "is_a",
       "Municipality"
     ],
     [
-      "P0109",
-      "is_a",
-      "ConvenienceStore"
-    ],
-    [
-      "P0108",
-      "is_a",
-      "Supermarket"
-    ],
-    [
-      "P0028",
+      "UKI63",
       "within",
-      "E09000015"
+      "UKI6"
     ],
     [
-      "E09000024",
-      "adjacent_to",
-      "E09000029"
-    ],
-    [
-      "P0186",
-      "within",
-      "E09000018"
-    ],
-    [
-      "P0240",
-      "is_a",
-      "ConvenienceStore"
-    ],
-    [
-      "P0244",
-      "within",
-      "E09000027"
-    ],
-    [
-      "P0274",
-      "is_a",
-      "PetrolStation"
-    ],
-    [
-      "P0297",
-      "within",
-      "E09000031"
-    ],
-    [
-      "UKI71",
-      "is_a",
-      "NUTS3"
-    ],
-    [
-      "P0046",
-      "is_a",
-      "ConvenienceStore"
-    ],
-    [
-      "E09000032",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "P0269",
-      "is_a",
-      "PetrolStation"
-    ],
-    [
-      "E09000005",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "E09000006",
-      "within",
-      "UKI61"
-    ],
-    [
-      "P0290",
-      "within",
-      "E09000012"
-    ],
-    [
-      "E09000009",
-      "within",
-      "UKI73"
-    ],
-    [
-      "P0259",
-      "within",
-      "E09000017"
-    ],
-    [
-      "P0189",
-      "is_a",
-      "Pharmacy"
-    ],
-    [
-      "E09000012",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "UKI75",
-      "is_a",
-      "NUTS3"
-    ],
-    [
-      "P0130",
-      "within",
-      "E09000027"
-    ],
-    [
-      "P0186",
-      "is_a",
-      "Supermarket"
-    ],
-    [
-      "E09000005",
-      "within",
-      "UKI72"
-    ],
-    [
-      "UKI72",
-      "within",
-      "UKI7"
-    ],
-    [
-      "P0145",
-      "is_a",
-      "Supermarket"
-    ],
-    [
-      "UKI74",
-      "within",
-      "UKI7"
-    ],
-    [
-      "E09000003",
-      "within",
-      "UKI71"
-    ],
-    [
-      "UKI73",
-      "within",
-      "UKI7"
-    ],
-    [
-      "E09000024",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "E09000018",
+      "E09000007",
       "is_a",
       "Municipality"
     ],
@@ -242,14 +42,19 @@
       "Municipality"
     ],
     [
-      "P0040",
-      "is_a",
-      "Supermarket"
+      "UKI54",
+      "adjacent_to",
+      "UKI71"
     ],
     [
-      "P0259",
-      "is_a",
-      "Supermarket"
+      "E09000007",
+      "adjacent_to",
+      "E09000014"
+    ],
+    [
+      "P0257",
+      "within",
+      "E09000008"
     ],
     [
       "E09000008",
@@ -257,44 +62,59 @@
       "Municipality"
     ],
     [
-      "UKI33",
-      "is_a",
-      "NUTS3"
-    ],
-    [
-      "P0097",
+      "P0149",
       "is_a",
       "Supermarket"
     ],
     [
-      "P0145",
-      "within",
-      "E09000017"
-    ],
-    [
-      "P0108",
-      "within",
-      "E09000003"
-    ],
-    [
-      "E09000017",
-      "within",
-      "UKI74"
-    ],
-    [
-      "P0200",
-      "within",
-      "E09000024"
-    ],
-    [
-      "P0244",
+      "P0033",
       "is_a",
-      "ConvenienceStore"
+      "TrainStation"
+    ],
+    [
+      "UKI63",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "P0296",
+      "within",
+      "E09000031"
+    ],
+    [
+      "P0231",
+      "within",
+      "E09000008"
+    ],
+    [
+      "P0010",
+      "is_a",
+      "Hospital"
     ],
     [
       "UKI71",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "E09000006",
       "within",
-      "UKI7"
+      "UKI61"
+    ],
+    [
+      "E09000024",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "E09000008",
+      "within",
+      "UKI62"
+    ],
+    [
+      "P0097",
+      "within",
+      "E09000033"
     ],
     [
       "E09000006",
@@ -302,99 +122,79 @@
       "Municipality"
     ],
     [
-      "P0126",
+      "P0156",
       "is_a",
-      "ConvenienceStore"
+      "TrainStation"
     ],
     [
-      "P0142",
-      "is_a",
-      "ConvenienceStore"
+      "P0132",
+      "within",
+      "E09000018"
     ],
     [
-      "E09000003",
-      "is_a",
-      "Municipality"
+      "UKI62",
+      "within",
+      "UKI6"
     ],
     [
-      "E09000017",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "UKI74",
+      "UKI34",
       "is_a",
       "NUTS3"
     ],
     [
-      "P0293",
-      "is_a",
-      "Supermarket"
+      "E09000024",
+      "within",
+      "UKI63"
     ],
     [
-      "E09000027",
+      "P0191",
+      "is_a",
+      "PostOffice"
+    ],
+    [
+      "UKI62",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "P0159",
+      "is_a",
+      "PetrolStation"
+    ],
+    [
+      "P0095",
+      "within",
+      "E09000033"
+    ],
+    [
+      "P0114",
+      "is_a",
+      "TrainStation"
+    ],
+    [
+      "UKI61",
+      "within",
+      "UKI6"
+    ],
+    [
+      "P0234",
+      "is_a",
+      "PetrolStation"
+    ],
+    [
+      "E09000018",
       "is_a",
       "Municipality"
     ],
     [
-      "UKI43",
-      "adjacent_to",
-      "UKI53"
-    ],
-    [
-      "UKI43",
+      "E09000021",
       "is_a",
-      "NUTS3"
+      "Municipality"
     ],
     [
-      "UKI75",
-      "within",
-      "UKI7"
-    ],
-    [
-      "P0130",
+      "P0012",
       "is_a",
       "ConvenienceStore"
-    ],
-    [
-      "E09000015",
-      "within",
-      "UKI74"
-    ],
-    [
-      "P0228",
-      "is_a",
-      "Supermarket"
-    ],
-    [
-      "P0204",
-      "is_a",
-      "ParcelShop"
-    ],
-    [
-      "P0076",
-      "is_a",
-      "Supermarket"
-    ],
-    [
-      "UKI7",
-      "is_a",
-      "NUTS2"
-    ],
-    [
-      "P0240",
-      "within",
-      "E09000009"
-    ],
-    [
-      "UKI73",
-      "is_a",
-      "NUTS3"
-    ],
-    [
-      "E09000027",
-      "within",
-      "UKI75"
     ],
     [
       "UKI61",
@@ -402,103 +202,161 @@
       "NUTS3"
     ],
     [
-      "P0028",
-      "is_a",
-      "Supermarket"
+      "P0203",
+      "within",
+      "E09000030"
     ],
     [
-      "P0150",
+      "P0076",
       "is_a",
-      "ConvenienceStore"
+      "PostOffice"
     ],
     [
-      "P0185",
+      "P0140",
+      "is_a",
+      "TrainStation"
+    ],
+    [
+      "UKI45",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "P0281",
+      "within",
+      "E09000008"
+    ],
+    [
+      "P0234",
+      "within",
+      "E09000006"
+    ],
+    [
+      "P0281",
+      "is_a",
+      "PetrolStation"
+    ],
+    [
+      "P0117",
       "is_a",
       "Hospital"
     ],
     [
-      "E09000013",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "P0150",
+      "P0270",
       "within",
-      "E09000015"
+      "E09000021"
     ],
     [
-      "E09000029",
+      "P0242",
+      "within",
+      "E09000024"
+    ],
+    [
+      "P0269",
+      "is_a",
+      "PetrolStation"
+    ],
+    [
+      "P0257",
+      "is_a",
+      "PetrolStation"
+    ],
+    [
+      "UKI34",
+      "adjacent_to",
+      "UKI63"
+    ],
+    [
+      "E09000014",
       "is_a",
       "Municipality"
     ],
     [
-      "P0234",
+      "P0252",
       "is_a",
-      "Supermarket"
+      "PetrolStation"
+    ],
+    [
+      "P0041",
+      "is_a",
+      "Pharmacy"
+    ],
+    [
+      "UKI6",
+      "is_a",
+      "NUTS2"
+    ],
+    [
+      "P0230",
+      "is_a",
+      "PetrolStation"
+    ],
+    [
+      "P0242",
+      "is_a",
+      "TrainStation"
+    ],
+    [
+      "UKI54",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "E09000030",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0231",
+      "is_a",
+      "TrainStation"
+    ],
+    [
+      "P0159",
+      "within",
+      "E09000006"
+    ],
+    [
+      "E09000006",
+      "adjacent_to",
+      "E09000008"
     ]
   ],
   "proof_facts": [
-    3,
-    4,
-    5,
-    6,
+    2,
+    7,
     8,
-    12,
-    14,
-    15,
+    11,
+    13,
+    16,
     17,
     18,
-    19,
-    22,
+    20,
     23,
-    26,
-    29,
-    30,
-    33,
-    34,
-    35,
+    25,
+    27,
+    28,
+    31,
+    32,
     36,
-    37,
-    38,
-    39,
-    40,
     41,
+    42,
     43,
     46,
-    50,
-    51,
-    52,
-    54,
+    48,
+    53,
     55,
-    59,
-    60,
-    61,
-    63,
-    66,
-    67,
-    68,
-    72,
-    73,
-    74,
-    75,
-    77,
-    78,
-    81,
-    83
+    58,
+    59
   ],
   "answer_type": "set",
   "answer": [
-    "P0028",
-    "P0046",
-    "P0108",
-    "P0130",
-    "P0145",
-    "P0150",
-    "P0186",
+    "P0159",
+    "P0231",
     "P0234",
-    "P0240",
-    "P0244",
-    "P0259"
+    "P0242",
+    "P0257",
+    "P0281"
   ],
   "seed": 42
 }

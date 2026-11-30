@@ -1,6 +1,6 @@
 {
-  "task_id": "category_inference__dx_x0_log__0001",
-  "base_id": "category_inference__0001",
+  "task_id": "category_inference__dx_x0_log__0009",
+  "base_id": "category_inference__0009",
   "type": "category_inference",
   "preset": "easy",
   "dials": {
@@ -13,12 +13,12 @@
     "is_a_inheritance"
   ],
   "anonymised": true,
-  "question": "Is F141 an Education place?",
+  "question": "Is F216 an Education place?",
   "facts": [
     [
-      "P0141",
+      "P0216",
       "is_a",
-      "TrainStation"
+      "Hospital"
     ]
   ],
   "proof_facts": [

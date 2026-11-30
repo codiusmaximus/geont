@@ -13,18 +13,18 @@
     "is_a_inheritance"
   ],
   "anonymised": false,
-  "question": "Is Amazon Locker - Broad a Mobility place?",
+  "question": "Is Esso #2 a Mobility place?",
   "facts": [
     [
       "P0167",
       "is_a",
-      "ParcelLocker"
+      "PetrolStation"
     ]
   ],
   "proof_facts": [
     0
   ],
   "answer_type": "bool",
-  "answer": false,
+  "answer": true,
   "seed": 42
 }

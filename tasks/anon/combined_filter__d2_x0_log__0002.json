@@ -14,50 +14,40 @@
     "is_a_inheritance"
   ],
   "anonymised": true,
-  "question": "Which ParcelServices places are within U009?",
+  "question": "Which ParcelServices places are within U011?",
   "facts": [
     [
-      "P0038",
+      "P0259",
       "within",
-      "E09000033"
+      "E09000032"
     ],
     [
-      "E09000033",
+      "E09000032",
       "within",
-      "UKI32"
+      "UKI34"
     ],
     [
-      "P0038",
+      "P0259",
       "is_a",
       "PostOffice"
     ],
     [
-      "P0053",
+      "P0297",
       "within",
-      "E09000033"
+      "E09000032"
     ],
     [
-      "P0053",
-      "is_a",
-      "PostOffice"
-    ],
-    [
-      "P0289",
-      "within",
-      "E09000033"
-    ],
-    [
-      "P0289",
+      "P0297",
       "is_a",
       "ParcelShop"
     ],
     [
-      "E09000033",
+      "E09000032",
       "is_a",
       "Municipality"
     ],
     [
-      "UKI32",
+      "UKI34",
       "is_a",
       "NUTS3"
     ]
@@ -69,15 +59,12 @@
     3,
     4,
     5,
-    6,
-    7,
-    8
+    6
   ],
   "answer_type": "set",
   "answer": [
-    "P0038",
-    "P0053",
-    "P0289"
+    "P0259",
+    "P0297"
   ],
   "seed": 42
 }

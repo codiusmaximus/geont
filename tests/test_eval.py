@@ -30,19 +30,23 @@ def test_v0_has_no_ontology_and_v2_has_the_rules():
     assert "Supermarket, ConvenienceStore" in v2.split("Facts:", 1)[0]
     assert "Same types and relations as v1" not in v2
     assert v0.split("Facts:", 1)[1] == v2.split("Facts:", 1)[1]
-    assert "Post Office-Lea Bridge Road 333 is within" in v0
-    assert "Redbridge and Waltham Forest" in v0
+    place, _relation, borough = task["facts"][0]
+    assert f"{entities[place]['name']} is within {entities[borough]['name']}." in v0
+    assert entities[task["answer"]]["name"] in v0
 
 
 def test_scores_names_bools_and_abstention():
     entities = _entities()
     spatial = _task("spatial_inference__d2_x0_log__0000")
-    named = score_task(spatial, '{"answer": "Redbridge and Waltham Forest"}', entities)
+    gold_name = entities[spatial["answer"]]["name"]
+    named = score_task(spatial, json.dumps({"answer": gold_name}), entities)
     assert named["exact"] == 1
-    wrong = score_task(spatial, '{"answer": "Enfield"}', entities)
+    other = next(record["name"] for key, record in entities.items() if key != spatial["answer"] and record["kind"] == "region")
+    wrong = score_task(spatial, json.dumps({"answer": other}), entities)
     assert wrong["exact"] == 0
     category = _task("category_inference__dx_x0_log__0000")
-    assert score_task(category, '{"answer": false}', entities)["exact"] == 1
+    assert score_task(category, json.dumps({"answer": category["answer"]}), entities)["exact"] == 1
+    assert score_task(category, json.dumps({"answer": not category["answer"]}), entities)["exact"] == 0
     missing = _task("not_determinable__d2_x0_log__0000")
     assert score_task(missing, '{"answer": "CANNOT_DETERMINE"}', entities)["exact"] == 1
     assert score_task(missing, "not json", entities)["parsed"] is False

@@ -29,6 +29,8 @@ gisco:
 tasks:
   types: [spatial_inference, category_inference, combined_filter, not_determinable]
   base_tasks_per_type: 4
+  # category questions have no depth, so each preset gets new questions
+  distinct_per_preset: [category_inference]
   presets:
     easy: {depth: 2, distractors: 0, order: logical}
     medium: {depth: 3, distractors: 25, order: shuffled}

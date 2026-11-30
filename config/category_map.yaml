@@ -93,3 +93,13 @@ name_exclude:
   train_station: '(?i)tube|underground|subway|\bdlr\b|light rail|\btram\b|elizabeth line|\blocker\b|docklands light|platform\s*9|\btavern\b'
   hospital: '(?i)social club|commissioning|patient panel|charity'
   college_university: '(?i)\bschool\b'
+
+# A mapped place is dropped when its name matches. Added 2026-11-30 after the
+# first run: these rows are adverts or parts of an institution, not places of
+# the subcategory. See docs/decisions.md.
+subcategory_exclude:
+  # COVID test and slimming adverts, pharmacy-run clinics, non-Latin listings
+  Clinic: '(?i)fit to fly|antigen|\bpcr\b|homeopath|slimming|pharm|[Ѐ-ӿ]'
+  # a department, centre or cadet unit is part of a university, not one
+  University: "(?i)\\bdepartment of\\b|\\bcentre for\\b|officers'? training corps"
+  Hospital: '(?i)delivery bay'

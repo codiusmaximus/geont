@@ -18,20 +18,20 @@
     [
       "P0199",
       "within",
-      "E09000031"
+      "E09000009"
     ],
     [
-      "E09000031",
+      "E09000009",
       "within",
-      "UKI53"
+      "UKI73"
     ],
     [
-      "E09000031",
+      "E09000009",
       "is_a",
       "Municipality"
     ],
     [
-      "UKI53",
+      "UKI73",
       "is_a",
       "NUTS3"
     ]
@@ -43,6 +43,6 @@
     3
   ],
   "answer_type": "value",
-  "answer": "UKI53",
+  "answer": "UKI73",
   "seed": 42
 }

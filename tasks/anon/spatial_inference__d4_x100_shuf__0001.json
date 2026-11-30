@@ -16,29 +16,14 @@
   "question": "Which NUTS1 region is F283 within?",
   "facts": [
     [
-      "P0101",
-      "within",
-      "E09000032"
-    ],
-    [
-      "E09000025",
+      "E09000007",
       "adjacent_to",
-      "E09000026"
+      "E09000019"
     ],
     [
-      "E09000010",
+      "E09000024",
       "is_a",
       "Municipality"
-    ],
-    [
-      "P0281",
-      "within",
-      "E09000032"
-    ],
-    [
-      "UKI",
-      "within",
-      "UK"
     ],
     [
       "E09000017",
@@ -46,34 +31,129 @@
       "Municipality"
     ],
     [
-      "E09000008",
+      "UKI",
+      "is_a",
+      "NUTS1"
+    ],
+    [
+      "UKI31",
+      "adjacent_to",
+      "UKI43"
+    ],
+    [
+      "UKI53",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "E09000028",
       "is_a",
       "Municipality"
+    ],
+    [
+      "E09000008",
+      "within",
+      "UKI62"
+    ],
+    [
+      "UKI32",
+      "within",
+      "UKI3"
+    ],
+    [
+      "E09000005",
+      "adjacent_to",
+      "E09000013"
+    ],
+    [
+      "UKI41",
+      "adjacent_to",
+      "UKI53"
+    ],
+    [
+      "E09000029",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0190",
+      "is_a",
+      "ConvenienceStore"
+    ],
+    [
+      "P0272",
+      "within",
+      "E09000025"
+    ],
+    [
+      "P0124",
+      "within",
+      "E09000025"
+    ],
+    [
+      "P0159",
+      "is_a",
+      "PetrolStation"
+    ],
+    [
+      "P0249",
+      "within",
+      "E09000025"
+    ],
+    [
+      "E09000025",
+      "adjacent_to",
+      "E09000030"
+    ],
+    [
+      "UKI34",
+      "is_a",
+      "NUTS3"
     ],
     [
       "UKI45",
-      "adjacent_to",
-      "UKI61"
+      "is_a",
+      "NUTS3"
     ],
     [
-      "P0084",
-      "within",
-      "E09000005"
-    ],
-    [
-      "E09000009",
-      "adjacent_to",
-      "E09000018"
-    ],
-    [
-      "E09000020",
+      "E09000010",
       "is_a",
       "Municipality"
     ],
     [
-      "E09000022",
+      "UKI31",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "UKI43",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "UKI",
       "within",
-      "UKI45"
+      "UK"
+    ],
+    [
+      "P0160",
+      "within",
+      "E09000033"
+    ],
+    [
+      "P0044",
+      "is_a",
+      "Pharmacy"
+    ],
+    [
+      "P0131",
+      "is_a",
+      "ParcelLocker"
+    ],
+    [
+      "UKI32",
+      "adjacent_to",
+      "UKI33"
     ],
     [
       "UKI52",
@@ -86,84 +166,9 @@
       "UKI43"
     ],
     [
-      "UKI5",
-      "is_a",
-      "NUTS2"
-    ],
-    [
-      "E09000005",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "UKI41",
-      "is_a",
-      "NUTS3"
-    ],
-    [
-      "UKI61",
-      "is_a",
-      "NUTS3"
-    ],
-    [
-      "E09000005",
-      "adjacent_to",
-      "E09000015"
-    ],
-    [
-      "E09000006",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "P0166",
-      "is_a",
-      "ParcelShop"
-    ],
-    [
-      "E09000027",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "UKI32",
-      "is_a",
-      "NUTS3"
-    ],
-    [
-      "P0039",
-      "is_a",
-      "PostOffice"
-    ],
-    [
-      "E09000025",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "UKI5",
-      "adjacent_to",
-      "UKI7"
-    ],
-    [
-      "UKI5",
+      "E09000019",
       "within",
-      "UKI"
-    ],
-    [
-      "E09000009",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "P0113",
-      "is_a",
-      "TrainStation"
-    ],
-    [
-      "P0276",
-      "is_a",
-      "ParcelShop"
+      "UKI43"
     ],
     [
       "UKI7",
@@ -171,142 +176,32 @@
       "NUTS2"
     ],
     [
-      "UKI45",
+      "UKI3",
       "within",
-      "UKI4"
+      "UKI"
     ],
     [
-      "P0195",
+      "UK",
       "is_a",
-      "ConvenienceStore"
+      "NUTS0"
     ],
     [
-      "P0040",
-      "within",
-      "E09000029"
-    ],
-    [
-      "P0114",
-      "is_a",
-      "PostOffice"
-    ],
-    [
-      "E09000018",
-      "within",
-      "UKI75"
-    ],
-    [
-      "P0017",
-      "is_a",
-      "ConvenienceStore"
-    ],
-    [
-      "E09000009",
-      "adjacent_to",
-      "E09000015"
-    ],
-    [
-      "UKI31",
-      "adjacent_to",
-      "UKI72"
-    ],
-    [
-      "P0124",
-      "is_a",
-      "School"
-    ],
-    [
-      "P0057",
-      "is_a",
-      "TrainStation"
-    ],
-    [
-      "E09000012",
+      "E09000007",
       "is_a",
       "Municipality"
     ],
     [
-      "E09000013",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "UKI4",
+      "E09000006",
       "adjacent_to",
-      "UKI5"
-    ],
-    [
-      "UKI42",
-      "is_a",
-      "NUTS3"
-    ],
-    [
-      "P0135",
-      "is_a",
-      "TrainStation"
-    ],
-    [
-      "P0148",
-      "within",
-      "E09000008"
-    ],
-    [
-      "P0182",
-      "is_a",
-      "TrainStation"
-    ],
-    [
-      "E09000024",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "P0122",
-      "is_a",
-      "ConvenienceStore"
+      "E09000028"
     ],
     [
       "UKI6",
-      "is_a",
-      "NUTS2"
-    ],
-    [
-      "UKI61",
       "within",
-      "UKI6"
+      "UKI"
     ],
     [
-      "P0262",
-      "is_a",
-      "University"
-    ],
-    [
-      "P0270",
-      "is_a",
-      "PostOffice"
-    ],
-    [
-      "UKI73",
-      "within",
-      "UKI7"
-    ],
-    [
-      "P0193",
-      "within",
-      "E09000027"
-    ],
-    [
-      "UKI54",
-      "is_a",
-      "NUTS3"
-    ],
-    [
-      "UKI5",
-      "adjacent_to",
-      "UKI6"
-    ],
-    [
-      "P0277",
+      "P0248",
       "is_a",
       "TrainStation"
     ],
@@ -316,254 +211,19 @@
       "NUTS3"
     ],
     [
-      "UKI3",
+      "P0287",
       "is_a",
-      "NUTS2"
+      "ParcelShop"
     ],
     [
-      "P0249",
-      "is_a",
-      "Supermarket"
-    ],
-    [
-      "E09000033",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "UKI",
-      "is_a",
-      "NUTS1"
-    ],
-    [
-      "P0049",
-      "within",
-      "E09000007"
-    ],
-    [
-      "E09000002",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "E09000001",
-      "adjacent_to",
-      "E09000028"
-    ],
-    [
-      "E09000016",
-      "within",
-      "UKI52"
-    ],
-    [
-      "E09000002",
-      "within",
-      "UKI52"
-    ],
-    [
-      "P0122",
-      "within",
-      "E09000008"
-    ],
-    [
-      "P0042",
-      "is_a",
-      "School"
-    ],
-    [
-      "P0284",
-      "is_a",
-      "ConvenienceStore"
-    ],
-    [
-      "P0283",
-      "within",
-      "E09000022"
-    ],
-    [
-      "UKI41",
-      "adjacent_to",
-      "UKI53"
-    ],
-    [
-      "E09000012",
-      "adjacent_to",
-      "E09000031"
-    ],
-    [
-      "UKI45",
-      "is_a",
-      "NUTS3"
-    ],
-    [
-      "UKI45",
-      "adjacent_to",
-      "UKI63"
-    ],
-    [
-      "P0226",
-      "is_a",
-      "TrainStation"
-    ],
-    [
-      "UKI54",
-      "within",
-      "UKI5"
-    ],
-    [
-      "E09000008",
-      "adjacent_to",
-      "E09000024"
-    ],
-    [
-      "E09000015",
-      "adjacent_to",
-      "E09000017"
-    ],
-    [
-      "P0230",
-      "within",
-      "E09000027"
-    ],
-    [
-      "P0263",
-      "is_a",
-      "Hospital"
-    ],
-    [
-      "E09000029",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "UKI43",
-      "is_a",
-      "NUTS3"
-    ],
-    [
-      "P0235",
-      "is_a",
-      "TrainStation"
-    ],
-    [
-      "E09000002",
-      "adjacent_to",
-      "E09000025"
-    ],
-    [
-      "E09000007",
-      "adjacent_to",
-      "E09000019"
-    ],
-    [
-      "P0044",
-      "is_a",
-      "TrainStation"
-    ],
-    [
-      "E09000022",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "P0230",
-      "is_a",
-      "School"
-    ],
-    [
-      "UK",
-      "is_a",
-      "NUTS0"
-    ],
-    [
-      "P0149",
-      "within",
-      "E09000006"
-    ],
-    [
-      "P0006",
-      "is_a",
-      "TrainStation"
-    ],
-    [
-      "E09000031",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "P0180",
-      "within",
-      "E09000010"
-    ],
-    [
-      "UKI75",
-      "is_a",
-      "NUTS3"
-    ],
-    [
-      "UKI41",
-      "adjacent_to",
-      "UKI42"
-    ],
-    [
-      "P0147",
+      "P0158",
       "is_a",
       "PostOffice"
     ],
     [
-      "UKI31",
-      "is_a",
-      "NUTS3"
-    ],
-    [
-      "P0242",
+      "P0161",
       "within",
-      "E09000005"
-    ],
-    [
-      "E09000013",
-      "adjacent_to",
-      "E09000018"
-    ],
-    [
-      "E09000003",
-      "within",
-      "UKI71"
-    ],
-    [
-      "P0050",
-      "is_a",
-      "ConvenienceStore"
-    ],
-    [
-      "UKI4",
-      "adjacent_to",
-      "UKI7"
-    ],
-    [
-      "E09000003",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "E09000017",
-      "adjacent_to",
-      "E09000018"
-    ],
-    [
-      "E09000018",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "E09000033",
-      "within",
-      "UKI32"
-    ],
-    [
-      "E09000026",
-      "is_a",
-      "Municipality"
+      "E09000033"
     ],
     [
       "E09000024",
@@ -571,57 +231,117 @@
       "UKI63"
     ],
     [
-      "UKI4",
-      "is_a",
-      "NUTS2"
+      "P0114",
+      "within",
+      "E09000017"
     ],
     [
-      "E09000007",
+      "P0172",
       "is_a",
-      "Municipality"
+      "PetrolStation"
     ],
     [
-      "P0014",
+      "P0178",
       "within",
       "E09000028"
     ],
     [
-      "P0219",
-      "is_a",
-      "ParcelLocker"
+      "P0283",
+      "within",
+      "E09000022"
     ],
     [
-      "E09000032",
+      "E09000022",
+      "adjacent_to",
+      "E09000024"
+    ],
+    [
+      "UKI71",
+      "within",
+      "UKI7"
+    ],
+    [
+      "UKI34",
+      "adjacent_to",
+      "UKI75"
+    ],
+    [
+      "E09000009",
+      "adjacent_to",
+      "E09000018"
+    ],
+    [
+      "E09000014",
       "is_a",
       "Municipality"
     ],
     [
-      "P0201",
-      "is_a",
-      "PostOffice"
+      "UKI62",
+      "adjacent_to",
+      "UKI63"
     ],
     [
-      "UKI53",
+      "UKI62",
       "is_a",
       "NUTS3"
     ],
     [
-      "E09000009",
-      "within",
-      "UKI73"
+      "UKI71",
+      "adjacent_to",
+      "UKI72"
     ],
     [
-      "P0141",
+      "P0102",
       "is_a",
       "TrainStation"
     ],
     [
-      "P0279",
-      "within",
-      "E09000020"
+      "E09000001",
+      "adjacent_to",
+      "E09000028"
     ],
     [
-      "E09000015",
+      "E09000005",
+      "within",
+      "UKI72"
+    ],
+    [
+      "UKI3",
+      "adjacent_to",
+      "UKI6"
+    ],
+    [
+      "UKI45",
+      "within",
+      "UKI4"
+    ],
+    [
+      "P0045",
+      "within",
+      "E09000002"
+    ],
+    [
+      "P0050",
+      "is_a",
+      "Hospital"
+    ],
+    [
+      "P0068",
+      "within",
+      "E09000016"
+    ],
+    [
+      "UKI54",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "P0207",
+      "is_a",
+      "Hospital"
+    ],
+    [
+      "E09000005",
       "is_a",
       "Municipality"
     ],
@@ -631,79 +351,59 @@
       "Municipality"
     ],
     [
+      "E09000002",
+      "within",
+      "UKI52"
+    ],
+    [
       "E09000001",
       "adjacent_to",
-      "E09000012"
+      "E09000030"
     ],
     [
-      "P0205",
+      "E09000025",
       "is_a",
-      "ConvenienceStore"
+      "Municipality"
     ],
     [
-      "E09000008",
-      "adjacent_to",
-      "E09000029"
-    ],
-    [
-      "P0225",
-      "is_a",
-      "PostOffice"
-    ],
-    [
-      "P0026",
+      "P0299",
       "is_a",
       "Hospital"
     ],
     [
-      "E09000016",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "UKI71",
-      "is_a",
-      "NUTS3"
-    ],
-    [
-      "P0034",
-      "is_a",
-      "TrainStation"
-    ],
-    [
-      "UKI3",
-      "adjacent_to",
-      "UKI7"
-    ],
-    [
-      "P0261",
+      "P0105",
       "within",
-      "E09000023"
+      "E09000007"
     ],
     [
-      "P0089",
+      "P0275",
       "is_a",
-      "TrainStation"
+      "ParcelShop"
     ],
     [
-      "UKI53",
-      "adjacent_to",
+      "P0109",
+      "within",
+      "E09000009"
+    ],
+    [
+      "E09000010",
+      "within",
       "UKI54"
     ],
     [
-      "P0157",
-      "is_a",
-      "TrainStation"
+      "P0194",
+      "within",
+      "E09000013"
     ],
     [
-      "E09000001",
+      "P0285",
       "is_a",
-      "Municipality"
+      "Hospital"
     ],
     [
-      "P0247",
+      "UKI75",
       "is_a",
-      "TrainStation"
+      "NUTS3"
     ],
     [
       "UKI72",
@@ -711,39 +411,234 @@
       "NUTS3"
     ],
     [
-      "UKI4",
+      "E09000011",
       "within",
-      "UKI"
+      "UKI51"
     ],
     [
-      "P0038",
+      "P0137",
       "is_a",
-      "PostOffice"
+      "ParcelLocker"
     ],
     [
-      "E09000030",
+      "UKI74",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "P0059",
+      "within",
+      "E09000033"
+    ],
+    [
+      "UKI5",
+      "adjacent_to",
+      "UKI7"
+    ],
+    [
+      "UKI33",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "E09000002",
       "is_a",
       "Municipality"
     ],
     [
-      "P0075",
+      "UKI43",
       "within",
-      "E09000030"
+      "UKI4"
     ],
     [
-      "P0064",
+      "E09000009",
       "is_a",
-      "Clinic"
+      "Municipality"
+    ],
+    [
+      "E09000013",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0117",
+      "within",
+      "E09000006"
+    ],
+    [
+      "E09000006",
+      "within",
+      "UKI61"
+    ],
+    [
+      "E09000011",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0024",
+      "within",
+      "E09000033"
+    ],
+    [
+      "P0001",
+      "within",
+      "E09000003"
+    ],
+    [
+      "E09000026",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0240",
+      "is_a",
+      "ConvenienceStore"
+    ],
+    [
+      "P0170",
+      "is_a",
+      "ParcelLocker"
+    ],
+    [
+      "UKI61",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "UKI41",
+      "adjacent_to",
+      "UKI52"
+    ],
+    [
+      "E09000032",
+      "within",
+      "UKI34"
+    ],
+    [
+      "E09000014",
+      "within",
+      "UKI43"
+    ],
+    [
+      "P0058",
+      "is_a",
+      "Pharmacy"
+    ],
+    [
+      "E09000017",
+      "adjacent_to",
+      "E09000018"
+    ],
+    [
+      "UKI32",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "P0143",
+      "is_a",
+      "ConvenienceStore"
+    ],
+    [
+      "E09000031",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "UKI6",
+      "is_a",
+      "NUTS2"
+    ],
+    [
+      "UKI75",
+      "within",
+      "UKI7"
+    ],
+    [
+      "UKI7",
+      "within",
+      "UKI"
+    ],
+    [
+      "UKI71",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "P0103",
+      "within",
+      "E09000018"
+    ],
+    [
+      "E09000003",
+      "adjacent_to",
+      "E09000005"
+    ],
+    [
+      "E09000022",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "E09000016",
+      "within",
+      "UKI52"
+    ],
+    [
+      "UKI63",
+      "adjacent_to",
+      "UKI75"
+    ],
+    [
+      "E09000033",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "E09000032",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "E09000002",
+      "adjacent_to",
+      "E09000025"
+    ],
+    [
+      "P0017",
+      "is_a",
+      "Hospital"
+    ],
+    [
+      "UKI51",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "P0272",
+      "is_a",
+      "School"
+    ],
+    [
+      "E09000001",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0191",
+      "is_a",
+      "PostOffice"
     ],
     [
       "E09000025",
       "adjacent_to",
-      "E09000030"
+      "E09000026"
     ],
     [
-      "E09000007",
-      "within",
-      "UKI31"
+      "P0065",
+      "is_a",
+      "TrainStation"
     ],
     [
       "UKI73",
@@ -751,55 +646,165 @@
       "NUTS3"
     ],
     [
-      "P0097",
-      "is_a",
-      "Supermarket"
-    ],
-    [
-      "P0048",
-      "is_a",
-      "ConvenienceStore"
-    ],
-    [
-      "E09000005",
+      "E09000022",
       "within",
-      "UKI72"
+      "UKI45"
     ],
     [
-      "E09000023",
+      "E09000014",
+      "adjacent_to",
+      "E09000031"
+    ],
+    [
+      "P0288",
+      "within",
+      "E09000010"
+    ],
+    [
+      "P0134",
+      "within",
+      "E09000005"
+    ],
+    [
+      "E09000007",
+      "within",
+      "UKI31"
+    ],
+    [
+      "E09000017",
+      "within",
+      "UKI74"
+    ],
+    [
+      "E09000016",
       "is_a",
       "Municipality"
     ],
     [
-      "P0244",
+      "P0210",
       "is_a",
-      "ConvenienceStore"
+      "ParcelLocker"
     ],
     [
-      "P0123",
-      "within",
-      "E09000027"
-    ],
-    [
-      "E09000028",
+      "E09000003",
       "is_a",
       "Municipality"
     ],
     [
-      "P0140",
+      "UKI3",
+      "adjacent_to",
+      "UKI4"
+    ],
+    [
+      "UKI41",
       "is_a",
-      "TrainStation"
+      "NUTS3"
+    ],
+    [
+      "P0075",
+      "is_a",
+      "ConvenienceStore"
+    ],
+    [
+      "P0265",
+      "is_a",
+      "University"
+    ],
+    [
+      "E09000018",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0250",
+      "is_a",
+      "PostOffice"
+    ],
+    [
+      "P0133",
+      "is_a",
+      "ParcelShop"
+    ],
+    [
+      "UKI3",
+      "is_a",
+      "NUTS2"
+    ],
+    [
+      "UKI5",
+      "is_a",
+      "NUTS2"
+    ],
+    [
+      "P0018",
+      "is_a",
+      "University"
+    ],
+    [
+      "E09000006",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0087",
+      "within",
+      "E09000033"
+    ],
+    [
+      "P0281",
+      "within",
+      "E09000008"
+    ],
+    [
+      "UKI4",
+      "is_a",
+      "NUTS2"
+    ],
+    [
+      "UKI4",
+      "within",
+      "UKI"
+    ],
+    [
+      "P0093",
+      "is_a",
+      "School"
+    ],
+    [
+      "E09000030",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0296",
+      "is_a",
+      "ParcelLocker"
+    ],
+    [
+      "E09000024",
+      "adjacent_to",
+      "E09000029"
+    ],
+    [
+      "E09000008",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "UKI33",
+      "adjacent_to",
+      "UKI73"
     ]
   ],
   "proof_facts": [
-    11,
-    31,
-    63,
-    72,
-    75,
-    89,
-    111,
-    139
+    3,
+    19,
+    46,
+    59,
+    112,
+    126,
+    148,
+    149
   ],
   "answer_type": "value",
   "answer": "UKI",

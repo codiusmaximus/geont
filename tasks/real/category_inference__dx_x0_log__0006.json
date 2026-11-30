@@ -1,6 +1,6 @@
 {
-  "task_id": "category_inference__dx_x0_log__0002",
-  "base_id": "category_inference__0002",
+  "task_id": "category_inference__dx_x0_log__0006",
+  "base_id": "category_inference__0006",
   "type": "category_inference",
   "preset": "easy",
   "dials": {
@@ -13,12 +13,12 @@
     "is_a_inheritance"
   ],
   "anonymised": false,
-  "question": "Is Stanmore Hospital a Healthcare facility?",
+  "question": "Is B&b Off Licence (dunton Express) a Retail place?",
   "facts": [
     [
-      "P0185",
+      "P0013",
       "is_a",
-      "Hospital"
+      "ConvenienceStore"
     ]
   ],
   "proof_facts": [

@@ -13,15 +13,15 @@
     "closed_world"
   ],
   "anonymised": false,
-  "question": "Which NUTS3 region is The University of Law - London Bloomsbury within?",
+  "question": "Which NUTS3 region is Lidl #3 within?",
   "facts": [
     [
       "P0061",
       "within",
-      "E09000007"
+      "E09000028"
     ],
     [
-      "E09000007",
+      "E09000028",
       "is_a",
       "Municipality"
     ]

@@ -16,52 +16,22 @@
   "question": "Which NUTS2 region is Coopers within?",
   "facts": [
     [
-      "P0281",
-      "is_a",
-      "Pharmacy"
-    ],
-    [
-      "UKI72",
-      "is_a",
-      "NUTS3"
-    ],
-    [
       "E09000005",
       "within",
       "UKI72"
     ],
     [
-      "P0007",
+      "UKI7",
       "is_a",
-      "PetrolStation"
+      "NUTS2"
     ],
     [
-      "UKI71",
-      "is_a",
-      "NUTS3"
+      "E09000005",
+      "adjacent_to",
+      "E09000033"
     ],
     [
-      "E09000003",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "P0200",
-      "within",
-      "E09000024"
-    ],
-    [
-      "E09000030",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "P0275",
-      "is_a",
-      "Hospital"
-    ],
-    [
-      "E09000009",
+      "E09000020",
       "is_a",
       "Municipality"
     ],
@@ -71,22 +41,117 @@
       "UKI7"
     ],
     [
-      "P0026",
+      "V0012",
       "is_a",
-      "Hospital"
+      "VeterinaryClinic"
     ],
     [
-      "UKI53",
-      "within",
-      "UKI5"
+      "P0222",
+      "is_a",
+      "TrainStation"
     ],
     [
-      "E09000019",
+      "UKI",
+      "is_a",
+      "NUTS1"
+    ],
+    [
+      "E09000033",
       "is_a",
       "Municipality"
     ],
     [
-      "P0253",
+      "UKI72",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "UKI61",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "E09000020",
+      "within",
+      "UKI33"
+    ],
+    [
+      "P0054",
+      "within",
+      "E09000007"
+    ],
+    [
+      "P0183",
+      "within",
+      "E09000011"
+    ],
+    [
+      "P0134",
+      "within",
+      "E09000005"
+    ],
+    [
+      "P0108",
+      "within",
+      "E09000017"
+    ],
+    [
+      "P0263",
+      "within",
+      "E09000023"
+    ],
+    [
+      "E09000007",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0109",
+      "is_a",
+      "TrainStation"
+    ],
+    [
+      "E09000017",
+      "within",
+      "UKI74"
+    ],
+    [
+      "UKI45",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "UK",
+      "is_a",
+      "NUTS0"
+    ],
+    [
+      "P0148",
+      "is_a",
+      "Clinic"
+    ],
+    [
+      "P0291",
+      "within",
+      "E09000033"
+    ],
+    [
+      "P0094",
+      "is_a",
+      "Hospital"
+    ],
+    [
+      "UKI45",
+      "adjacent_to",
+      "UKI61"
+    ],
+    [
+      "P0269",
+      "within",
+      "E09000003"
+    ],
+    [
+      "P0007",
       "is_a",
       "PetrolStation"
     ],
@@ -96,122 +161,42 @@
       "Municipality"
     ],
     [
-      "UKI7",
+      "E09000017",
       "is_a",
-      "NUTS2"
+      "Municipality"
     ],
     [
-      "UKI53",
+      "E09000011",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0165",
+      "within",
+      "E09000016"
+    ],
+    [
+      "V0028",
+      "is_a",
+      "VeterinaryClinic"
+    ],
+    [
+      "V0016",
+      "is_a",
+      "VeterinaryClinic"
+    ],
+    [
+      "V0027",
+      "is_a",
+      "VeterinaryClinic"
+    ],
+    [
+      "UKI33",
       "is_a",
       "NUTS3"
     ],
     [
-      "P0145",
-      "is_a",
-      "Supermarket"
-    ],
-    [
-      "E09000031",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "E09000025",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "P0229",
-      "within",
-      "E09000030"
-    ],
-    [
-      "P0234",
-      "is_a",
-      "Supermarket"
-    ],
-    [
-      "E09000003",
-      "adjacent_to",
-      "E09000010"
-    ],
-    [
-      "P0045",
-      "is_a",
-      "Pharmacy"
-    ],
-    [
-      "P0264",
-      "within",
-      "E09000009"
-    ],
-    [
-      "UKI5",
-      "is_a",
-      "NUTS2"
-    ],
-    [
-      "UKI71",
-      "adjacent_to",
-      "UKI74"
-    ],
-    [
-      "P0134",
-      "within",
-      "E09000005"
-    ],
-    [
-      "P0091",
-      "within",
-      "E09000031"
-    ],
-    [
-      "P0289",
-      "within",
-      "E09000033"
-    ],
-    [
-      "UKI43",
-      "is_a",
-      "NUTS3"
-    ],
-    [
-      "E09000024",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "E09000033",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "P0251",
-      "within",
-      "E09000025"
-    ],
-    [
-      "E09000010",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "E09000003",
-      "adjacent_to",
-      "E09000005"
-    ],
-    [
-      "E09000005",
-      "adjacent_to",
-      "E09000033"
-    ],
-    [
-      "P0108",
-      "within",
-      "E09000003"
-    ],
-    [
-      "E09000022",
+      "E09000016",
       "is_a",
       "Municipality"
     ],
@@ -221,37 +206,57 @@
       "NUTS3"
     ],
     [
-      "V0022",
+      "E09000006",
       "is_a",
-      "VeterinaryClinic"
+      "Municipality"
     ],
     [
-      "E09000019",
+      "E09000008",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "E09000003",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0037",
+      "is_a",
+      "PetrolStation"
+    ],
+    [
+      "UKI",
       "within",
-      "UKI43"
+      "UK"
     ],
     [
-      "P0072",
+      "P0030",
+      "is_a",
+      "Pharmacy"
+    ],
+    [
+      "E09000006",
       "within",
-      "E09000022"
+      "UKI61"
     ],
     [
-      "V0011",
-      "is_a",
-      "VeterinaryClinic"
+      "P0281",
+      "within",
+      "E09000008"
     ],
     [
-      "V0030",
+      "E09000023",
       "is_a",
-      "VeterinaryClinic"
+      "Municipality"
     ]
   ],
   "proof_facts": [
+    0,
     1,
-    2,
-    10,
-    15,
-    16,
+    4,
+    9,
+    14,
     28
   ],
   "answer_type": "value",

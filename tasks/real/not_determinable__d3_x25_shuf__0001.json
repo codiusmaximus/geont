@@ -13,202 +13,162 @@
     "closed_world"
   ],
   "anonymised": false,
-  "question": "Which NUTS2 region is The University of Law - London Bloomsbury within?",
+  "question": "Which NUTS2 region is Lidl #3 within?",
   "facts": [
     [
-      "P0042",
+      "UKI71",
       "is_a",
-      "School"
+      "NUTS3"
     ],
     [
-      "E09000008",
+      "UKI53",
       "is_a",
-      "Municipality"
+      "NUTS3"
     ],
     [
-      "E09000001",
-      "adjacent_to",
-      "E09000028"
-    ],
-    [
-      "P0140",
-      "within",
-      "E09000005"
-    ],
-    [
-      "E09000016",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "E09000014",
+      "E09000025",
       "adjacent_to",
       "E09000031"
     ],
     [
-      "E09000005",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "UKI71",
-      "within",
-      "UKI7"
-    ],
-    [
-      "P0151",
-      "is_a",
-      "University"
-    ],
-    [
-      "P0124",
-      "is_a",
-      "School"
-    ],
-    [
-      "P0250",
-      "is_a",
-      "School"
-    ],
-    [
-      "P0229",
-      "is_a",
-      "School"
-    ],
-    [
-      "E09000026",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "E09000002",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "P0286",
-      "within",
-      "E09000030"
-    ],
-    [
-      "E09000014",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "E09000001",
-      "is_a",
-      "Municipality"
-    ],
-    [
       "P0061",
       "within",
-      "E09000007"
+      "E09000028"
     ],
     [
-      "P0075",
+      "P0031",
       "is_a",
-      "University"
+      "Supermarket"
     ],
     [
-      "UKI7",
-      "is_a",
-      "NUTS2"
-    ],
-    [
-      "E09000022",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "UKI31",
+      "UKI44",
       "is_a",
       "NUTS3"
-    ],
-    [
-      "E09000015",
-      "within",
-      "UKI74"
-    ],
-    [
-      "E09000002",
-      "adjacent_to",
-      "E09000016"
-    ],
-    [
-      "P0074",
-      "is_a",
-      "University"
-    ],
-    [
-      "UKI74",
-      "is_a",
-      "NUTS3"
-    ],
-    [
-      "E09000007",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "P0291",
-      "within",
-      "E09000026"
-    ],
-    [
-      "E09000031",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "P0153",
-      "within",
-      "E09000002"
-    ],
-    [
-      "E09000028",
-      "is_a",
-      "Municipality"
-    ],
-    [
-      "P0270",
-      "within",
-      "E09000021"
-    ],
-    [
-      "P0222",
-      "within",
-      "E09000023"
-    ],
-    [
-      "P0012",
-      "is_a",
-      "School"
     ],
     [
       "E09000008",
-      "adjacent_to",
-      "E09000022"
-    ],
-    [
-      "E09000015",
       "is_a",
       "Municipality"
     ],
     [
-      "E09000007",
-      "within",
-      "UKI31"
+      "UKI45",
+      "adjacent_to",
+      "UKI63"
     ],
     [
-      "UKI71",
+      "P0051",
+      "is_a",
+      "ConvenienceStore"
+    ],
+    [
+      "E09000006",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0157",
+      "is_a",
+      "Supermarket"
+    ],
+    [
+      "P0272",
+      "within",
+      "E09000025"
+    ],
+    [
+      "UKI45",
       "is_a",
       "NUTS3"
     ],
     [
-      "P0187",
+      "P0300",
       "is_a",
-      "University"
+      "ConvenienceStore"
+    ],
+    [
+      "P0244",
+      "is_a",
+      "Supermarket"
+    ],
+    [
+      "P0159",
+      "within",
+      "E09000006"
+    ],
+    [
+      "P0041",
+      "within",
+      "E09000008"
+    ],
+    [
+      "P0047",
+      "is_a",
+      "ConvenienceStore"
+    ],
+    [
+      "P0034",
+      "is_a",
+      "Supermarket"
+    ],
+    [
+      "P0150",
+      "is_a",
+      "ConvenienceStore"
+    ],
+    [
+      "E09000028",
+      "within",
+      "UKI44"
+    ],
+    [
+      "P0217",
+      "within",
+      "E09000033"
+    ],
+    [
+      "P0087",
+      "within",
+      "E09000033"
+    ],
+    [
+      "P0184",
+      "within",
+      "E09000006"
+    ],
+    [
+      "UKI43",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "E09000025",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "UKI54",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "P0256",
+      "is_a",
+      "ConvenienceStore"
+    ],
+    [
+      "P0123",
+      "is_a",
+      "Supermarket"
+    ],
+    [
+      "P0287",
+      "within",
+      "E09000033"
+    ],
+    [
+      "E09000033",
+      "is_a",
+      "Municipality"
     ],
     [
       "E09000023",
@@ -216,41 +176,66 @@
       "Municipality"
     ],
     [
-      "P0155",
-      "is_a",
-      "University"
-    ],
-    [
-      "E09000030",
+      "E09000012",
       "is_a",
       "Municipality"
     ],
     [
-      "P0161",
+      "P0209",
       "is_a",
-      "University"
+      "ConvenienceStore"
     ],
     [
-      "E09000021",
+      "UKI43",
+      "adjacent_to",
+      "UKI53"
+    ],
+    [
+      "UKI43",
+      "adjacent_to",
+      "UKI71"
+    ],
+    [
+      "E09000001",
+      "adjacent_to",
+      "E09000012"
+    ],
+    [
+      "UKI63",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "E09000031",
       "is_a",
       "Municipality"
     ],
     [
-      "P0213",
-      "is_a",
-      "University"
+      "E09000006",
+      "adjacent_to",
+      "E09000023"
     ],
     [
-      "P0300",
+      "E09000001",
       "is_a",
-      "University"
+      "Municipality"
+    ],
+    [
+      "E09000028",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "UKI54",
+      "adjacent_to",
+      "UKI71"
     ]
   ],
   "proof_facts": [
-    17,
-    21,
-    26,
-    36
+    3,
+    5,
+    20,
+    41
   ],
   "answer_type": "CANNOT_DETERMINE",
   "answer": "CANNOT_DETERMINE",

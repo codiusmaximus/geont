@@ -14,60 +14,40 @@
     "is_a_inheritance"
   ],
   "anonymised": false,
-  "question": "Which Healthcare places are within Enfield?",
+  "question": "Which Healthcare places are within Harrow and Hillingdon?",
   "facts": [
     [
-      "P0128",
+      "P0198",
       "within",
-      "E09000010"
+      "E09000017"
     ],
     [
-      "E09000010",
+      "E09000017",
       "within",
-      "UKI54"
+      "UKI74"
     ],
     [
-      "P0128",
-      "is_a",
-      "Clinic"
-    ],
-    [
-      "P0180",
-      "within",
-      "E09000010"
-    ],
-    [
-      "P0180",
-      "is_a",
-      "Pharmacy"
-    ],
-    [
-      "P0192",
-      "within",
-      "E09000010"
-    ],
-    [
-      "P0192",
+      "P0198",
       "is_a",
       "Hospital"
     ],
     [
-      "P0227",
+      "P0299",
       "within",
-      "E09000010"
+      "E09000017"
     ],
     [
-      "P0227",
+      "P0299",
       "is_a",
       "Hospital"
     ],
     [
-      "E09000010",
+      "E09000017",
       "is_a",
       "Municipality"
     ],
     [
-      "UKI54",
+      "UKI74",
       "is_a",
       "NUTS3"
     ]
@@ -79,18 +59,12 @@
     3,
     4,
     5,
-    6,
-    7,
-    8,
-    9,
-    10
+    6
   ],
   "answer_type": "set",
   "answer": [
-    "P0128",
-    "P0180",
-    "P0192",
-    "P0227"
+    "P0198",
+    "P0299"
   ],
   "seed": 42
 }

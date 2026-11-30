@@ -90,3 +90,10 @@ def test_every_entity_name_is_distinct():
     for field in ("name", "anon"):
         names = [record[field].casefold() for record in entities.values()]
         assert len(names) == len(set(names)), field
+
+
+def test_category_questions_are_distinct_and_balanced():
+    tasks, _entities = build_tasks()
+    categories = [task for task in tasks if task["type"] == "category_inference" and not task["anonymised"]]
+    assert len({task["question"] for task in categories}) == len(categories) == 12
+    assert sum(task["answer"] is True for task in categories) == 6
