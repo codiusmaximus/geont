@@ -16,34 +16,34 @@
   "question": "Is F185 a Healthcare facility?",
   "facts": [
     [
-      "P0142",
-      "within",
-      "E09000007"
-    ],
-    [
-      "P0062",
+      "UKI33",
       "is_a",
-      "Clinic"
+      "NUTS3"
     ],
     [
-      "UKI31",
-      "adjacent_to",
-      "UKI41"
+      "E09000024",
+      "is_a",
+      "Municipality"
     ],
     [
-      "V0025",
+      "UKI74",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "E09000007",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "E09000005",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "V0003",
       "is_a",
       "VeterinaryClinic"
-    ],
-    [
-      "P0085",
-      "is_a",
-      "Clinic"
-    ],
-    [
-      "P0255",
-      "is_a",
-      "Hospital"
     ],
     [
       "P0245",
@@ -51,14 +51,19 @@
       "Hospital"
     ],
     [
-      "P0282",
+      "P0142",
       "within",
-      "E09000014"
+      "E09000007"
     ],
     [
-      "P0192",
+      "UKI7",
       "is_a",
-      "Hospital"
+      "NUTS2"
+    ],
+    [
+      "UKI41",
+      "is_a",
+      "NUTS3"
     ],
     [
       "P0221",
@@ -66,29 +71,19 @@
       "Hospital"
     ],
     [
-      "E09000018",
-      "adjacent_to",
-      "E09000027"
-    ],
-    [
-      "UKI44",
-      "adjacent_to",
-      "UKI51"
-    ],
-    [
-      "UKI74",
+      "E09000013",
       "within",
-      "UKI7"
+      "UKI33"
     ],
     [
-      "P0200",
-      "within",
-      "E09000024"
+      "E09000027",
+      "is_a",
+      "Municipality"
     ],
     [
-      "P0135",
-      "within",
-      "E09000023"
+      "E09000023",
+      "is_a",
+      "Municipality"
     ],
     [
       "V0016",
@@ -96,9 +91,99 @@
       "VeterinaryClinic"
     ],
     [
-      "P0021",
+      "P0208",
+      "is_a",
+      "ParcelShop"
+    ],
+    [
+      "E09000018",
+      "adjacent_to",
+      "E09000027"
+    ],
+    [
+      "V0009",
+      "is_a",
+      "VeterinaryClinic"
+    ],
+    [
+      "E09000033",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0062",
+      "is_a",
+      "Clinic"
+    ],
+    [
+      "E09000020",
+      "adjacent_to",
+      "E09000033"
+    ],
+    [
+      "UKI31",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "P0135",
       "within",
-      "E09000007"
+      "E09000023"
+    ],
+    [
+      "UKI44",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "E09000020",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0282",
+      "within",
+      "E09000014"
+    ],
+    [
+      "UKI74",
+      "within",
+      "UKI7"
+    ],
+    [
+      "V0025",
+      "is_a",
+      "VeterinaryClinic"
+    ],
+    [
+      "UKI51",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "P0085",
+      "is_a",
+      "Clinic"
+    ],
+    [
+      "P0200",
+      "within",
+      "E09000024"
+    ],
+    [
+      "P0192",
+      "is_a",
+      "Hospital"
+    ],
+    [
+      "E09000018",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "UKI44",
+      "adjacent_to",
+      "UKI51"
     ],
     [
       "P0185",
@@ -106,9 +191,29 @@
       "Hospital"
     ],
     [
-      "V0003",
+      "P0255",
       "is_a",
-      "VeterinaryClinic"
+      "Hospital"
+    ],
+    [
+      "E09000014",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "UKI31",
+      "adjacent_to",
+      "UKI41"
+    ],
+    [
+      "P0068",
+      "is_a",
+      "Hospital"
+    ],
+    [
+      "E09000013",
+      "is_a",
+      "Municipality"
     ],
     [
       "P0096",
@@ -121,33 +226,13 @@
       "E09000005"
     ],
     [
-      "E09000020",
-      "adjacent_to",
-      "E09000033"
-    ],
-    [
-      "P0208",
-      "is_a",
-      "ParcelShop"
-    ],
-    [
-      "E09000013",
+      "P0021",
       "within",
-      "UKI33"
-    ],
-    [
-      "V0009",
-      "is_a",
-      "VeterinaryClinic"
-    ],
-    [
-      "P0068",
-      "is_a",
-      "Hospital"
+      "E09000007"
     ]
   ],
   "proof_facts": [
-    17
+    34
   ],
   "answer_type": "bool",
   "answer": true,

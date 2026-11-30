@@ -17,54 +17,14 @@
   "question": "Which Healthcare places are within U005?",
   "facts": [
     [
-      "P0183",
+      "P0091",
       "is_a",
-      "PetrolStation"
+      "School"
     ],
     [
-      "P0288",
-      "is_a",
-      "Clinic"
-    ],
-    [
-      "P0082",
-      "is_a",
-      "ParcelLocker"
-    ],
-    [
-      "UKI53",
-      "within",
-      "UKI5"
-    ],
-    [
-      "P0094",
-      "is_a",
-      "Pharmacy"
-    ],
-    [
-      "P0011",
+      "P0018",
       "is_a",
       "Hospital"
-    ],
-    [
-      "E09000008",
-      "within",
-      "UKI62"
-    ],
-    [
-      "V0032",
-      "is_a",
-      "VeterinaryClinic"
-    ],
-    [
-      "P0075",
-      "within",
-      "E09000030"
-    ],
-    [
-      "E09000012",
-      "adjacent_to",
-      "E09000025"
     ],
     [
       "P0277",
@@ -72,239 +32,9 @@
       "E09000014"
     ],
     [
-      "E09000008",
-      "adjacent_to",
-      "E09000022"
-    ],
-    [
-      "V0008",
-      "is_a",
-      "VeterinaryClinic"
-    ],
-    [
-      "P0216",
-      "within",
-      "E09000030"
-    ],
-    [
-      "P0089",
-      "is_a",
-      "TrainStation"
-    ],
-    [
-      "P0298",
-      "within",
-      "E09000026"
-    ],
-    [
-      "E09000026",
-      "within",
-      "UKI53"
-    ],
-    [
-      "UKI73",
-      "adjacent_to",
-      "UKI75"
-    ],
-    [
-      "P0296",
-      "is_a",
-      "Hospital"
-    ],
-    [
       "E09000012",
       "adjacent_to",
-      "E09000014"
-    ],
-    [
-      "P0066",
-      "is_a",
-      "PetrolStation"
-    ],
-    [
-      "P0280",
-      "is_a",
-      "Pharmacy"
-    ],
-    [
-      "P0146",
-      "is_a",
-      "Supermarket"
-    ],
-    [
-      "P0091",
-      "is_a",
-      "School"
-    ],
-    [
-      "P0273",
-      "is_a",
-      "PostOffice"
-    ],
-    [
-      "P0177",
-      "within",
-      "E09000017"
-    ],
-    [
-      "P0266",
-      "is_a",
-      "Clinic"
-    ],
-    [
-      "V0019",
-      "is_a",
-      "VeterinaryClinic"
-    ],
-    [
-      "P0195",
-      "is_a",
-      "ConvenienceStore"
-    ],
-    [
-      "P0206",
-      "is_a",
-      "Hospital"
-    ],
-    [
-      "P0299",
-      "within",
-      "E09000017"
-    ],
-    [
-      "P0285",
-      "is_a",
-      "Hospital"
-    ],
-    [
-      "P0068",
-      "is_a",
-      "Hospital"
-    ],
-    [
-      "E09000004",
-      "within",
-      "UKI51"
-    ],
-    [
-      "UKI63",
-      "within",
-      "UKI6"
-    ],
-    [
-      "E09000004",
-      "adjacent_to",
-      "E09000011"
-    ],
-    [
-      "P0118",
-      "within",
-      "E09000011"
-    ],
-    [
-      "P0291",
-      "is_a",
-      "PetrolStation"
-    ],
-    [
-      "P0238",
-      "is_a",
-      "ParcelLocker"
-    ],
-    [
-      "E09000010",
-      "within",
-      "UKI54"
-    ],
-    [
-      "P0220",
-      "is_a",
-      "TrainStation"
-    ],
-    [
-      "P0059",
-      "within",
-      "E09000006"
-    ],
-    [
-      "V0015",
-      "is_a",
-      "VeterinaryClinic"
-    ],
-    [
-      "P0078",
-      "is_a",
-      "Clinic"
-    ],
-    [
-      "P0032",
-      "is_a",
-      "TrainStation"
-    ],
-    [
-      "P0010",
-      "is_a",
-      "Hospital"
-    ],
-    [
-      "P0128",
-      "is_a",
-      "Clinic"
-    ],
-    [
-      "P0236",
-      "is_a",
-      "ParcelLocker"
-    ],
-    [
-      "P0111",
-      "within",
-      "E09000002"
-    ],
-    [
-      "E09000009",
-      "within",
-      "UKI73"
-    ],
-    [
-      "P0255",
-      "is_a",
-      "Hospital"
-    ],
-    [
-      "P0215",
-      "is_a",
-      "Hospital"
-    ],
-    [
-      "P0268",
-      "within",
-      "E09000017"
-    ],
-    [
-      "P0092",
-      "is_a",
-      "Hospital"
-    ],
-    [
-      "P0199",
-      "is_a",
-      "PostOffice"
-    ],
-    [
-      "P0119",
-      "within",
       "E09000025"
-    ],
-    [
-      "P0298",
-      "is_a",
-      "Hospital"
-    ],
-    [
-      "P0026",
-      "is_a",
-      "Hospital"
     ],
     [
       "P0117",
@@ -317,9 +47,284 @@
       "E09000025"
     ],
     [
-      "P0112",
+      "E09000010",
+      "within",
+      "UKI54"
+    ],
+    [
+      "P0219",
+      "is_a",
+      "ParcelLocker"
+    ],
+    [
+      "P0287",
+      "within",
+      "E09000021"
+    ],
+    [
+      "P0268",
+      "within",
+      "E09000017"
+    ],
+    [
+      "V0032",
+      "is_a",
+      "VeterinaryClinic"
+    ],
+    [
+      "E09000008",
+      "adjacent_to",
+      "E09000022"
+    ],
+    [
+      "UKI52",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "P0199",
+      "is_a",
+      "PostOffice"
+    ],
+    [
+      "E09000023",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0273",
+      "is_a",
+      "PostOffice"
+    ],
+    [
+      "P0177",
+      "within",
+      "E09000017"
+    ],
+    [
+      "P0245",
+      "is_a",
+      "Hospital"
+    ],
+    [
+      "P0032",
+      "is_a",
+      "TrainStation"
+    ],
+    [
+      "E09000014",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "UKI34",
+      "adjacent_to",
+      "UKI75"
+    ],
+    [
+      "P0249",
+      "within",
+      "E09000023"
+    ],
+    [
+      "P0183",
+      "is_a",
+      "PetrolStation"
+    ],
+    [
+      "P0291",
+      "is_a",
+      "PetrolStation"
+    ],
+    [
+      "V0040",
+      "is_a",
+      "VeterinaryClinic"
+    ],
+    [
+      "UKI63",
+      "within",
+      "UKI6"
+    ],
+    [
+      "P0010",
+      "is_a",
+      "Hospital"
+    ],
+    [
+      "P0207",
+      "is_a",
+      "Supermarket"
+    ],
+    [
+      "P0195",
+      "is_a",
+      "ConvenienceStore"
+    ],
+    [
+      "UKI73",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "P0170",
+      "within",
+      "E09000004"
+    ],
+    [
+      "P0065",
+      "within",
+      "E09000003"
+    ],
+    [
+      "E09000007",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0146",
+      "is_a",
+      "Supermarket"
+    ],
+    [
+      "E09000019",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0192",
+      "within",
+      "E09000010"
+    ],
+    [
+      "P0189",
+      "is_a",
+      "Pharmacy"
+    ],
+    [
+      "E09000002",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "E09000009",
+      "within",
+      "UKI73"
+    ],
+    [
+      "P0221",
+      "is_a",
+      "Hospital"
+    ],
+    [
+      "P0263",
+      "is_a",
+      "Hospital"
+    ],
+    [
+      "P0118",
+      "within",
+      "E09000011"
+    ],
+    [
+      "P0280",
+      "is_a",
+      "Pharmacy"
+    ],
+    [
+      "E09000021",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "V0006",
+      "is_a",
+      "VeterinaryClinic"
+    ],
+    [
+      "P0078",
+      "within",
+      "E09000016"
+    ],
+    [
+      "E09000025",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "E09000004",
+      "adjacent_to",
+      "E09000011"
+    ],
+    [
+      "P0204",
+      "within",
+      "E09000015"
+    ],
+    [
+      "P0111",
+      "within",
+      "E09000002"
+    ],
+    [
+      "V0022",
+      "is_a",
+      "VeterinaryClinic"
+    ],
+    [
+      "P0180",
+      "is_a",
+      "Pharmacy"
+    ],
+    [
+      "UKI31",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "P0128",
       "is_a",
       "Clinic"
+    ],
+    [
+      "P0285",
+      "is_a",
+      "Hospital"
+    ],
+    [
+      "E09000010",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "UKI52",
+      "adjacent_to",
+      "UKI53"
+    ],
+    [
+      "E09000008",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0092",
+      "is_a",
+      "Hospital"
+    ],
+    [
+      "P0222",
+      "within",
+      "E09000023"
+    ],
+    [
+      "P0110",
+      "within",
+      "E09000009"
+    ],
+    [
+      "UKI51",
+      "within",
+      "UKI5"
     ],
     [
       "P0141",
@@ -327,7 +332,72 @@
       "TrainStation"
     ],
     [
-      "P0227",
+      "E09000016",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "UKI53",
+      "within",
+      "UKI5"
+    ],
+    [
+      "V0034",
+      "is_a",
+      "VeterinaryClinic"
+    ],
+    [
+      "P0066",
+      "is_a",
+      "PetrolStation"
+    ],
+    [
+      "P0118",
+      "is_a",
+      "Hospital"
+    ],
+    [
+      "P0236",
+      "is_a",
+      "ParcelLocker"
+    ],
+    [
+      "E09000012",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0026",
+      "is_a",
+      "Hospital"
+    ],
+    [
+      "P0163",
+      "is_a",
+      "Hospital"
+    ],
+    [
+      "P0174",
+      "within",
+      "E09000014"
+    ],
+    [
+      "E09000022",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0009",
+      "is_a",
+      "Pharmacy"
+    ],
+    [
+      "UKI51",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "P0093",
       "is_a",
       "Hospital"
     ],
@@ -337,9 +407,149 @@
       "UKI31"
     ],
     [
-      "P0093",
+      "P0180",
+      "within",
+      "E09000010"
+    ],
+    [
+      "E09000011",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0265",
+      "is_a",
+      "ParcelLocker"
+    ],
+    [
+      "P0298",
       "is_a",
       "Hospital"
+    ],
+    [
+      "P0059",
+      "within",
+      "E09000006"
+    ],
+    [
+      "P0238",
+      "is_a",
+      "ParcelLocker"
+    ],
+    [
+      "P0011",
+      "is_a",
+      "Hospital"
+    ],
+    [
+      "P0112",
+      "within",
+      "E09000026"
+    ],
+    [
+      "E09000015",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "UKI5",
+      "is_a",
+      "NUTS2"
+    ],
+    [
+      "E09000026",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "UKI73",
+      "adjacent_to",
+      "UKI75"
+    ],
+    [
+      "E09000026",
+      "within",
+      "UKI53"
+    ],
+    [
+      "P0082",
+      "is_a",
+      "ParcelLocker"
+    ],
+    [
+      "P0125",
+      "is_a",
+      "Hospital"
+    ],
+    [
+      "P0201",
+      "within",
+      "E09000013"
+    ],
+    [
+      "E09000004",
+      "within",
+      "UKI51"
+    ],
+    [
+      "V0023",
+      "is_a",
+      "VeterinaryClinic"
+    ],
+    [
+      "E09000012",
+      "adjacent_to",
+      "E09000014"
+    ],
+    [
+      "P0112",
+      "is_a",
+      "Clinic"
+    ],
+    [
+      "V0019",
+      "is_a",
+      "VeterinaryClinic"
+    ],
+    [
+      "P0185",
+      "is_a",
+      "Hospital"
+    ],
+    [
+      "E09000009",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0296",
+      "is_a",
+      "Hospital"
+    ],
+    [
+      "P0102",
+      "is_a",
+      "Pharmacy"
+    ],
+    [
+      "P0068",
+      "is_a",
+      "Hospital"
+    ],
+    [
+      "V0012",
+      "is_a",
+      "VeterinaryClinic"
+    ],
+    [
+      "UKI62",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "UKI75",
+      "is_a",
+      "NUTS3"
     ],
     [
       "P0280",
@@ -347,9 +557,24 @@
       "E09000031"
     ],
     [
+      "P0016",
+      "is_a",
+      "Hospital"
+    ],
+    [
       "UKI54",
       "within",
       "UKI5"
+    ],
+    [
+      "P0166",
+      "within",
+      "E09000023"
+    ],
+    [
+      "V0014",
+      "is_a",
+      "VeterinaryClinic"
     ],
     [
       "UKI52",
@@ -357,14 +582,19 @@
       "UKI5"
     ],
     [
-      "P0009",
+      "P0215",
       "is_a",
-      "Pharmacy"
+      "Hospital"
     ],
     [
-      "P0102",
+      "P0255",
       "is_a",
-      "Pharmacy"
+      "Hospital"
+    ],
+    [
+      "E09000004",
+      "is_a",
+      "Municipality"
     ],
     [
       "E09000011",
@@ -377,19 +607,34 @@
       "UKI52"
     ],
     [
-      "P0049",
-      "is_a",
-      "Hospital"
-    ],
-    [
-      "P0249",
+      "P0119",
       "within",
-      "E09000023"
+      "E09000025"
     ],
     [
-      "P0219",
+      "E09000021",
+      "adjacent_to",
+      "E09000032"
+    ],
+    [
+      "P0007",
+      "within",
+      "E09000018"
+    ],
+    [
+      "E09000003",
       "is_a",
-      "ParcelLocker"
+      "Municipality"
+    ],
+    [
+      "UKI73",
+      "adjacent_to",
+      "UKI74"
+    ],
+    [
+      "E09000014",
+      "adjacent_to",
+      "E09000019"
     ],
     [
       "P0111",
@@ -402,9 +647,114 @@
       "Hospital"
     ],
     [
+      "P0134",
+      "is_a",
+      "Pharmacy"
+    ],
+    [
+      "P0078",
+      "is_a",
+      "Clinic"
+    ],
+    [
+      "E09000007",
+      "adjacent_to",
+      "E09000019"
+    ],
+    [
+      "E09000002",
+      "adjacent_to",
+      "E09000026"
+    ],
+    [
+      "E09000031",
+      "within",
+      "UKI53"
+    ],
+    [
+      "P0089",
+      "is_a",
+      "TrainStation"
+    ],
+    [
+      "P0299",
+      "within",
+      "E09000017"
+    ],
+    [
+      "P0147",
+      "is_a",
+      "PostOffice"
+    ],
+    [
+      "V0015",
+      "is_a",
+      "VeterinaryClinic"
+    ],
+    [
+      "P0298",
+      "within",
+      "E09000026"
+    ],
+    [
+      "UKI53",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "E09000006",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "UKI34",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "P0227",
+      "within",
+      "E09000010"
+    ],
+    [
+      "P0206",
+      "is_a",
+      "Hospital"
+    ],
+    [
+      "E09000013",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "UKI6",
+      "is_a",
+      "NUTS2"
+    ],
+    [
       "E09000016",
       "within",
       "UKI52"
+    ],
+    [
+      "P0075",
+      "within",
+      "E09000030"
+    ],
+    [
+      "E09000031",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "E09000030",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0266",
+      "is_a",
+      "Clinic"
     ],
     [
       "P0137",
@@ -417,79 +767,34 @@
       "E09000026"
     ],
     [
-      "P0166",
+      "E09000008",
       "within",
-      "E09000023"
+      "UKI62"
     ],
     [
-      "P0118",
+      "UKI74",
       "is_a",
-      "Hospital"
+      "NUTS3"
     ],
     [
-      "P0192",
-      "within",
-      "E09000010"
-    ],
-    [
-      "P0180",
+      "P0094",
       "is_a",
       "Pharmacy"
     ],
     [
-      "P0245",
+      "V0008",
       "is_a",
-      "Hospital"
+      "VeterinaryClinic"
     ],
     [
-      "P0065",
-      "within",
-      "E09000003"
-    ],
-    [
-      "P0128",
-      "within",
-      "E09000010"
-    ],
-    [
-      "P0170",
-      "within",
-      "E09000004"
-    ],
-    [
-      "P0201",
-      "within",
-      "E09000013"
-    ],
-    [
-      "UKI52",
-      "adjacent_to",
-      "UKI53"
-    ],
-    [
-      "P0185",
+      "E09000032",
       "is_a",
-      "Hospital"
+      "Municipality"
     ],
     [
-      "P0221",
+      "UKI54",
       "is_a",
-      "Hospital"
-    ],
-    [
-      "P0007",
-      "within",
-      "E09000018"
-    ],
-    [
-      "P0163",
-      "is_a",
-      "Hospital"
-    ],
-    [
-      "P0018",
-      "is_a",
-      "Hospital"
+      "NUTS3"
     ],
     [
       "P0190",
@@ -497,49 +802,14 @@
       "ConvenienceStore"
     ],
     [
-      "P0078",
-      "within",
-      "E09000016"
-    ],
-    [
-      "P0227",
+      "P0128",
       "within",
       "E09000010"
     ],
     [
-      "P0180",
+      "P0216",
       "within",
-      "E09000010"
-    ],
-    [
-      "P0207",
-      "is_a",
-      "Supermarket"
-    ],
-    [
-      "P0265",
-      "is_a",
-      "ParcelLocker"
-    ],
-    [
-      "P0134",
-      "is_a",
-      "Pharmacy"
-    ],
-    [
-      "E09000014",
-      "adjacent_to",
-      "E09000019"
-    ],
-    [
-      "P0189",
-      "is_a",
-      "Pharmacy"
-    ],
-    [
-      "P0147",
-      "is_a",
-      "PostOffice"
+      "E09000030"
     ],
     [
       "E09000025",
@@ -547,94 +817,19 @@
       "E09000026"
     ],
     [
-      "P0110",
-      "within",
-      "E09000009"
-    ],
-    [
-      "V0040",
-      "is_a",
-      "VeterinaryClinic"
-    ],
-    [
-      "E09000007",
-      "adjacent_to",
-      "E09000019"
-    ],
-    [
-      "V0034",
-      "is_a",
-      "VeterinaryClinic"
-    ],
-    [
-      "P0125",
+      "P0227",
       "is_a",
       "Hospital"
     ],
     [
-      "V0022",
+      "P0288",
       "is_a",
-      "VeterinaryClinic"
+      "Clinic"
     ],
     [
-      "P0287",
-      "within",
-      "E09000021"
-    ],
-    [
-      "E09000021",
-      "adjacent_to",
-      "E09000032"
-    ],
-    [
-      "UKI34",
-      "adjacent_to",
-      "UKI75"
-    ],
-    [
-      "P0263",
+      "P0049",
       "is_a",
       "Hospital"
-    ],
-    [
-      "P0174",
-      "within",
-      "E09000014"
-    ],
-    [
-      "V0012",
-      "is_a",
-      "VeterinaryClinic"
-    ],
-    [
-      "P0112",
-      "within",
-      "E09000026"
-    ],
-    [
-      "P0275",
-      "is_a",
-      "Hospital"
-    ],
-    [
-      "V0014",
-      "is_a",
-      "VeterinaryClinic"
-    ],
-    [
-      "E09000031",
-      "within",
-      "UKI53"
-    ],
-    [
-      "V0023",
-      "is_a",
-      "VeterinaryClinic"
-    ],
-    [
-      "E09000002",
-      "adjacent_to",
-      "E09000026"
     ],
     [
       "P0073",
@@ -642,39 +837,34 @@
       "E09000025"
     ],
     [
-      "UKI51",
-      "within",
-      "UKI5"
-    ],
-    [
-      "P0204",
-      "within",
-      "E09000015"
-    ],
-    [
-      "P0222",
-      "within",
-      "E09000023"
-    ],
-    [
-      "UKI73",
-      "adjacent_to",
-      "UKI74"
-    ],
-    [
-      "V0006",
-      "is_a",
-      "VeterinaryClinic"
-    ],
-    [
       "E09000010",
       "adjacent_to",
       "E09000031"
     ],
     [
-      "P0016",
+      "P0275",
       "is_a",
       "Hospital"
+    ],
+    [
+      "E09000018",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "UKI63",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "E09000017",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0220",
+      "is_a",
+      "TrainStation"
     ],
     [
       "P0170",
@@ -683,39 +873,51 @@
     ]
   ],
   "proof_facts": [
-    3,
-    15,
-    16,
-    21,
-    33,
-    36,
-    39,
-    43,
-    46,
-    48,
-    56,
-    60,
-    62,
-    65,
-    66,
+    6,
+    12,
+    30,
+    35,
+    37,
+    41,
+    42,
+    45,
+    49,
+    51,
+    53,
+    55,
+    61,
+    63,
+    64,
     67,
-    70,
-    71,
     75,
-    76,
-    77,
+    78,
+    79,
     81,
-    82,
-    83,
-    86,
+    85,
     87,
-    96,
+    88,
+    90,
+    94,
     97,
-    98,
-    118,
-    121,
+    107,
+    109,
+    112,
+    115,
+    116,
+    117,
+    124,
     125,
-    132
+    127,
+    130,
+    135,
+    136,
+    139,
+    143,
+    145,
+    155,
+    157,
+    160,
+    170
   ],
   "answer_type": "set",
   "answer": [

@@ -53,14 +53,14 @@ def load_world() -> World:
     triples = [(str(row.s), str(row.p), str(row.o)) for row in facts_frame.itertuples(index=False)]
     ontology = [triple for triple in triples if triple[1] == "subclass_of"]
     direct = [triple for triple in triples if triple[1] != "subclass_of"]
-    names = {place["place_id"]: place["name"] for place in places}
-    names.update({region["region_id"]: region["name"] for region in regions})
+    display = display_names(places, regions)
     entities = {}
     for index, place in enumerate(sorted(places, key=lambda item: item["place_id"]), start=1):
-        entities[place["place_id"]] = {"name": place["name"], "anon": f"F{index:03d}", "kind": "place"}
+        entities[place["place_id"]] = {"name": display[place["place_id"]], "anon": f"F{index:03d}", "kind": "place"}
     ordered_regions = sorted(regions, key=lambda item: (LEVELS.index(item["level"]), item["region_id"]))
     for index, region in enumerate(ordered_regions, start=1):
-        entities[region["region_id"]] = {"name": region["name"], "anon": f"U{index:03d}", "kind": "region"}
+        entities[region["region_id"]] = {"name": display[region["region_id"]], "anon": f"U{index:03d}", "kind": "region"}
+    names = {entity_id: record["name"] for entity_id, record in entities.items()}
     return World(
         places=places,
         regions=regions,
@@ -71,6 +71,51 @@ def load_world() -> World:
         ontology_facts=ontology,
         entities=entities,
     )
+
+
+def number_repeats(items: list[tuple[str, str]], taken: set[str] | None = None) -> dict[str, str]:
+    """Give every repeated name a neutral number, in id order: ``Lidl #1``, ``Lidl #2``.
+
+    A name that is unique, and not already in ``taken``, is left as it is.
+    The number says nothing about where the place is.
+    """
+    taken = {name.casefold() for name in (taken or set())}
+    counts: dict[str, int] = {}
+    for _entity_id, name in items:
+        counts[name.casefold()] = counts.get(name.casefold(), 0) + 1
+    seen: dict[str, int] = {}
+    out = {}
+    for entity_id, name in sorted(items):
+        key = name.casefold()
+        if counts[key] == 1 and key not in taken:
+            out[entity_id] = name
+            continue
+        seen[key] = seen.get(key, 0) + 1
+        out[entity_id] = f"{name} #{seen[key]}"
+    return out
+
+
+def _borough_name(name: str) -> str:
+    return "City of Westminster" if name == "Westminster" else f"London Borough of {name}"
+
+
+def display_names(places: list[dict], regions: list[dict]) -> dict[str, str]:
+    """Names as the model sees them. Every entity gets a distinct name.
+
+    Overture repeats chain names (16 "InPost", 5 "Lidl"), and ten boroughs share
+    a name with their NUTS3 region. A repeated name makes a fact ambiguous and
+    makes a correct answer unscorable, so a borough that shares its name with
+    a NUTS region takes its official name, and repeated place names are numbered.
+    """
+    nuts_names = {region["name"].casefold() for region in regions if region["level"] != "MUNI"}
+    out = {}
+    for region in regions:
+        name = region["name"]
+        if region["level"] == "MUNI" and name.casefold() in nuts_names:
+            name = _borough_name(name)
+        out[region["region_id"]] = name
+    out.update(number_repeats([(place["place_id"], place["name"]) for place in places], set(out.values())))
+    return out
 
 
 def category_of(subcategory: str) -> str:

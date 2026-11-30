@@ -13,16 +13,22 @@
     "closed_world"
   ],
   "anonymised": true,
-  "question": "Which NUTS-3 region is F225 within?",
+  "question": "Which NUTS3 region is F225 within?",
   "facts": [
     [
       "P0225",
       "within",
       "E09000024"
+    ],
+    [
+      "E09000024",
+      "is_a",
+      "Municipality"
     ]
   ],
   "proof_facts": [
-    0
+    0,
+    1
   ],
   "answer_type": "CANNOT_DETERMINE",
   "answer": "CANNOT_DETERMINE",

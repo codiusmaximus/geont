@@ -1,7 +1,7 @@
 """Which region, above the municipality, contains this place?"""
 
 from src.tasks.distractors import assemble
-from src.tasks.templates.common import level_at, pick_place, within_chain
+from src.tasks.templates.common import level_at, level_phrase, pick_place, within_chain
 from src.tasks.world import World, category_of
 
 
@@ -30,7 +30,7 @@ def materialise(world: World, base: dict, dials: dict, rng) -> dict:
         return not reasoned.contradictions and reasoned.region_at(place["place_id"], level) == region_id
 
     facts, proof_facts = assemble(world, chain, dials, rng, scope, ok)
-    phrase = "borough" if level == "MUNI" else level.replace("NUTS", "NUTS-") + " region"
+    phrase = level_phrase(level)
     return {
         "type": "spatial_inference",
         "rule_tags": ["within_transitive"],

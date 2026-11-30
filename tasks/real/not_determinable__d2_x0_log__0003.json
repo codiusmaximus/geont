@@ -13,16 +13,22 @@
     "closed_world"
   ],
   "anonymised": false,
-  "question": "Which NUTS-3 region is Tesco Express within?",
+  "question": "Which NUTS3 region is Tesco Express #1 within?",
   "facts": [
     [
       "P0017",
       "within",
       "E09000022"
+    ],
+    [
+      "E09000022",
+      "is_a",
+      "Municipality"
     ]
   ],
   "proof_facts": [
-    0
+    0,
+    1
   ],
   "answer_type": "CANNOT_DETERMINE",
   "answer": "CANNOT_DETERMINE",

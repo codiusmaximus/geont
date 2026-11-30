@@ -146,6 +146,24 @@
     }
     .modal .sheet h3 { margin-top: 12px; }
     .modal pre { max-width: none; }
+    .pill { display: inline-block; font: 11px/1.4 ui-sans-serif, system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 99px; padding: 0 7px; color: var(--ink); background: white; }
+    .log { list-style: none; padding: 0; margin: 18px 0 0; max-width: 78ch; }
+    .log > li { position: relative; padding: 0 0 22px 22px; border-left: 1px solid var(--line); margin-left: 6px; }
+    .log > li:last-child { border-left-color: transparent; }
+    .log > li::before { content: ""; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--k, var(--muted)); }
+    .log h3 { margin: 0 0 4px; }
+    .log .meta { font: 11px/1.4 ui-sans-serif, system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .log .meta b { color: var(--k, var(--muted)); font-weight: 600; }
+    .log p { margin: 6px 0; }
+    .log pre { margin: 8px 0; }
+    .log code, .log .kbd { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .k-build { --k: #57534e; } .k-run { --k: #1d4e89; } .k-review { --k: #8c6a3d; }
+    .k-bug { --k: #9f2d2d; } .k-fix { --k: #2f6b4f; } .k-check { --k: #2f6b4f; }
+    .k-next { --k: #6d597a; } .k-lesson { --k: #1c1917; }
+    table.compare td, table.compare th { text-align: right; padding-right: 14px; }
+    table.compare td:first-child, table.compare th:first-child { text-align: left; }
+    table.compare .up { color: #2f6b4f; } table.compare .down { color: #9f2d2d; }
+    table.compare .group { border-left: 1px solid var(--line); padding-left: 10px; }
     @media (max-width: 800px) {
       .split, #map-view { grid-template-columns: 1fr; }
       .chips { display: none; }
@@ -161,6 +179,7 @@
       <button type="button" data-view="tasks">Tasks</button>
       <button type="button" data-view="ontology">Ontology</button>
       <button type="button" data-view="metrics">Metrics</button>
+      <button type="button" data-view="experiment">Experiment</button>
     </nav>
     <div class="chips" id="chips"></div>
   </header>
@@ -183,6 +202,7 @@
         <tr><td>hard</td><td>4</td><td>100</td><td>shuffled</td></tr>
       </table>
       <p class="muted">Distractors are near misses: the right category in the wrong region, the right region with the wrong category, a chain that stops early, a similar name, or hierarchy facts off the proof. A category question has no region to deepen, so its depth stays unset.</p>
+      <p class="muted">Every region in a task carries its level as a fact ("Barnet is a NUTS3."), so the model can tell the levels apart from the facts alone. Every name the model sees is distinct: a borough that shares its NUTS3 region's name takes its official name, and repeated chain names are numbered (Lidl #1, Lidl #2).</p>
       <p class="muted">Each task also has an anonymised twin. Place and region names become F001 and U001. The type words stay readable.</p>
       <h3>Versions</h3>
       <p class="muted">One row is written each time the indexes are rebuilt at a new commit. The pre-push check runs the tests first and stops the push if they fail or these files are not committed.</p>
@@ -253,6 +273,13 @@
       <p id="metrics-body" class="muted">No results yet. A run writes explore/data/summary.json.</p>
       <div id="metrics-chart"></div>
     </section>
+
+    <section id="experiment" hidden>
+      <h2>Experiment log</h2>
+      <p id="exp-intro" class="muted"></p>
+      <div id="exp-compare"></div>
+      <ol class="log" id="exp-log"></ol>
+    </section>
   </main>
   <div id="prompt-modal" class="modal" hidden>
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -278,7 +305,7 @@
     const state = { tasks: [], entities: null, current: null, task: null };
 
     function show(name) {
-      for (const id of ["design", "map-view", "tasks", "ontology", "metrics"]) {
+      for (const id of ["design", "map-view", "tasks", "ontology", "metrics", "experiment"]) {
         document.getElementById(id).hidden = id !== (name === "map" ? "map-view" : name);
       }
       document.querySelectorAll("nav button").forEach((button) => {
@@ -479,10 +506,8 @@
         ? `<p class="muted">None. This condition is facts only.</p>`
         : excerptBlock(document.getElementById("onto-text").textContent, `read the rest in ${formatName}`);
       node.innerHTML = `<h3>Prompt</h3><div class="prompt">
-<div class="part"><span class="label">Instructions</span>${version === "v0" ? "You are given facts about places and regions." : "You are given an ontology and facts about places and regions."}
-Answer using ONLY the information provided. Do not use outside knowledge.
-If the answer cannot be derived, answer "CANNOT_DETERMINE".
-If the facts contain a contradiction, answer "CONTRADICTION".</div>
+<div class="part"><span class="label">Instructions</span>${version === "v0" ? "You are given facts about places and regions." : "You are given facts about places and regions and an ontology."}
+${INSTRUCTION}</div>
 <div class="part"><span class="label">Ontology · ${version} · ${formatName}</span>${ontology}</div>
 <div class="part"><span class="label">Facts</span>${escapeText(shown.join("\n"))}
 <div class="slot">read the rest in ${formatName} · ${task.facts.length} facts</div></div>
@@ -545,7 +570,7 @@ If the facts contain a contradiction, answer "CONTRADICTION".</div>
       }
       const summary = await response.json();
       const note = summary.note ? ` ${summary.note}` : "";
-      body.textContent = `${summary.model}, ${summary.when}. ${summary.scope} ${summary.tokens.toLocaleString()} tokens.${note}`;
+      body.innerHTML = `<span class="pill">Pilot</span> ${escapeText(`${summary.model}, ${summary.when}. ${summary.scope} ${summary.tokens.toLocaleString()} tokens.${note}`)} Differences of one or two tasks are noise. <a href="#experiment" data-goto="experiment">How these numbers changed</a>.`;
       const versions = summary.versions;
       const difficulty = (summary.by_preset || []).map((group) => countGroup(group.preset, group.versions));
       const byType = (summary.by_type || []).map((group) => countGroup(
@@ -565,7 +590,9 @@ If the facts contain a contradiction, answer "CONTRADICTION".</div>
         return `<tr><td><button type="button" class="link" data-task="${task.task_id}">${escapeText(task.question)}</button><div class="muted">${escapeText(task.type)}</div></td><td>${escapeText(task.gold)}</td>${cells}</tr>`;
       }).join("");
       const formats = await fetch("explore/data/summary-formats.json?t=" + Date.now());
-      const formatBlock = formats.ok ? formatSection(summary, await formats.json()) : "";
+      const formatBlock = formats.ok
+        ? formatSection(summary, await formats.json())
+        : `<h3>Format</h3><p class="muted">Not run yet with the current prompts. The first Turtle and JSON run used out-of-date ontology files, so its numbers were withdrawn (see Experiment, bug 3).</p>`;
       chart.innerHTML = `<h3>English</h3><h3>By difficulty</h3>${groupedChart(difficulty, versions)}<h3>By task</h3>${groupedChart(byType, versions)}<table class="metrics">${typeHead}${typeRows}</table>${formatBlock}<h3>Each task</h3><table class="metrics">${head}${rows}</table>`;
     }
 
@@ -620,6 +647,12 @@ If the facts contain a contradiction, answer "CONTRADICTION".</div>
     }
 
     const ontologyFiles = { en: "en.md", json: "ontology.json", ttl: "ontology.ttl" };
+    // Same in every version (src/ontology/render.py), so only the ontology block differs.
+    const INSTRUCTION = [
+      "Use ONLY the information provided for where places are and how regions are linked. Do not use outside knowledge about specific places or regions. You may use your general understanding of what type words such as Hospital or Healthcare mean.",
+      'If the answer cannot be derived, answer "CANNOT_DETERMINE".',
+      'If the facts contain a contradiction, answer "CONTRADICTION".',
+    ].join("\n");
     const promptCache = { task: null, text: {} };
 
     document.getElementById("metrics-chart").addEventListener("click", (event) => {
@@ -667,9 +700,7 @@ If the facts contain a contradiction, answer "CONTRADICTION".</div>
       const clause = version === "v0" ? "" : " and an ontology";
       const ontology = version === "v0" ? "" : `${(await ontologyBlock(version, format)).trim()}\n\n`;
       return `You are given facts about places and regions${clause}.
-Answer using ONLY the information provided. Do not use outside knowledge.
-If the answer cannot be derived, answer "CANNOT_DETERMINE".
-If the facts contain a contradiction, answer "CONTRADICTION".
+${INSTRUCTION}
 
 ${ontology}Facts:
 ${facts}
@@ -757,15 +788,74 @@ Respond with JSON only: {"answer": <bool | string | list of names | "CANNOT_DETE
       return `<div class="metric-row"><span>${label}</span><span class="bar"><span style="width:${pct}%"></span></span><span>${row.exact}/${row.n}</span></div>`;
     }
 
+    const KIND_LABEL = { build: "Build", run: "Run", review: "Review", bug: "Bug", fix: "Fix", check: "Checked", next: "Next", lesson: "Lesson" };
+
+    async function loadExperiment() {
+      const log = await fetch("explore/data/experiment.json?t=" + Date.now()).then((response) => response.json());
+      document.getElementById("exp-intro").textContent = log.intro;
+      const runs = {};
+      for (const run of log.runs) {
+        const response = await fetch(run.file + "?t=" + Date.now());
+        if (response.ok) runs[run.id] = { ...run, summary: await response.json() };
+      }
+      document.getElementById("exp-compare").innerHTML = compareTable(log.runs.map((run) => runs[run.id]).filter(Boolean));
+      document.getElementById("exp-log").innerHTML = log.entries.map((entry) => {
+        const body = entry.body.map((text) => `<p>${inline(text)}</p>`).join("");
+        const evidence = entry.evidence ? `<pre>${escapeText(entry.evidence)}</pre>` : "";
+        const scores = entry.compare && runs[entry.compare] ? versionLine(runs[entry.compare].summary) : "";
+        return `<li class="k-${entry.kind}"><div class="meta">${entry.date} · <b>${KIND_LABEL[entry.kind] || entry.kind}</b></div><h3>${escapeText(entry.title)}</h3>${body}${scores}${evidence}</li>`;
+      }).join("");
+    }
+
+    function inline(text) {
+      return escapeText(text).replace(/\b(CANNOT_DETERMINE|CONTRADICTION|NUTS[0-3]|not_determinable)\b/g, '<span class="kbd">$1</span>');
+    }
+
+    function versionLine(summary) {
+      const parts = summary.by_version.map((row) => `${row.version} ${row.exact}/${row.n}`).join(" · ");
+      return `<p class="muted">${escapeText(parts)}</p>`;
+    }
+
+    function compareTable(runs) {
+      if (runs.length < 2) return "";
+      const [before, after] = runs;
+      const versions = after.summary.versions;
+      const label = (type) => type.replace("_inference", "").replace("_filter", " filter").replace("not_determinable", "abstain (not determinable)");
+      const cell = (a, b) => {
+        const delta = b - a;
+        const cls = delta > 0 ? "up" : delta < 0 ? "down" : "";
+        return `<td class="${cls}" title="${a} → ${b}">${a} → ${b}</td>`;
+      };
+      const pick = (summary, type, version) => {
+        const group = (summary.by_type || []).find((item) => item.type === type);
+        const row = group && group.versions.find((item) => item.version === version);
+        return row ? row.exact : 0;
+      };
+      const types = after.summary.by_type.map((group) => group.type);
+      const head = `<tr><th>Correct, of 12</th>${versions.map((version) => `<th>${version}</th>`).join("")}</tr>`;
+      const rows = types.map((type) => `<tr><td>${escapeText(label(type))}</td>${versions.map((version) => cell(pick(before.summary, type, version), pick(after.summary, type, version))).join("")}</tr>`).join("");
+      const total = (summary, version) => (summary.by_version.find((row) => row.version === version) || { exact: 0 }).exact;
+      const foot = `<tr><th>All 48</th>${versions.map((version) => cell(total(before.summary, version), total(after.summary, version))).join("")}</tr>`;
+      return `<h3>${escapeText(before.label)} → ${escapeText(after.label)}</h3><p class="muted">English, gpt-4o-mini, one run each. Same 48 tasks and answer keys; only the bugs below were fixed.</p><table class="metrics compare">${head}${rows}${foot}</table>`;
+    }
+
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest("a[data-goto]");
+      if (!link) return;
+      event.preventDefault();
+      show(link.dataset.goto);
+    });
+
     document.getElementById("onto-version").addEventListener("change", loadOntology);
     document.getElementById("onto-format").addEventListener("change", loadOntology);
 
     const initial = (location.hash || "#design").slice(1);
-    show(["design", "map", "tasks", "ontology", "metrics"].includes(initial) ? initial : "design");
+    show(["design", "map", "tasks", "ontology", "metrics", "experiment"].includes(initial) ? initial : "design");
     loadStatus().catch((error) => { console.error(error); });
     loadTasks().catch((error) => { console.error(error); });
     loadOntology().catch((error) => { console.error(error); });
     loadMetrics().catch(() => {});
+    loadExperiment().catch((error) => { console.error(error); });
   </script>
 </body>
 </html>

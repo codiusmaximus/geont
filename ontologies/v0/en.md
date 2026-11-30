@@ -1,1 +1,1 @@
-No ontology is provided. The facts are the only information. Category words such as Hospital and Healthcare are not defined here.
+No ontology is provided. The facts are the only information about places and regions. Category words such as Hospital and Healthcare are not defined, so the model reads them with their ordinary meaning.

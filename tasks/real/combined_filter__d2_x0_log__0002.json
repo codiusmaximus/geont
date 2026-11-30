@@ -50,6 +50,16 @@
       "P0289",
       "is_a",
       "ParcelShop"
+    ],
+    [
+      "E09000033",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "UKI32",
+      "is_a",
+      "NUTS3"
     ]
   ],
   "proof_facts": [
@@ -59,7 +69,9 @@
     3,
     4,
     5,
-    6
+    6,
+    7,
+    8
   ],
   "answer_type": "set",
   "answer": [

@@ -1,7 +1,7 @@
 """The within link the question needs has been removed."""
 
 from src.tasks.distractors import assemble
-from src.tasks.templates.common import level_at, pick_place, within_chain
+from src.tasks.templates.common import level_at, level_phrase, pick_place, within_chain
 from src.tasks.world import World, category_of
 
 
@@ -33,7 +33,7 @@ def materialise(world: World, base: dict, dials: dict, rng) -> dict:
         return reasoned.region_at(place["place_id"], level) is None and not reasoned.contradictions
 
     facts, proof_facts = assemble(world, kept, dials, rng, scope, ok)
-    phrase = level.replace("NUTS", "NUTS-") + " region"
+    phrase = level_phrase(level)
     return {
         "type": "not_determinable",
         "rule_tags": ["closed_world"],

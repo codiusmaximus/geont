@@ -308,7 +308,7 @@ Static ontology text (definitions and rules per version and format) lives in `on
 
 ```
 You are given facts about places and regions{ontology_clause}.
-Answer using ONLY the information provided. Do not use outside knowledge.
+Use ONLY the information provided for where places are and how regions are linked. Do not use outside knowledge about specific places or regions. You may use your general understanding of what type words such as Hospital or Healthcare mean.
 If the answer cannot be derived, answer "CANNOT_DETERMINE".
 If the facts contain a contradiction, answer "CONTRADICTION".
 

@@ -13,72 +13,17 @@
     "within_transitive"
   ],
   "anonymised": false,
-  "question": "Which NUTS-2 region is Post Office-Lea Bridge Road 333 within?",
+  "question": "Which NUTS2 region is Post Office-Lea Bridge Road 333 within?",
   "facts": [
     [
-      "E09000031",
-      "within",
-      "UKI53"
-    ],
-    [
-      "E09000007",
-      "adjacent_to",
-      "E09000014"
-    ],
-    [
-      "P0058",
-      "within",
-      "E09000030"
-    ],
-    [
-      "UKI53",
-      "within",
-      "UKI5"
-    ],
-    [
-      "P0242",
+      "E09000025",
       "is_a",
-      "ParcelLocker"
+      "Municipality"
     ],
     [
-      "P0118",
-      "within",
-      "E09000011"
-    ],
-    [
-      "P0038",
+      "E09000001",
       "is_a",
-      "PostOffice"
-    ],
-    [
-      "E09000004",
-      "adjacent_to",
-      "E09000011"
-    ],
-    [
-      "P0097",
-      "within",
-      "E09000013"
-    ],
-    [
-      "P0181",
-      "is_a",
-      "ParcelLocker"
-    ],
-    [
-      "P0081",
-      "is_a",
-      "ParcelShop"
-    ],
-    [
-      "P0138",
-      "is_a",
-      "PostOffice"
-    ],
-    [
-      "UKI32",
-      "adjacent_to",
-      "UKI72"
+      "Municipality"
     ],
     [
       "P0250",
@@ -86,44 +31,49 @@
       "School"
     ],
     [
-      "P0276",
+      "E09000030",
       "is_a",
-      "ParcelShop"
+      "Municipality"
     ],
     [
-      "P0128",
-      "within",
-      "E09000010"
-    ],
-    [
-      "P0258",
+      "E09000029",
       "is_a",
-      "PostOffice"
+      "Municipality"
     ],
     [
-      "P0006",
-      "within",
-      "E09000020"
-    ],
-    [
-      "P0272",
-      "within",
-      "E09000025"
-    ],
-    [
-      "P0053",
+      "E09000003",
       "is_a",
-      "PostOffice"
+      "Municipality"
     ],
     [
-      "P0287",
+      "E09000031",
       "is_a",
-      "ParcelShop"
+      "Municipality"
     ],
     [
-      "P0108",
-      "within",
-      "E09000003"
+      "E09000010",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "E09000021",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "E09000021",
+      "adjacent_to",
+      "E09000029"
+    ],
+    [
+      "E09000004",
+      "adjacent_to",
+      "E09000011"
+    ],
+    [
+      "P0181",
+      "is_a",
+      "ParcelLocker"
     ],
     [
       "P0188",
@@ -131,14 +81,79 @@
       "ParcelShop"
     ],
     [
-      "P0298",
-      "is_a",
-      "Hospital"
+      "UKI53",
+      "within",
+      "UKI5"
     ],
     [
-      "P0199",
+      "E09000004",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0097",
       "within",
-      "E09000031"
+      "E09000013"
+    ],
+    [
+      "E09000007",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0242",
+      "is_a",
+      "ParcelLocker"
+    ],
+    [
+      "P0038",
+      "is_a",
+      "PostOffice"
+    ],
+    [
+      "P0138",
+      "is_a",
+      "PostOffice"
+    ],
+    [
+      "UKI5",
+      "is_a",
+      "NUTS2"
+    ],
+    [
+      "E09000011",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "UKI53",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "P0118",
+      "within",
+      "E09000011"
+    ],
+    [
+      "P0287",
+      "is_a",
+      "ParcelShop"
+    ],
+    [
+      "UKI32",
+      "adjacent_to",
+      "UKI72"
+    ],
+    [
+      "UKI32",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "UKI72",
+      "is_a",
+      "NUTS3"
     ],
     [
       "P0056",
@@ -146,20 +161,98 @@
       "PetrolStation"
     ],
     [
+      "P0298",
+      "is_a",
+      "Hospital"
+    ],
+    [
       "E09000001",
       "adjacent_to",
       "E09000030"
     ],
     [
-      "E09000021",
+      "P0081",
+      "is_a",
+      "ParcelShop"
+    ],
+    [
+      "P0006",
+      "within",
+      "E09000020"
+    ],
+    [
+      "P0128",
+      "within",
+      "E09000010"
+    ],
+    [
+      "E09000031",
+      "within",
+      "UKI53"
+    ],
+    [
+      "E09000013",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0258",
+      "is_a",
+      "PostOffice"
+    ],
+    [
+      "E09000007",
       "adjacent_to",
-      "E09000029"
+      "E09000014"
+    ],
+    [
+      "P0108",
+      "within",
+      "E09000003"
+    ],
+    [
+      "P0272",
+      "within",
+      "E09000025"
+    ],
+    [
+      "P0276",
+      "is_a",
+      "ParcelShop"
+    ],
+    [
+      "E09000014",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0199",
+      "within",
+      "E09000031"
+    ],
+    [
+      "P0058",
+      "within",
+      "E09000030"
+    ],
+    [
+      "P0053",
+      "is_a",
+      "PostOffice"
+    ],
+    [
+      "E09000020",
+      "is_a",
+      "Municipality"
     ]
   ],
   "proof_facts": [
-    0,
-    3,
-    24
+    6,
+    13,
+    20,
+    22,
+    34,
+    42
   ],
   "answer_type": "value",
   "answer": "UKI5",

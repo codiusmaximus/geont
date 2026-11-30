@@ -1,8 +1,8 @@
 {
-  "sha": "da41fa6",
+  "sha": "db7ff7e",
   "dirty": true,
-  "date": "2026-11-25",
-  "tests": "14 passed in 0.96s",
+  "date": "2026-11-30",
+  "tests": "21 passed in 1.61s",
   "tests_ok": true,
   "study_area": "Greater London",
   "tasks": 48,

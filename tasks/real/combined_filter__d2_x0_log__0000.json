@@ -75,6 +75,21 @@
       "P0259",
       "is_a",
       "Supermarket"
+    ],
+    [
+      "E09000015",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "UKI74",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "E09000017",
+      "is_a",
+      "Municipality"
     ]
   ],
   "proof_facts": [
@@ -89,7 +104,10 @@
     8,
     9,
     10,
-    11
+    11,
+    12,
+    13,
+    14
   ],
   "answer_type": "set",
   "answer": [

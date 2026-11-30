@@ -19,7 +19,11 @@ def load_entities(path: Path | None = None) -> dict:
 
 
 def render_prompt(task: dict, version: str, fmt: str = "en", entities: dict | None = None) -> str:
-    """Build the section 9.1 prompt. Facts stay in the order stored on the task."""
+    """Build the section 9.1 prompt. Facts stay in the order stored on the task.
+
+    The instruction is the same in every version, so only the ontology block
+    differs between v0, v1 and v2.
+    """
     entities = entities if entities is not None else load_entities()
     anonymised = bool(task.get("anonymised"))
     facts = render_facts(task, fmt, entities, anonymised)
@@ -32,7 +36,9 @@ def render_prompt(task: dict, version: str, fmt: str = "en", entities: dict | No
     question = task["question_anon"] if anonymised and task.get("question_anon") else task["question"]
     return (
         f"You are given facts about places and regions{clause}.\n"
-        "Answer using ONLY the information provided. Do not use outside knowledge.\n"
+        "Use ONLY the information provided for where places are and how regions are linked. "
+        "Do not use outside knowledge about specific places or regions. "
+        "You may use your general understanding of what type words such as Hospital or Healthcare mean.\n"
         'If the answer cannot be derived, answer "CANNOT_DETERMINE".\n'
         'If the facts contain a contradiction, answer "CONTRADICTION".\n'
         "\n"

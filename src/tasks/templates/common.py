@@ -70,9 +70,10 @@ def pick_place(world: World, rng: random.Random) -> dict:
 
 
 def level_phrase(level: str) -> str:
+    """Name the level with the same type word the facts use (``NUTS3``, ``Municipality``)."""
     if level == "MUNI":
-        return "borough"
-    return level.replace("NUTS", "NUTS-") + " region"
+        return "Municipality"
+    return level + " region"
 
 
 def tops() -> list[str]:

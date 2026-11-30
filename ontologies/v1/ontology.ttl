@@ -6,6 +6,14 @@
 :adjacent_to a owl:ObjectProperty .
 :is_a a owl:ObjectProperty .
 
+:RegionLevel a owl:Class ;
+    rdfs:comment "Largest to smallest: NUTS0 > NUTS1 > NUTS2 > NUTS3 > Municipality. A region is within regions of the larger levels only." .
+:NUTS0 a owl:Class ; a :RegionLevel .
+:NUTS1 a owl:Class ; a :RegionLevel .
+:NUTS2 a owl:Class ; a :RegionLevel .
+:NUTS3 a owl:Class ; a :RegionLevel .
+:Municipality a owl:Class ; a :RegionLevel .
+
 :Supermarket rdfs:subClassOf :Retail .
 :ConvenienceStore rdfs:subClassOf :Retail .
 :TrainStation rdfs:subClassOf :Mobility .

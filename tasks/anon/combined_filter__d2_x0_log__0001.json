@@ -60,6 +60,16 @@
       "P0227",
       "is_a",
       "Hospital"
+    ],
+    [
+      "E09000010",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "UKI54",
+      "is_a",
+      "NUTS3"
     ]
   ],
   "proof_facts": [
@@ -71,7 +81,9 @@
     5,
     6,
     7,
-    8
+    8,
+    9,
+    10
   ],
   "answer_type": "set",
   "answer": [

@@ -1,7 +1,7 @@
 PYTHON ?= .venv/bin/python
 export PYTHONPATH := .
 
-.PHONY: data truth tasks explore check test
+.PHONY: data truth tasks explore standalone check test
 
 data:
 	$(PYTHON) -m src.data.fetch_gisco
@@ -16,6 +16,10 @@ tasks:
 
 explore:
 	$(PYTHON) explore/build.py
+	$(PYTHON) explore/standalone.py
+
+standalone:
+	$(PYTHON) explore/standalone.py
 
 check:
 	$(PYTHON) explore/check.py

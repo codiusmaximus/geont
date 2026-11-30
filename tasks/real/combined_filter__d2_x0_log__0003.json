@@ -30,12 +30,24 @@
       "P0182",
       "is_a",
       "TrainStation"
+    ],
+    [
+      "E09000025",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "UKI41",
+      "is_a",
+      "NUTS3"
     ]
   ],
   "proof_facts": [
     0,
     1,
-    2
+    2,
+    3,
+    4
   ],
   "answer_type": "set",
   "answer": [

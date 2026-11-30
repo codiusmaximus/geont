@@ -13,16 +13,22 @@
     "closed_world"
   ],
   "anonymised": false,
-  "question": "Which NUTS-3 region is InPost within?",
+  "question": "Which NUTS3 region is InPost #9 within?",
   "facts": [
     [
       "P0193",
       "within",
       "E09000027"
+    ],
+    [
+      "E09000027",
+      "is_a",
+      "Municipality"
     ]
   ],
   "proof_facts": [
-    0
+    0,
+    1
   ],
   "answer_type": "CANNOT_DETERMINE",
   "answer": "CANNOT_DETERMINE",

@@ -16,14 +16,129 @@
   "question": "Is F141 an Education place?",
   "facts": [
     [
-      "P0234",
-      "within",
-      "E09000017"
+      "UKI43",
+      "adjacent_to",
+      "UKI53"
     ],
     [
-      "P0226",
+      "UKI33",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "P0133",
+      "within",
+      "E09000020"
+    ],
+    [
+      "P0283",
       "is_a",
       "TrainStation"
+    ],
+    [
+      "P0089",
+      "is_a",
+      "TrainStation"
+    ],
+    [
+      "E09000025",
+      "adjacent_to",
+      "E09000030"
+    ],
+    [
+      "UKI41",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "P0142",
+      "within",
+      "E09000007"
+    ],
+    [
+      "P0141",
+      "is_a",
+      "TrainStation"
+    ],
+    [
+      "UKI6",
+      "is_a",
+      "NUTS2"
+    ],
+    [
+      "UKI53",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "P0258",
+      "within",
+      "E09000032"
+    ],
+    [
+      "UKI33",
+      "adjacent_to",
+      "UKI73"
+    ],
+    [
+      "E09000020",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "UKI73",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "P0044",
+      "is_a",
+      "TrainStation"
+    ],
+    [
+      "UKI41",
+      "adjacent_to",
+      "UKI53"
+    ],
+    [
+      "P0034",
+      "is_a",
+      "TrainStation"
+    ],
+    [
+      "P0140",
+      "is_a",
+      "TrainStation"
+    ],
+    [
+      "UKI43",
+      "within",
+      "UKI4"
+    ],
+    [
+      "E09000017",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0239",
+      "is_a",
+      "TrainStation"
+    ],
+    [
+      "UKI43",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "E09000025",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0173",
+      "within",
+      "E09000019"
     ],
     [
       "UKI5",
@@ -36,22 +151,7 @@
       "TrainStation"
     ],
     [
-      "E09000025",
-      "adjacent_to",
-      "E09000030"
-    ],
-    [
-      "P0034",
-      "is_a",
-      "TrainStation"
-    ],
-    [
-      "P0141",
-      "is_a",
-      "TrainStation"
-    ],
-    [
-      "P0283",
+      "P0226",
       "is_a",
       "TrainStation"
     ],
@@ -61,74 +161,14 @@
       "TrainStation"
     ],
     [
-      "P0032",
+      "E09000030",
       "is_a",
-      "TrainStation"
+      "Municipality"
     ],
     [
-      "P0044",
-      "is_a",
-      "TrainStation"
-    ],
-    [
-      "P0258",
+      "P0234",
       "within",
-      "E09000032"
-    ],
-    [
-      "P0277",
-      "is_a",
-      "TrainStation"
-    ],
-    [
-      "P0239",
-      "is_a",
-      "TrainStation"
-    ],
-    [
-      "P0142",
-      "within",
-      "E09000007"
-    ],
-    [
-      "UKI33",
-      "adjacent_to",
-      "UKI73"
-    ],
-    [
-      "UKI43",
-      "adjacent_to",
-      "UKI53"
-    ],
-    [
-      "UKI43",
-      "within",
-      "UKI4"
-    ],
-    [
-      "P0194",
-      "within",
-      "E09000019"
-    ],
-    [
-      "P0089",
-      "is_a",
-      "TrainStation"
-    ],
-    [
-      "P0140",
-      "is_a",
-      "TrainStation"
-    ],
-    [
-      "P0173",
-      "within",
-      "E09000019"
-    ],
-    [
-      "P0133",
-      "within",
-      "E09000020"
+      "E09000017"
     ],
     [
       "P0099",
@@ -141,13 +181,48 @@
       "PetrolStation"
     ],
     [
-      "UKI41",
-      "adjacent_to",
-      "UKI53"
+      "E09000032",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0032",
+      "is_a",
+      "TrainStation"
+    ],
+    [
+      "UKI5",
+      "is_a",
+      "NUTS2"
+    ],
+    [
+      "E09000007",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0194",
+      "within",
+      "E09000019"
+    ],
+    [
+      "P0277",
+      "is_a",
+      "TrainStation"
+    ],
+    [
+      "UKI4",
+      "is_a",
+      "NUTS2"
+    ],
+    [
+      "E09000019",
+      "is_a",
+      "Municipality"
     ]
   ],
   "proof_facts": [
-    6
+    8
   ],
   "answer_type": "bool",
   "answer": false,

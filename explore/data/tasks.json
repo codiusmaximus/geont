@@ -87,7 +87,7 @@
     "question_anon": "Is F167 a Mobility place?",
     "answer_type": "bool",
     "answer": false,
-    "n_facts": 101
+    "n_facts": 148
   },
   {
     "task_id": "category_inference__dx_x100_shuf__0001",
@@ -105,7 +105,7 @@
     "question_anon": "Is F141 an Education place?",
     "answer_type": "bool",
     "answer": false,
-    "n_facts": 101
+    "n_facts": 149
   },
   {
     "task_id": "category_inference__dx_x100_shuf__0002",
@@ -123,7 +123,7 @@
     "question_anon": "Is F185 a Healthcare facility?",
     "answer_type": "bool",
     "answer": true,
-    "n_facts": 101
+    "n_facts": 143
   },
   {
     "task_id": "category_inference__dx_x100_shuf__0003",
@@ -141,7 +141,7 @@
     "question_anon": "Is F077 a ParcelServices place?",
     "answer_type": "bool",
     "answer": true,
-    "n_facts": 101
+    "n_facts": 148
   },
   {
     "task_id": "category_inference__dx_x25_shuf__0000",
@@ -159,7 +159,7 @@
     "question_anon": "Is F167 a Mobility place?",
     "answer_type": "bool",
     "answer": false,
-    "n_facts": 26
+    "n_facts": 44
   },
   {
     "task_id": "category_inference__dx_x25_shuf__0001",
@@ -177,7 +177,7 @@
     "question_anon": "Is F141 an Education place?",
     "answer_type": "bool",
     "answer": false,
-    "n_facts": 26
+    "n_facts": 41
   },
   {
     "task_id": "category_inference__dx_x25_shuf__0002",
@@ -195,7 +195,7 @@
     "question_anon": "Is F185 a Healthcare facility?",
     "answer_type": "bool",
     "answer": true,
-    "n_facts": 26
+    "n_facts": 43
   },
   {
     "task_id": "category_inference__dx_x25_shuf__0003",
@@ -213,7 +213,7 @@
     "question_anon": "Is F077 a ParcelServices place?",
     "answer_type": "bool",
     "answer": true,
-    "n_facts": 26
+    "n_facts": 40
   },
   {
     "task_id": "combined_filter__d2_x0_log__0000",
@@ -238,7 +238,7 @@
       "P0234",
       "P0259"
     ],
-    "n_facts": 12
+    "n_facts": 15
   },
   {
     "task_id": "combined_filter__d2_x0_log__0001",
@@ -262,7 +262,7 @@
       "P0192",
       "P0227"
     ],
-    "n_facts": 9
+    "n_facts": 11
   },
   {
     "task_id": "combined_filter__d2_x0_log__0002",
@@ -285,7 +285,7 @@
       "P0053",
       "P0289"
     ],
-    "n_facts": 7
+    "n_facts": 9
   },
   {
     "task_id": "combined_filter__d2_x0_log__0003",
@@ -306,7 +306,7 @@
     "answer": [
       "P0182"
     ],
-    "n_facts": 3
+    "n_facts": 5
   },
   {
     "task_id": "combined_filter__d3_x100_shuf__0000",
@@ -337,7 +337,7 @@
       "P0244",
       "P0259"
     ],
-    "n_facts": 134
+    "n_facts": 181
   },
   {
     "task_id": "combined_filter__d3_x100_shuf__0001",
@@ -368,7 +368,7 @@
       "P0280",
       "P0298"
     ],
-    "n_facts": 133
+    "n_facts": 171
   },
   {
     "task_id": "combined_filter__d3_x100_shuf__0002",
@@ -399,7 +399,7 @@
       "P0279",
       "P0289"
     ],
-    "n_facts": 131
+    "n_facts": 175
   },
   {
     "task_id": "combined_filter__d3_x100_shuf__0003",
@@ -430,7 +430,7 @@
       "P0282",
       "P0283"
     ],
-    "n_facts": 132
+    "n_facts": 181
   },
   {
     "task_id": "combined_filter__d3_x25_shuf__0000",
@@ -461,7 +461,7 @@
       "P0244",
       "P0259"
     ],
-    "n_facts": 59
+    "n_facts": 84
   },
   {
     "task_id": "combined_filter__d3_x25_shuf__0001",
@@ -492,7 +492,7 @@
       "P0280",
       "P0298"
     ],
-    "n_facts": 58
+    "n_facts": 83
   },
   {
     "task_id": "combined_filter__d3_x25_shuf__0002",
@@ -523,7 +523,7 @@
       "P0279",
       "P0289"
     ],
-    "n_facts": 56
+    "n_facts": 80
   },
   {
     "task_id": "combined_filter__d3_x25_shuf__0003",
@@ -554,7 +554,7 @@
       "P0282",
       "P0283"
     ],
-    "n_facts": 57
+    "n_facts": 80
   },
   {
     "task_id": "not_determinable__d2_x0_log__0000",
@@ -568,11 +568,11 @@
     "rule_tags": [
       "closed_world"
     ],
-    "question": "Which NUTS-3 region is Martin Way within?",
-    "question_anon": "Which NUTS-3 region is F225 within?",
+    "question": "Which NUTS3 region is Martin Way within?",
+    "question_anon": "Which NUTS3 region is F225 within?",
     "answer_type": "CANNOT_DETERMINE",
     "answer": "CANNOT_DETERMINE",
-    "n_facts": 1
+    "n_facts": 2
   },
   {
     "task_id": "not_determinable__d2_x0_log__0001",
@@ -586,11 +586,11 @@
     "rule_tags": [
       "closed_world"
     ],
-    "question": "Which NUTS-3 region is The University of Law - London Bloomsbury within?",
-    "question_anon": "Which NUTS-3 region is F061 within?",
+    "question": "Which NUTS3 region is The University of Law - London Bloomsbury within?",
+    "question_anon": "Which NUTS3 region is F061 within?",
     "answer_type": "CANNOT_DETERMINE",
     "answer": "CANNOT_DETERMINE",
-    "n_facts": 1
+    "n_facts": 2
   },
   {
     "task_id": "not_determinable__d2_x0_log__0002",
@@ -604,11 +604,11 @@
     "rule_tags": [
       "closed_world"
     ],
-    "question": "Which NUTS-3 region is InPost within?",
-    "question_anon": "Which NUTS-3 region is F193 within?",
+    "question": "Which NUTS3 region is InPost #9 within?",
+    "question_anon": "Which NUTS3 region is F193 within?",
     "answer_type": "CANNOT_DETERMINE",
     "answer": "CANNOT_DETERMINE",
-    "n_facts": 1
+    "n_facts": 2
   },
   {
     "task_id": "not_determinable__d2_x0_log__0003",
@@ -622,11 +622,11 @@
     "rule_tags": [
       "closed_world"
     ],
-    "question": "Which NUTS-3 region is Tesco Express within?",
-    "question_anon": "Which NUTS-3 region is F017 within?",
+    "question": "Which NUTS3 region is Tesco Express #1 within?",
+    "question_anon": "Which NUTS3 region is F017 within?",
     "answer_type": "CANNOT_DETERMINE",
     "answer": "CANNOT_DETERMINE",
-    "n_facts": 1
+    "n_facts": 2
   },
   {
     "task_id": "not_determinable__d3_x25_shuf__0000",
@@ -640,11 +640,11 @@
     "rule_tags": [
       "closed_world"
     ],
-    "question": "Which NUTS-2 region is Martin Way within?",
-    "question_anon": "Which NUTS-2 region is F225 within?",
+    "question": "Which NUTS2 region is Martin Way within?",
+    "question_anon": "Which NUTS2 region is F225 within?",
     "answer_type": "CANNOT_DETERMINE",
     "answer": "CANNOT_DETERMINE",
-    "n_facts": 27
+    "n_facts": 49
   },
   {
     "task_id": "not_determinable__d3_x25_shuf__0001",
@@ -658,11 +658,11 @@
     "rule_tags": [
       "closed_world"
     ],
-    "question": "Which NUTS-2 region is The University of Law - London Bloomsbury within?",
-    "question_anon": "Which NUTS-2 region is F061 within?",
+    "question": "Which NUTS2 region is The University of Law - London Bloomsbury within?",
+    "question_anon": "Which NUTS2 region is F061 within?",
     "answer_type": "CANNOT_DETERMINE",
     "answer": "CANNOT_DETERMINE",
-    "n_facts": 27
+    "n_facts": 46
   },
   {
     "task_id": "not_determinable__d3_x25_shuf__0002",
@@ -676,11 +676,11 @@
     "rule_tags": [
       "closed_world"
     ],
-    "question": "Which NUTS-2 region is InPost within?",
-    "question_anon": "Which NUTS-2 region is F193 within?",
+    "question": "Which NUTS2 region is InPost #9 within?",
+    "question_anon": "Which NUTS2 region is F193 within?",
     "answer_type": "CANNOT_DETERMINE",
     "answer": "CANNOT_DETERMINE",
-    "n_facts": 27
+    "n_facts": 45
   },
   {
     "task_id": "not_determinable__d3_x25_shuf__0003",
@@ -694,11 +694,11 @@
     "rule_tags": [
       "closed_world"
     ],
-    "question": "Which NUTS-2 region is Tesco Express within?",
-    "question_anon": "Which NUTS-2 region is F017 within?",
+    "question": "Which NUTS2 region is Tesco Express #1 within?",
+    "question_anon": "Which NUTS2 region is F017 within?",
     "answer_type": "CANNOT_DETERMINE",
     "answer": "CANNOT_DETERMINE",
-    "n_facts": 27
+    "n_facts": 41
   },
   {
     "task_id": "not_determinable__d4_x100_shuf__0000",
@@ -712,11 +712,11 @@
     "rule_tags": [
       "closed_world"
     ],
-    "question": "Which NUTS-1 region is Martin Way within?",
-    "question_anon": "Which NUTS-1 region is F225 within?",
+    "question": "Which NUTS1 region is Martin Way within?",
+    "question_anon": "Which NUTS1 region is F225 within?",
     "answer_type": "CANNOT_DETERMINE",
     "answer": "CANNOT_DETERMINE",
-    "n_facts": 103
+    "n_facts": 154
   },
   {
     "task_id": "not_determinable__d4_x100_shuf__0001",
@@ -730,11 +730,11 @@
     "rule_tags": [
       "closed_world"
     ],
-    "question": "Which NUTS-1 region is The University of Law - London Bloomsbury within?",
-    "question_anon": "Which NUTS-1 region is F061 within?",
+    "question": "Which NUTS1 region is The University of Law - London Bloomsbury within?",
+    "question_anon": "Which NUTS1 region is F061 within?",
     "answer_type": "CANNOT_DETERMINE",
     "answer": "CANNOT_DETERMINE",
-    "n_facts": 103
+    "n_facts": 151
   },
   {
     "task_id": "not_determinable__d4_x100_shuf__0002",
@@ -748,11 +748,11 @@
     "rule_tags": [
       "closed_world"
     ],
-    "question": "Which NUTS-1 region is InPost within?",
-    "question_anon": "Which NUTS-1 region is F193 within?",
+    "question": "Which NUTS1 region is InPost #9 within?",
+    "question_anon": "Which NUTS1 region is F193 within?",
     "answer_type": "CANNOT_DETERMINE",
     "answer": "CANNOT_DETERMINE",
-    "n_facts": 103
+    "n_facts": 148
   },
   {
     "task_id": "not_determinable__d4_x100_shuf__0003",
@@ -766,11 +766,11 @@
     "rule_tags": [
       "closed_world"
     ],
-    "question": "Which NUTS-1 region is Tesco Express within?",
-    "question_anon": "Which NUTS-1 region is F017 within?",
+    "question": "Which NUTS1 region is Tesco Express #1 within?",
+    "question_anon": "Which NUTS1 region is F017 within?",
     "answer_type": "CANNOT_DETERMINE",
     "answer": "CANNOT_DETERMINE",
-    "n_facts": 103
+    "n_facts": 151
   },
   {
     "task_id": "spatial_inference__d2_x0_log__0000",
@@ -784,11 +784,11 @@
     "rule_tags": [
       "within_transitive"
     ],
-    "question": "Which NUTS-3 region is Post Office-Lea Bridge Road 333 within?",
-    "question_anon": "Which NUTS-3 region is F199 within?",
+    "question": "Which NUTS3 region is Post Office-Lea Bridge Road 333 within?",
+    "question_anon": "Which NUTS3 region is F199 within?",
     "answer_type": "value",
     "answer": "UKI53",
-    "n_facts": 2
+    "n_facts": 4
   },
   {
     "task_id": "spatial_inference__d2_x0_log__0001",
@@ -802,11 +802,11 @@
     "rule_tags": [
       "within_transitive"
     ],
-    "question": "Which NUTS-3 region is Gipsy Hill railway station within?",
-    "question_anon": "Which NUTS-3 region is F283 within?",
+    "question": "Which NUTS3 region is Gipsy Hill railway station within?",
+    "question_anon": "Which NUTS3 region is F283 within?",
     "answer_type": "value",
     "answer": "UKI45",
-    "n_facts": 2
+    "n_facts": 4
   },
   {
     "task_id": "spatial_inference__d2_x0_log__0002",
@@ -820,11 +820,11 @@
     "rule_tags": [
       "within_transitive"
     ],
-    "question": "Which NUTS-3 region is Coopers within?",
-    "question_anon": "Which NUTS-3 region is F134 within?",
+    "question": "Which NUTS3 region is Coopers within?",
+    "question_anon": "Which NUTS3 region is F134 within?",
     "answer_type": "value",
     "answer": "UKI72",
-    "n_facts": 2
+    "n_facts": 4
   },
   {
     "task_id": "spatial_inference__d2_x0_log__0003",
@@ -838,11 +838,11 @@
     "rule_tags": [
       "within_transitive"
     ],
-    "question": "Which NUTS-3 region is JET within?",
-    "question_anon": "Which NUTS-3 region is F056 within?",
+    "question": "Which NUTS3 region is JET #1 within?",
+    "question_anon": "Which NUTS3 region is F056 within?",
     "answer_type": "value",
     "answer": "UKI53",
-    "n_facts": 2
+    "n_facts": 4
   },
   {
     "task_id": "spatial_inference__d3_x25_shuf__0000",
@@ -856,11 +856,11 @@
     "rule_tags": [
       "within_transitive"
     ],
-    "question": "Which NUTS-2 region is Post Office-Lea Bridge Road 333 within?",
-    "question_anon": "Which NUTS-2 region is F199 within?",
+    "question": "Which NUTS2 region is Post Office-Lea Bridge Road 333 within?",
+    "question_anon": "Which NUTS2 region is F199 within?",
     "answer_type": "value",
     "answer": "UKI5",
-    "n_facts": 28
+    "n_facts": 46
   },
   {
     "task_id": "spatial_inference__d3_x25_shuf__0001",
@@ -874,11 +874,11 @@
     "rule_tags": [
       "within_transitive"
     ],
-    "question": "Which NUTS-2 region is Gipsy Hill railway station within?",
-    "question_anon": "Which NUTS-2 region is F283 within?",
+    "question": "Which NUTS2 region is Gipsy Hill railway station within?",
+    "question_anon": "Which NUTS2 region is F283 within?",
     "answer_type": "value",
     "answer": "UKI4",
-    "n_facts": 28
+    "n_facts": 45
   },
   {
     "task_id": "spatial_inference__d3_x25_shuf__0002",
@@ -892,11 +892,11 @@
     "rule_tags": [
       "within_transitive"
     ],
-    "question": "Which NUTS-2 region is Coopers within?",
-    "question_anon": "Which NUTS-2 region is F134 within?",
+    "question": "Which NUTS2 region is Coopers within?",
+    "question_anon": "Which NUTS2 region is F134 within?",
     "answer_type": "value",
     "answer": "UKI7",
-    "n_facts": 28
+    "n_facts": 46
   },
   {
     "task_id": "spatial_inference__d3_x25_shuf__0003",
@@ -910,11 +910,11 @@
     "rule_tags": [
       "within_transitive"
     ],
-    "question": "Which NUTS-2 region is JET within?",
-    "question_anon": "Which NUTS-2 region is F056 within?",
+    "question": "Which NUTS2 region is JET #1 within?",
+    "question_anon": "Which NUTS2 region is F056 within?",
     "answer_type": "value",
     "answer": "UKI5",
-    "n_facts": 28
+    "n_facts": 49
   },
   {
     "task_id": "spatial_inference__d4_x100_shuf__0000",
@@ -928,11 +928,11 @@
     "rule_tags": [
       "within_transitive"
     ],
-    "question": "Which NUTS-1 region is Post Office-Lea Bridge Road 333 within?",
-    "question_anon": "Which NUTS-1 region is F199 within?",
+    "question": "Which NUTS1 region is Post Office-Lea Bridge Road 333 within?",
+    "question_anon": "Which NUTS1 region is F199 within?",
     "answer_type": "value",
     "answer": "UKI",
-    "n_facts": 104
+    "n_facts": 153
   },
   {
     "task_id": "spatial_inference__d4_x100_shuf__0001",
@@ -946,11 +946,11 @@
     "rule_tags": [
       "within_transitive"
     ],
-    "question": "Which NUTS-1 region is Gipsy Hill railway station within?",
-    "question_anon": "Which NUTS-1 region is F283 within?",
+    "question": "Which NUTS1 region is Gipsy Hill railway station within?",
+    "question_anon": "Which NUTS1 region is F283 within?",
     "answer_type": "value",
     "answer": "UKI",
-    "n_facts": 104
+    "n_facts": 155
   },
   {
     "task_id": "spatial_inference__d4_x100_shuf__0002",
@@ -964,11 +964,11 @@
     "rule_tags": [
       "within_transitive"
     ],
-    "question": "Which NUTS-1 region is Coopers within?",
-    "question_anon": "Which NUTS-1 region is F134 within?",
+    "question": "Which NUTS1 region is Coopers within?",
+    "question_anon": "Which NUTS1 region is F134 within?",
     "answer_type": "value",
     "answer": "UKI",
-    "n_facts": 104
+    "n_facts": 151
   },
   {
     "task_id": "spatial_inference__d4_x100_shuf__0003",
@@ -982,10 +982,10 @@
     "rule_tags": [
       "within_transitive"
     ],
-    "question": "Which NUTS-1 region is JET within?",
-    "question_anon": "Which NUTS-1 region is F056 within?",
+    "question": "Which NUTS1 region is JET #1 within?",
+    "question_anon": "Which NUTS1 region is F056 within?",
     "answer_type": "value",
     "answer": "UKI",
-    "n_facts": 104
+    "n_facts": 157
   }
 ]

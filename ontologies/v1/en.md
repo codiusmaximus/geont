@@ -2,6 +2,8 @@
 
 Types: `NUTS0`, `NUTS1`, `NUTS2`, `NUTS3`, `Municipality`, and the place categories below.
 
+Region levels, largest to smallest: NUTS0 > NUTS1 > NUTS2 > NUTS3 > Municipality. A region is within regions of the larger levels only.
+
 Place categories, each a kind of its group:
 
 - Retail: Supermarket, ConvenienceStore
@@ -13,7 +15,7 @@ Place categories, each a kind of its group:
 
 Relations:
 
-- `is_a` — a place is an instance of a category.
+- `is_a` — a place is an instance of a category, or a region is an instance of a level.
 - `subclass_of` — a category is a kind of a broader category.
 - `within` — a place is in a municipality, or a region is in its parent region.
 - `adjacent_to` — two regions of the same level share a boundary.

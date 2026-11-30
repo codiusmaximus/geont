@@ -17,14 +17,9 @@
   "question": "Which Retail places are within U007?",
   "facts": [
     [
-      "P0101",
+      "P0197",
       "within",
-      "E09000032"
-    ],
-    [
-      "P0269",
-      "is_a",
-      "PetrolStation"
+      "E09000006"
     ],
     [
       "E09000013",
@@ -32,19 +27,34 @@
       "UKI33"
     ],
     [
-      "P0186",
+      "P0101",
       "within",
-      "E09000018"
+      "E09000032"
     ],
     [
-      "UKI74",
+      "P0046",
       "within",
-      "UKI7"
+      "E09000005"
     ],
     [
       "E09000018",
       "within",
       "UKI75"
+    ],
+    [
+      "UKI72",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "E09000009",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "E09000006",
+      "adjacent_to",
+      "E09000008"
     ],
     [
       "P0234",
@@ -57,107 +67,32 @@
       "TrainStation"
     ],
     [
-      "P0028",
+      "P0299",
       "is_a",
-      "Supermarket"
+      "PetrolStation"
     ],
     [
-      "P0189",
+      "UKI53",
       "is_a",
-      "Pharmacy"
+      "NUTS3"
     ],
     [
-      "P0108",
+      "E09000015",
       "is_a",
-      "Supermarket"
+      "Municipality"
     ],
     [
-      "P0197",
-      "within",
-      "E09000006"
-    ],
-    [
-      "P0244",
-      "within",
-      "E09000027"
-    ],
-    [
-      "P0040",
-      "is_a",
-      "Supermarket"
-    ],
-    [
-      "E09000017",
-      "within",
-      "UKI74"
-    ],
-    [
-      "P0076",
-      "is_a",
-      "Supermarket"
-    ],
-    [
-      "UKI75",
-      "within",
-      "UKI7"
-    ],
-    [
-      "P0244",
+      "P0109",
       "is_a",
       "ConvenienceStore"
     ],
     [
-      "P0097",
-      "is_a",
-      "Supermarket"
-    ],
-    [
-      "P0297",
-      "within",
-      "E09000031"
-    ],
-    [
-      "E09000005",
-      "within",
-      "UKI72"
-    ],
-    [
-      "P0145",
-      "within",
-      "E09000017"
-    ],
-    [
-      "E09000006",
-      "adjacent_to",
-      "E09000008"
-    ],
-    [
-      "UKI43",
-      "adjacent_to",
-      "UKI53"
-    ],
-    [
-      "P0228",
-      "is_a",
-      "Supermarket"
-    ],
-    [
-      "E09000006",
-      "within",
-      "UKI61"
-    ],
-    [
-      "P0046",
-      "within",
-      "E09000005"
-    ],
-    [
       "P0108",
-      "within",
-      "E09000003"
+      "is_a",
+      "Supermarket"
     ],
     [
-      "P0150",
+      "P0028",
       "within",
       "E09000015"
     ],
@@ -167,49 +102,34 @@
       "E09000029"
     ],
     [
-      "P0259",
+      "P0186",
       "within",
-      "E09000017"
-    ],
-    [
-      "P0293",
-      "is_a",
-      "Supermarket"
-    ],
-    [
-      "P0259",
-      "is_a",
-      "Supermarket"
-    ],
-    [
-      "P0130",
-      "is_a",
-      "ConvenienceStore"
+      "E09000018"
     ],
     [
       "P0240",
-      "within",
-      "E09000009"
-    ],
-    [
-      "P0150",
       "is_a",
       "ConvenienceStore"
     ],
     [
-      "UKI73",
+      "P0244",
       "within",
-      "UKI7"
+      "E09000027"
     ],
     [
-      "P0185",
+      "P0274",
       "is_a",
-      "Hospital"
+      "PetrolStation"
     ],
     [
-      "P0109",
+      "P0297",
+      "within",
+      "E09000031"
+    ],
+    [
+      "UKI71",
       "is_a",
-      "ConvenienceStore"
+      "NUTS3"
     ],
     [
       "P0046",
@@ -217,14 +137,29 @@
       "ConvenienceStore"
     ],
     [
-      "P0028",
-      "within",
-      "E09000015"
+      "E09000032",
+      "is_a",
+      "Municipality"
     ],
     [
-      "P0234",
+      "P0269",
       "is_a",
-      "Supermarket"
+      "PetrolStation"
+    ],
+    [
+      "E09000005",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "E09000006",
+      "within",
+      "UKI61"
+    ],
+    [
+      "P0290",
+      "within",
+      "E09000012"
     ],
     [
       "E09000009",
@@ -232,19 +167,29 @@
       "UKI73"
     ],
     [
-      "P0200",
+      "P0259",
       "within",
-      "E09000024"
+      "E09000017"
     ],
     [
-      "P0145",
+      "P0189",
       "is_a",
-      "Supermarket"
+      "Pharmacy"
     ],
     [
-      "E09000027",
+      "E09000012",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "UKI75",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "P0130",
       "within",
-      "UKI75"
+      "E09000027"
     ],
     [
       "P0186",
@@ -252,14 +197,109 @@
       "Supermarket"
     ],
     [
+      "E09000005",
+      "within",
+      "UKI72"
+    ],
+    [
       "UKI72",
       "within",
       "UKI7"
     ],
     [
-      "P0204",
+      "P0145",
       "is_a",
-      "ParcelShop"
+      "Supermarket"
+    ],
+    [
+      "UKI74",
+      "within",
+      "UKI7"
+    ],
+    [
+      "E09000003",
+      "within",
+      "UKI71"
+    ],
+    [
+      "UKI73",
+      "within",
+      "UKI7"
+    ],
+    [
+      "E09000024",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "E09000018",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "E09000031",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0040",
+      "is_a",
+      "Supermarket"
+    ],
+    [
+      "P0259",
+      "is_a",
+      "Supermarket"
+    ],
+    [
+      "E09000008",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "UKI33",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "P0097",
+      "is_a",
+      "Supermarket"
+    ],
+    [
+      "P0145",
+      "within",
+      "E09000017"
+    ],
+    [
+      "P0108",
+      "within",
+      "E09000003"
+    ],
+    [
+      "E09000017",
+      "within",
+      "UKI74"
+    ],
+    [
+      "P0200",
+      "within",
+      "E09000024"
+    ],
+    [
+      "P0244",
+      "is_a",
+      "ConvenienceStore"
+    ],
+    [
+      "UKI71",
+      "within",
+      "UKI7"
+    ],
+    [
+      "E09000006",
+      "is_a",
+      "Municipality"
     ],
     [
       "P0126",
@@ -272,44 +312,129 @@
       "ConvenienceStore"
     ],
     [
+      "E09000003",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "E09000017",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "UKI74",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "P0293",
+      "is_a",
+      "Supermarket"
+    ],
+    [
+      "E09000027",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "UKI43",
+      "adjacent_to",
+      "UKI53"
+    ],
+    [
+      "UKI43",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "UKI75",
+      "within",
+      "UKI7"
+    ],
+    [
+      "P0130",
+      "is_a",
+      "ConvenienceStore"
+    ],
+    [
       "E09000015",
       "within",
       "UKI74"
     ],
     [
-      "UKI71",
-      "within",
-      "UKI7"
+      "P0228",
+      "is_a",
+      "Supermarket"
+    ],
+    [
+      "P0204",
+      "is_a",
+      "ParcelShop"
+    ],
+    [
+      "P0076",
+      "is_a",
+      "Supermarket"
+    ],
+    [
+      "UKI7",
+      "is_a",
+      "NUTS2"
     ],
     [
       "P0240",
+      "within",
+      "E09000009"
+    ],
+    [
+      "UKI73",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "E09000027",
+      "within",
+      "UKI75"
+    ],
+    [
+      "UKI61",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "P0028",
+      "is_a",
+      "Supermarket"
+    ],
+    [
+      "P0150",
       "is_a",
       "ConvenienceStore"
     ],
     [
-      "P0290",
-      "within",
-      "E09000012"
-    ],
-    [
-      "P0299",
+      "P0185",
       "is_a",
-      "PetrolStation"
+      "Hospital"
     ],
     [
-      "E09000003",
-      "within",
-      "UKI71"
-    ],
-    [
-      "P0274",
+      "E09000013",
       "is_a",
-      "PetrolStation"
+      "Municipality"
     ],
     [
-      "P0130",
+      "P0150",
       "within",
-      "E09000027"
+      "E09000015"
+    ],
+    [
+      "E09000029",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0234",
+      "is_a",
+      "Supermarket"
     ]
   ],
   "proof_facts": [
@@ -318,35 +443,48 @@
     5,
     6,
     8,
-    10,
     12,
     14,
-    16,
+    15,
     17,
-    20,
-    21,
+    18,
+    19,
+    22,
+    23,
     26,
-    27,
-    28,
+    29,
     30,
-    32,
     33,
     34,
     35,
     36,
+    37,
+    38,
     39,
     40,
     41,
-    42,
-    44,
-    45,
+    43,
     46,
-    47,
+    50,
     51,
     52,
-    53,
-    56,
-    58
+    54,
+    55,
+    59,
+    60,
+    61,
+    63,
+    66,
+    67,
+    68,
+    72,
+    73,
+    74,
+    75,
+    77,
+    78,
+    81,
+    83
   ],
   "answer_type": "set",
   "answer": [

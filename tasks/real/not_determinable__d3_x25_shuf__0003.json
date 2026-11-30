@@ -13,32 +13,22 @@
     "closed_world"
   ],
   "anonymised": false,
-  "question": "Which NUTS-2 region is Tesco Express within?",
+  "question": "Which NUTS2 region is Tesco Express #1 within?",
   "facts": [
     [
-      "P0256",
+      "P0253",
       "is_a",
-      "ConvenienceStore"
+      "PetrolStation"
     ],
     [
-      "P0046",
+      "E09000027",
       "is_a",
-      "ConvenienceStore"
+      "Municipality"
     ],
     [
-      "P0033",
-      "within",
-      "E09000020"
-    ],
-    [
-      "UKI45",
-      "adjacent_to",
-      "UKI62"
-    ],
-    [
-      "P0131",
-      "within",
-      "E09000003"
+      "E09000031",
+      "is_a",
+      "Municipality"
     ],
     [
       "P0246",
@@ -46,39 +36,14 @@
       "ConvenienceStore"
     ],
     [
-      "P0243",
-      "within",
-      "E09000016"
-    ],
-    [
-      "P0015",
+      "P0256",
       "is_a",
       "ConvenienceStore"
     ],
     [
-      "E09000021",
-      "adjacent_to",
-      "E09000029"
-    ],
-    [
-      "E09000029",
+      "P0131",
       "within",
-      "UKI63"
-    ],
-    [
-      "E09000021",
-      "adjacent_to",
-      "E09000027"
-    ],
-    [
-      "E09000026",
-      "adjacent_to",
-      "E09000031"
-    ],
-    [
-      "P0017",
-      "within",
-      "E09000022"
+      "E09000003"
     ],
     [
       "E09000022",
@@ -86,14 +51,54 @@
       "UKI45"
     ],
     [
-      "P0165",
+      "E09000003",
       "is_a",
-      "Supermarket"
+      "Municipality"
     ],
     [
-      "P0012",
+      "E09000026",
+      "adjacent_to",
+      "E09000031"
+    ],
+    [
+      "P0115",
+      "is_a",
+      "TrainStation"
+    ],
+    [
+      "UKI62",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "E09000029",
       "within",
-      "E09000016"
+      "UKI63"
+    ],
+    [
+      "E09000022",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "E09000029",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "E09000020",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "UKI63",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "UK",
+      "is_a",
+      "NUTS0"
     ],
     [
       "P0298",
@@ -101,17 +106,12 @@
       "E09000026"
     ],
     [
+      "E09000016",
+      "is_a",
+      "Municipality"
+    ],
+    [
       "P0014",
-      "is_a",
-      "ConvenienceStore"
-    ],
-    [
-      "P0188",
-      "is_a",
-      "ParcelShop"
-    ],
-    [
-      "P0142",
       "is_a",
       "ConvenienceStore"
     ],
@@ -121,19 +121,59 @@
       "PetrolStation"
     ],
     [
+      "E09000021",
+      "adjacent_to",
+      "E09000027"
+    ],
+    [
+      "P0012",
+      "within",
+      "E09000016"
+    ],
+    [
+      "UKI",
+      "is_a",
+      "NUTS1"
+    ],
+    [
+      "UKI45",
+      "adjacent_to",
+      "UKI62"
+    ],
+    [
+      "P0165",
+      "is_a",
+      "Supermarket"
+    ],
+    [
+      "E09000021",
+      "adjacent_to",
+      "E09000029"
+    ],
+    [
+      "P0017",
+      "within",
+      "E09000022"
+    ],
+    [
+      "P0015",
+      "is_a",
+      "ConvenienceStore"
+    ],
+    [
+      "UKI45",
+      "is_a",
+      "NUTS3"
+    ],
+    [
       "P0129",
       "is_a",
       "Supermarket"
     ],
     [
-      "P0190",
+      "P0142",
       "is_a",
       "ConvenienceStore"
-    ],
-    [
-      "P0253",
-      "is_a",
-      "PetrolStation"
     ],
     [
       "UKI",
@@ -141,19 +181,51 @@
       "UK"
     ],
     [
+      "P0190",
+      "is_a",
+      "ConvenienceStore"
+    ],
+    [
+      "P0033",
+      "within",
+      "E09000020"
+    ],
+    [
       "P0026",
       "within",
       "E09000021"
     ],
     [
-      "P0115",
+      "P0243",
+      "within",
+      "E09000016"
+    ],
+    [
+      "E09000021",
       "is_a",
-      "TrainStation"
+      "Municipality"
+    ],
+    [
+      "P0046",
+      "is_a",
+      "ConvenienceStore"
+    ],
+    [
+      "E09000026",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0188",
+      "is_a",
+      "ParcelShop"
     ]
   ],
   "proof_facts": [
+    6,
     12,
-    13
+    27,
+    29
   ],
   "answer_type": "CANNOT_DETERMINE",
   "answer": "CANNOT_DETERMINE",

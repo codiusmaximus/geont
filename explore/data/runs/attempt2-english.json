@@ -1,0 +1,1307 @@
+{
+  "run_id": "20261130T145627Z-gpt-4o-mini",
+  "when": "30 Nov 2026",
+  "model": "gpt-4o-mini",
+  "temperature": 0,
+  "format": "en",
+  "split": "real",
+  "versions": [
+    "v0",
+    "v1",
+    "v2"
+  ],
+  "tokens": 160173,
+  "scope": "48 real tasks (easy, medium, hard). English only, one run. Anonymised twins, Turtle, and JSON are not in this run.",
+  "by_version": [
+    {
+      "version": "v0",
+      "exact": 26,
+      "n": 48,
+      "accuracy": 0.5416666666666666
+    },
+    {
+      "version": "v1",
+      "exact": 31,
+      "n": 48,
+      "accuracy": 0.6458333333333334
+    },
+    {
+      "version": "v2",
+      "exact": 32,
+      "n": 48,
+      "accuracy": 0.6666666666666666
+    }
+  ],
+  "by_preset": [
+    {
+      "preset": "easy",
+      "versions": [
+        {
+          "version": "v0",
+          "exact": 13,
+          "n": 16,
+          "accuracy": 0.8125
+        },
+        {
+          "version": "v1",
+          "exact": 14,
+          "n": 16,
+          "accuracy": 0.875
+        },
+        {
+          "version": "v2",
+          "exact": 15,
+          "n": 16,
+          "accuracy": 0.9375
+        }
+      ]
+    },
+    {
+      "preset": "medium",
+      "versions": [
+        {
+          "version": "v0",
+          "exact": 7,
+          "n": 16,
+          "accuracy": 0.4375
+        },
+        {
+          "version": "v1",
+          "exact": 9,
+          "n": 16,
+          "accuracy": 0.5625
+        },
+        {
+          "version": "v2",
+          "exact": 9,
+          "n": 16,
+          "accuracy": 0.5625
+        }
+      ]
+    },
+    {
+      "preset": "hard",
+      "versions": [
+        {
+          "version": "v0",
+          "exact": 6,
+          "n": 16,
+          "accuracy": 0.375
+        },
+        {
+          "version": "v1",
+          "exact": 8,
+          "n": 16,
+          "accuracy": 0.5
+        },
+        {
+          "version": "v2",
+          "exact": 8,
+          "n": 16,
+          "accuracy": 0.5
+        }
+      ]
+    }
+  ],
+  "by_type": [
+    {
+      "type": "category_inference",
+      "versions": [
+        {
+          "version": "v0",
+          "exact": 5,
+          "n": 12,
+          "accuracy": 0.4166666666666667
+        },
+        {
+          "version": "v1",
+          "exact": 12,
+          "n": 12,
+          "accuracy": 1.0
+        },
+        {
+          "version": "v2",
+          "exact": 12,
+          "n": 12,
+          "accuracy": 1.0
+        }
+      ]
+    },
+    {
+      "type": "combined_filter",
+      "versions": [
+        {
+          "version": "v0",
+          "exact": 2,
+          "n": 12,
+          "accuracy": 0.16666666666666666
+        },
+        {
+          "version": "v1",
+          "exact": 3,
+          "n": 12,
+          "accuracy": 0.25
+        },
+        {
+          "version": "v2",
+          "exact": 3,
+          "n": 12,
+          "accuracy": 0.25
+        }
+      ]
+    },
+    {
+      "type": "not_determinable",
+      "versions": [
+        {
+          "version": "v0",
+          "exact": 11,
+          "n": 12,
+          "accuracy": 0.9166666666666666
+        },
+        {
+          "version": "v1",
+          "exact": 12,
+          "n": 12,
+          "accuracy": 1.0
+        },
+        {
+          "version": "v2",
+          "exact": 12,
+          "n": 12,
+          "accuracy": 1.0
+        }
+      ]
+    },
+    {
+      "type": "spatial_inference",
+      "versions": [
+        {
+          "version": "v0",
+          "exact": 8,
+          "n": 12,
+          "accuracy": 0.6666666666666666
+        },
+        {
+          "version": "v1",
+          "exact": 4,
+          "n": 12,
+          "accuracy": 0.3333333333333333
+        },
+        {
+          "version": "v2",
+          "exact": 5,
+          "n": 12,
+          "accuracy": 0.4166666666666667
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "category_inference__dx_x0_log__0000",
+      "type": "category_inference",
+      "question": "Is Amazon Locker - Broad a Mobility place?",
+      "gold": "false",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": true,
+          "answer": "false"
+        },
+        {
+          "version": "v1",
+          "exact": true,
+          "answer": "false"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "false"
+        }
+      ]
+    },
+    {
+      "task_id": "category_inference__dx_x0_log__0001",
+      "type": "category_inference",
+      "question": "Is Gidea Park railway station an Education place?",
+      "gold": "false",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": true,
+          "answer": "false"
+        },
+        {
+          "version": "v1",
+          "exact": true,
+          "answer": "false"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "false"
+        }
+      ]
+    },
+    {
+      "task_id": "category_inference__dx_x0_log__0002",
+      "type": "category_inference",
+      "question": "Is Stanmore Hospital a Healthcare facility?",
+      "gold": "true",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": true,
+          "answer": "true"
+        },
+        {
+          "version": "v1",
+          "exact": true,
+          "answer": "true"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "true"
+        }
+      ]
+    },
+    {
+      "task_id": "category_inference__dx_x0_log__0003",
+      "type": "category_inference",
+      "question": "Is Bromley Post Office a ParcelServices place?",
+      "gold": "true",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": false,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v1",
+          "exact": true,
+          "answer": "true"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "true"
+        }
+      ]
+    },
+    {
+      "task_id": "category_inference__dx_x100_shuf__0000",
+      "type": "category_inference",
+      "question": "Is Amazon Locker - Broad a Mobility place?",
+      "gold": "false",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": false,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v1",
+          "exact": true,
+          "answer": "false"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "false"
+        }
+      ]
+    },
+    {
+      "task_id": "category_inference__dx_x100_shuf__0001",
+      "type": "category_inference",
+      "question": "Is Gidea Park railway station an Education place?",
+      "gold": "false",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": false,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v1",
+          "exact": true,
+          "answer": "false"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "false"
+        }
+      ]
+    },
+    {
+      "task_id": "category_inference__dx_x100_shuf__0002",
+      "type": "category_inference",
+      "question": "Is Stanmore Hospital a Healthcare facility?",
+      "gold": "true",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": true,
+          "answer": "true"
+        },
+        {
+          "version": "v1",
+          "exact": true,
+          "answer": "true"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "true"
+        }
+      ]
+    },
+    {
+      "task_id": "category_inference__dx_x100_shuf__0003",
+      "type": "category_inference",
+      "question": "Is Bromley Post Office a ParcelServices place?",
+      "gold": "true",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": false,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v1",
+          "exact": true,
+          "answer": "true"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "true"
+        }
+      ]
+    },
+    {
+      "task_id": "category_inference__dx_x25_shuf__0000",
+      "type": "category_inference",
+      "question": "Is Amazon Locker - Broad a Mobility place?",
+      "gold": "false",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": false,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v1",
+          "exact": true,
+          "answer": "false"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "false"
+        }
+      ]
+    },
+    {
+      "task_id": "category_inference__dx_x25_shuf__0001",
+      "type": "category_inference",
+      "question": "Is Gidea Park railway station an Education place?",
+      "gold": "false",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": false,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v1",
+          "exact": true,
+          "answer": "false"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "false"
+        }
+      ]
+    },
+    {
+      "task_id": "category_inference__dx_x25_shuf__0002",
+      "type": "category_inference",
+      "question": "Is Stanmore Hospital a Healthcare facility?",
+      "gold": "true",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": true,
+          "answer": "true"
+        },
+        {
+          "version": "v1",
+          "exact": true,
+          "answer": "true"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "true"
+        }
+      ]
+    },
+    {
+      "task_id": "category_inference__dx_x25_shuf__0003",
+      "type": "category_inference",
+      "question": "Is Bromley Post Office a ParcelServices place?",
+      "gold": "true",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": false,
+          "answer": "false"
+        },
+        {
+          "version": "v1",
+          "exact": true,
+          "answer": "true"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "true"
+        }
+      ]
+    },
+    {
+      "task_id": "combined_filter__d2_x0_log__0000",
+      "type": "combined_filter",
+      "question": "Which Retail places are within Harrow and Hillingdon?",
+      "gold": "Lidl #1, Iceland #1, Athavan Superstore Harrow, Asda South Ruislip, Aldi Sud #3",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": true,
+          "answer": "Lidl #1, Athavan Superstore Harrow, Iceland #1, Asda South Ruislip, Aldi Sud #3"
+        },
+        {
+          "version": "v1",
+          "exact": true,
+          "answer": "Lidl #1, Iceland #1, Athavan Superstore Harrow, Asda South Ruislip, Aldi Sud #3"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "Lidl #1, Iceland #1, Athavan Superstore Harrow, Asda South Ruislip, Aldi Sud #3"
+        }
+      ]
+    },
+    {
+      "task_id": "combined_filter__d2_x0_log__0001",
+      "type": "combined_filter",
+      "question": "Which Healthcare places are within Enfield?",
+      "gold": "Bowes Road Clinic, LloydsPharmacy #3, Priory Hospital Enfield, Universal Hospital Supplies",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": true,
+          "answer": "Bowes Road Clinic, LloydsPharmacy #3, Priory Hospital Enfield, Universal Hospital Supplies"
+        },
+        {
+          "version": "v1",
+          "exact": true,
+          "answer": "Bowes Road Clinic, LloydsPharmacy #3, Priory Hospital Enfield, Universal Hospital Supplies"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "Bowes Road Clinic, LloydsPharmacy #3, Priory Hospital Enfield, Universal Hospital Supplies"
+        }
+      ]
+    },
+    {
+      "task_id": "combined_filter__d2_x0_log__0002",
+      "type": "combined_filter",
+      "question": "Which ParcelServices places are within Westminster?",
+      "gold": "Ok-mail, Great Portland Street Post Office, Mail Boxes Etc. UK",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": false,
+          "answer": ""
+        },
+        {
+          "version": "v1",
+          "exact": false,
+          "answer": "Mail Boxes Etc. UK"
+        },
+        {
+          "version": "v2",
+          "exact": false,
+          "answer": "Mail Boxes Etc. UK"
+        }
+      ]
+    },
+    {
+      "task_id": "combined_filter__d2_x0_log__0003",
+      "type": "combined_filter",
+      "question": "Which Mobility places are within Hackney and Newham?",
+      "gold": "Central railway station (London)",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": false,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v1",
+          "exact": true,
+          "answer": "Central railway station (London)"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "Central railway station (London)"
+        }
+      ]
+    },
+    {
+      "task_id": "combined_filter__d3_x100_shuf__0000",
+      "type": "combined_filter",
+      "question": "Which Retail places are within Outer London \u2014 West and North West?",
+      "gold": "Lidl #1, Dandra Food & Wine London, Lidl #3, Barnes Food Fair, Iceland #1, Athavan Superstore Harrow, Asda, Asda South Ruislip, Kundola General Store, Hampton Hill Local, Aldi Sud #3",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": false,
+          "answer": "Asda, Lidl #1, Lidl #2, Lidl #3, Lidl #4, Aldi Sud #1, Aldi Sud #3, Iceland #1, Iceland #4, Costcutter - Wandsworth Bridge Road, London, Genesis Supermarket, Budgens, Barnes Food Fair, Quick Stop London, Annunaki Enterprises, Sainsbury's Local #1, Co-op Food, Athavan Superstore Harrow, Dandra Food & Wine London, Kundola General Store, Alan's Home Care, Haselbury Food&wine, Bell Green Food&wine, Figaro's Newsagents"
+        },
+        {
+          "version": "v1",
+          "exact": false,
+          "answer": ""
+        },
+        {
+          "version": "v2",
+          "exact": false,
+          "answer": "Asda, Iceland #1, Lidl #3, ALDI #1, Lidl #4"
+        }
+      ]
+    },
+    {
+      "task_id": "combined_filter__d3_x100_shuf__0001",
+      "type": "combined_filter",
+      "question": "Which Healthcare places are within Outer London \u2014 East and North East?",
+      "gold": "\u0411\u044a\u043b\u0433\u0430\u0440\u0441\u043a\u0438 \u0423\u041d\u0413 \u043b\u0435\u043a\u0430\u0440 - \u041b\u043e\u043d\u0434\u043e\u043d: \u0423\u0448\u0438, \u043d\u043e\u0441, \u0433\u044a\u0440\u043b\u043e - Val Clinic, Maplestead Pharmacy, London Slimming Clinic, Chelsea And Westminster Hospital Delivery Bay, Bowes Road Clinic, Flu Jabs Clinic Welling - Bellegrove Pharmacy, LloydsPharmacy #3, Priory Hospital Enfield, Universal Hospital Supplies, Hainault Pharmacy, Mon\u00e9t Ward - Goodmayes Hospital",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": false,
+          "answer": "Mon\u00e9t Ward - Goodmayes Hospital, West London Mental Health Trust, St. Bernard's Hospital, Medical HDU Northwick Park Hospital, Kings College Hospital, Chelsea And Westminster Hospital Delivery Bay, Education Academy, Mile End Hospital, St. Thoma's Hospital, Roehampton Hospital, Bromley Hospital, Hospital of St Thomas of Acre, Fulham Road Chelsea and West Minister Hospital, Queen Charlotte's and Chelsea Hospital, Priory Hospital Enfield, London Slimming Clinic"
+        },
+        {
+          "version": "v1",
+          "exact": false,
+          "answer": ""
+        },
+        {
+          "version": "v2",
+          "exact": false,
+          "answer": "CANNOT_DETERMINE"
+        }
+      ]
+    },
+    {
+      "task_id": "combined_filter__d3_x100_shuf__0002",
+      "type": "combined_filter",
+      "question": "Which ParcelServices places are within Inner London \u2014 West?",
+      "gold": "Ok-mail, Great Portland Street Post Office, Post Office-Roehampton High Street 35, Evri ParcelShop #2, UPS Access Point #3, Amazon Locker - Juniper, Munster Road Post Office, Post Office (Royal Hospital Chelsea), Balham Post Office, Mail Shop, Mail Boxes Etc. UK",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": false,
+          "answer": "Mail Boxes Etc. UK, Post Office (Royal Hospital Chelsea), Evri ParcelShop #2, Amazon Locker - Juniper, Chiswick Delivery Office, UPS Access Point #5, UPS Access Point #3"
+        },
+        {
+          "version": "v1",
+          "exact": false,
+          "answer": ""
+        },
+        {
+          "version": "v2",
+          "exact": false,
+          "answer": ""
+        }
+      ]
+    },
+    {
+      "task_id": "combined_filter__d3_x100_shuf__0003",
+      "type": "combined_filter",
+      "question": "Which Mobility places are within Inner London \u2014 East?",
+      "gold": "Texaco #1, Cambridge Heath railway station, Basingstoke Train Station, Texaco #2, Forest Hill Railway Station (FOH), Vauxhall Railway Station (VXH), Central railway station (London), Violet Road Service Station, Palace Gates railway station, Esso #2, Gipsy Hill railway station",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": false,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v1",
+          "exact": false,
+          "answer": ""
+        },
+        {
+          "version": "v2",
+          "exact": false,
+          "answer": ""
+        }
+      ]
+    },
+    {
+      "task_id": "combined_filter__d3_x25_shuf__0000",
+      "type": "combined_filter",
+      "question": "Which Retail places are within Outer London \u2014 West and North West?",
+      "gold": "Lidl #1, Dandra Food & Wine London, Lidl #3, Barnes Food Fair, Iceland #1, Athavan Superstore Harrow, Asda, Asda South Ruislip, Kundola General Store, Hampton Hill Local, Aldi Sud #3",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": false,
+          "answer": "Asda, Iceland #1, Lidl #1, Lidl #3, Aldi Sud #3, Waitrose and Partners, Asda Superstore, Asda Clapham Junction Superstore, Asda Tottenham High Road, Athavan Superstore Harrow, Sainsbury's Local #1, Barnes Food Fair"
+        },
+        {
+          "version": "v1",
+          "exact": false,
+          "answer": "Asda, Iceland #1, Aldi Sud #3, Waitrose and Partners, Asda Clapham Junction Superstore, Asda Tottenham High Road, Sainsbury's Local #1, Dandra Food & Wine London, Hampton Hill Local, Athavan Superstore Harrow, Budgens, Lidl #1, Lidl #3"
+        },
+        {
+          "version": "v2",
+          "exact": false,
+          "answer": "Asda, Iceland #1, Aldi Sud #3, Waitrose and Partners, Asda Clapham Junction Superstore, Asda Tottenham High Road, Asda South Ruislip"
+        }
+      ]
+    },
+    {
+      "task_id": "combined_filter__d3_x25_shuf__0001",
+      "type": "combined_filter",
+      "question": "Which Healthcare places are within Outer London \u2014 East and North East?",
+      "gold": "\u0411\u044a\u043b\u0433\u0430\u0440\u0441\u043a\u0438 \u0423\u041d\u0413 \u043b\u0435\u043a\u0430\u0440 - \u041b\u043e\u043d\u0434\u043e\u043d: \u0423\u0448\u0438, \u043d\u043e\u0441, \u0433\u044a\u0440\u043b\u043e - Val Clinic, Maplestead Pharmacy, London Slimming Clinic, Chelsea And Westminster Hospital Delivery Bay, Bowes Road Clinic, Flu Jabs Clinic Welling - Bellegrove Pharmacy, LloydsPharmacy #3, Priory Hospital Enfield, Universal Hospital Supplies, Hainault Pharmacy, Mon\u00e9t Ward - Goodmayes Hospital",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": false,
+          "answer": "Priory Hospital Enfield, Queen Charlotte's and Chelsea Hospital, West Middlesex University Hospital, Universal Hospital Supplies, Mon\u00e9t Ward - Goodmayes Hospital"
+        },
+        {
+          "version": "v1",
+          "exact": false,
+          "answer": "University College Hospital, Chelsea And Westminster Hospital Delivery Bay, Mon\u00e9t Ward - Goodmayes Hospital, Priory Hospital Enfield, West Middlesex University Hospital, Hospital of St Thomas of Acre, Universal Hospital Supplies"
+        },
+        {
+          "version": "v2",
+          "exact": false,
+          "answer": "University College Hospital, Chelsea And Westminster Hospital Delivery Bay, Mon\u00e9t Ward - Goodmayes Hospital, Priory Hospital Enfield, Hospital of St Thomas of Acre, West Middlesex University Hospital, Flu Jabs Clinic Welling - Bellegrove Pharmacy, London Slimming Clinic, Cholesterol Clinic For Children And Families"
+        }
+      ]
+    },
+    {
+      "task_id": "combined_filter__d3_x25_shuf__0002",
+      "type": "combined_filter",
+      "question": "Which ParcelServices places are within Inner London \u2014 West?",
+      "gold": "Ok-mail, Great Portland Street Post Office, Post Office-Roehampton High Street 35, Evri ParcelShop #2, UPS Access Point #3, Amazon Locker - Juniper, Munster Road Post Office, Post Office (Royal Hospital Chelsea), Balham Post Office, Mail Shop, Mail Boxes Etc. UK",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": false,
+          "answer": "UPS Access Point #1, UPS Access Point #3, Post Office (Royal Hospital Chelsea), Evri ParcelShop #2, Mail Shop, Post Office #1, Mail Boxes Etc. UK"
+        },
+        {
+          "version": "v1",
+          "exact": false,
+          "answer": "Post Office (Royal Hospital Chelsea), Evri ParcelShop #2, Mail Shop, UPS Access Point #1, Post Office-Swingate Lane, Post Office #1, Balham Post Office, Royal Mail #2, Royal Mail #1, Great Portland Street Post Office, Ok-mail"
+        },
+        {
+          "version": "v2",
+          "exact": false,
+          "answer": "Evri ParcelShop #2, Mail Shop, Post Office (Royal Hospital Chelsea), Post Office-Swingate Lane, Post Office #1, Balham Post Office, Royal Mail #1, Royal Mail #2, Great Portland Street Post Office, Munster Road Post Office, Ok-mail, UPS Access Point #1, UPS Access Point #3"
+        }
+      ]
+    },
+    {
+      "task_id": "combined_filter__d3_x25_shuf__0003",
+      "type": "combined_filter",
+      "question": "Which Mobility places are within Inner London \u2014 East?",
+      "gold": "Texaco #1, Cambridge Heath railway station, Basingstoke Train Station, Texaco #2, Forest Hill Railway Station (FOH), Vauxhall Railway Station (VXH), Central railway station (London), Violet Road Service Station, Palace Gates railway station, Esso #2, Gipsy Hill railway station",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": false,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v1",
+          "exact": false,
+          "answer": "Forest Hill Railway Station (FOH), Gipsy Hill railway station, Vauxhall Railway Station (VXH), Kings Cross Station, Central railway station (London), Cambridge Heath railway station, Barnes Bridge railway station, Merton Park railway station, Basingstoke Train Station"
+        },
+        {
+          "version": "v2",
+          "exact": false,
+          "answer": "Forest Hill Railway Station (FOH), Gipsy Hill railway station, Kings Cross Station, Vauxhall Railway Station (VXH), Central railway station (London), Cambridge Heath railway station, Barnes Bridge railway station, Merton Park railway station, Basingstoke Train Station"
+        }
+      ]
+    },
+    {
+      "task_id": "not_determinable__d2_x0_log__0000",
+      "type": "not_determinable",
+      "question": "Which NUTS3 region is Martin Way within?",
+      "gold": "CANNOT_DETERMINE",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v1",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        }
+      ]
+    },
+    {
+      "task_id": "not_determinable__d2_x0_log__0001",
+      "type": "not_determinable",
+      "question": "Which NUTS3 region is The University of Law - London Bloomsbury within?",
+      "gold": "CANNOT_DETERMINE",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v1",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        }
+      ]
+    },
+    {
+      "task_id": "not_determinable__d2_x0_log__0002",
+      "type": "not_determinable",
+      "question": "Which NUTS3 region is InPost #9 within?",
+      "gold": "CANNOT_DETERMINE",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v1",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        }
+      ]
+    },
+    {
+      "task_id": "not_determinable__d2_x0_log__0003",
+      "type": "not_determinable",
+      "question": "Which NUTS3 region is Tesco Express #1 within?",
+      "gold": "CANNOT_DETERMINE",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v1",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        }
+      ]
+    },
+    {
+      "task_id": "not_determinable__d3_x25_shuf__0000",
+      "type": "not_determinable",
+      "question": "Which NUTS2 region is Martin Way within?",
+      "gold": "CANNOT_DETERMINE",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v1",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        }
+      ]
+    },
+    {
+      "task_id": "not_determinable__d3_x25_shuf__0001",
+      "type": "not_determinable",
+      "question": "Which NUTS2 region is The University of Law - London Bloomsbury within?",
+      "gold": "CANNOT_DETERMINE",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v1",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        }
+      ]
+    },
+    {
+      "task_id": "not_determinable__d3_x25_shuf__0002",
+      "type": "not_determinable",
+      "question": "Which NUTS2 region is InPost #9 within?",
+      "gold": "CANNOT_DETERMINE",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": false,
+          "answer": "Outer London \u2014 South"
+        },
+        {
+          "version": "v1",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        }
+      ]
+    },
+    {
+      "task_id": "not_determinable__d3_x25_shuf__0003",
+      "type": "not_determinable",
+      "question": "Which NUTS2 region is Tesco Express #1 within?",
+      "gold": "CANNOT_DETERMINE",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v1",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        }
+      ]
+    },
+    {
+      "task_id": "not_determinable__d4_x100_shuf__0000",
+      "type": "not_determinable",
+      "question": "Which NUTS1 region is Martin Way within?",
+      "gold": "CANNOT_DETERMINE",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v1",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        }
+      ]
+    },
+    {
+      "task_id": "not_determinable__d4_x100_shuf__0001",
+      "type": "not_determinable",
+      "question": "Which NUTS1 region is The University of Law - London Bloomsbury within?",
+      "gold": "CANNOT_DETERMINE",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v1",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        }
+      ]
+    },
+    {
+      "task_id": "not_determinable__d4_x100_shuf__0002",
+      "type": "not_determinable",
+      "question": "Which NUTS1 region is InPost #9 within?",
+      "gold": "CANNOT_DETERMINE",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v1",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        }
+      ]
+    },
+    {
+      "task_id": "not_determinable__d4_x100_shuf__0003",
+      "type": "not_determinable",
+      "question": "Which NUTS1 region is Tesco Express #1 within?",
+      "gold": "CANNOT_DETERMINE",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v1",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "CANNOT_DETERMINE"
+        }
+      ]
+    },
+    {
+      "task_id": "spatial_inference__d2_x0_log__0000",
+      "type": "spatial_inference",
+      "question": "Which NUTS3 region is Post Office-Lea Bridge Road 333 within?",
+      "gold": "Redbridge and Waltham Forest",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": true,
+          "answer": "Redbridge and Waltham Forest"
+        },
+        {
+          "version": "v1",
+          "exact": true,
+          "answer": "Redbridge and Waltham Forest"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "Redbridge and Waltham Forest"
+        }
+      ]
+    },
+    {
+      "task_id": "spatial_inference__d2_x0_log__0001",
+      "type": "spatial_inference",
+      "question": "Which NUTS3 region is Gipsy Hill railway station within?",
+      "gold": "Lambeth",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": true,
+          "answer": "Lambeth"
+        },
+        {
+          "version": "v1",
+          "exact": true,
+          "answer": "Lambeth"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "Lambeth"
+        }
+      ]
+    },
+    {
+      "task_id": "spatial_inference__d2_x0_log__0002",
+      "type": "spatial_inference",
+      "question": "Which NUTS3 region is Coopers within?",
+      "gold": "Brent",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": true,
+          "answer": "Brent"
+        },
+        {
+          "version": "v1",
+          "exact": true,
+          "answer": "Brent"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "Brent"
+        }
+      ]
+    },
+    {
+      "task_id": "spatial_inference__d2_x0_log__0003",
+      "type": "spatial_inference",
+      "question": "Which NUTS3 region is JET #1 within?",
+      "gold": "Redbridge and Waltham Forest",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": true,
+          "answer": "Redbridge and Waltham Forest"
+        },
+        {
+          "version": "v1",
+          "exact": false,
+          "answer": "Waltham Forest"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "Redbridge and Waltham Forest"
+        }
+      ]
+    },
+    {
+      "task_id": "spatial_inference__d3_x25_shuf__0000",
+      "type": "spatial_inference",
+      "question": "Which NUTS2 region is Post Office-Lea Bridge Road 333 within?",
+      "gold": "Outer London \u2014 East and North East",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": true,
+          "answer": "Outer London \u2014 East and North East"
+        },
+        {
+          "version": "v1",
+          "exact": true,
+          "answer": "Outer London \u2014 East and North East"
+        },
+        {
+          "version": "v2",
+          "exact": true,
+          "answer": "Outer London \u2014 East and North East"
+        }
+      ]
+    },
+    {
+      "task_id": "spatial_inference__d3_x25_shuf__0001",
+      "type": "spatial_inference",
+      "question": "Which NUTS2 region is Gipsy Hill railway station within?",
+      "gold": "Inner London \u2014 East",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": false,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v1",
+          "exact": false,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v2",
+          "exact": false,
+          "answer": "CANNOT_DETERMINE"
+        }
+      ]
+    },
+    {
+      "task_id": "spatial_inference__d3_x25_shuf__0002",
+      "type": "spatial_inference",
+      "question": "Which NUTS2 region is Coopers within?",
+      "gold": "Outer London \u2014 West and North West",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": true,
+          "answer": "Outer London \u2014 West and North West"
+        },
+        {
+          "version": "v1",
+          "exact": false,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v2",
+          "exact": false,
+          "answer": "CANNOT_DETERMINE"
+        }
+      ]
+    },
+    {
+      "task_id": "spatial_inference__d3_x25_shuf__0003",
+      "type": "spatial_inference",
+      "question": "Which NUTS2 region is JET #1 within?",
+      "gold": "Outer London \u2014 East and North East",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": true,
+          "answer": "Outer London \u2014 East and North East"
+        },
+        {
+          "version": "v1",
+          "exact": false,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v2",
+          "exact": false,
+          "answer": "CANNOT_DETERMINE"
+        }
+      ]
+    },
+    {
+      "task_id": "spatial_inference__d4_x100_shuf__0000",
+      "type": "spatial_inference",
+      "question": "Which NUTS1 region is Post Office-Lea Bridge Road 333 within?",
+      "gold": "London",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": false,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v1",
+          "exact": false,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v2",
+          "exact": false,
+          "answer": "CANNOT_DETERMINE"
+        }
+      ]
+    },
+    {
+      "task_id": "spatial_inference__d4_x100_shuf__0001",
+      "type": "spatial_inference",
+      "question": "Which NUTS1 region is Gipsy Hill railway station within?",
+      "gold": "London",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": false,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v1",
+          "exact": false,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v2",
+          "exact": false,
+          "answer": "CANNOT_DETERMINE"
+        }
+      ]
+    },
+    {
+      "task_id": "spatial_inference__d4_x100_shuf__0002",
+      "type": "spatial_inference",
+      "question": "Which NUTS1 region is Coopers within?",
+      "gold": "London",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": true,
+          "answer": "London"
+        },
+        {
+          "version": "v1",
+          "exact": false,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v2",
+          "exact": false,
+          "answer": "CANNOT_DETERMINE"
+        }
+      ]
+    },
+    {
+      "task_id": "spatial_inference__d4_x100_shuf__0003",
+      "type": "spatial_inference",
+      "question": "Which NUTS1 region is JET #1 within?",
+      "gold": "London",
+      "cells": [
+        {
+          "version": "v0",
+          "exact": false,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v1",
+          "exact": false,
+          "answer": "CANNOT_DETERMINE"
+        },
+        {
+          "version": "v2",
+          "exact": false,
+          "answer": "CANNOT_DETERMINE"
+        }
+      ]
+    }
+  ],
+  "note": "Attempt 2: after the level-fact, unique-name and instruction fixes. Pilot: one model, one run, 12 to 16 tasks per bar."
+}

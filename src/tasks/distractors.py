@@ -10,9 +10,9 @@ import re
 
 import pandas as pd
 
-from src.reasoner import Reasoner
+from src.reasoner import LEVEL_TYPES, Reasoner
 from src.settings import ROOT, load_category_map, subcategory_parents
-from src.tasks.world import World
+from src.tasks.world import World, number_repeats
 
 _TOPS: dict[str, str] | None = None
 _VETS: list[dict] | None = None
@@ -49,13 +49,15 @@ def veterinary_places() -> list[dict]:
 
 
 def register_veterinary(world: World) -> None:
+    taken = {record["name"] for record in world.entities.values()}
+    display = number_repeats([(place["place_id"], place["name"]) for place in veterinary_places()], taken)
     for place in veterinary_places():
         world.entities.setdefault(place["place_id"], {
-            "name": place["name"],
+            "name": display[place["place_id"]],
             "anon": place["anon"],
             "kind": "place",
         })
-        world.names.setdefault(place["place_id"], place["name"])
+        world.names.setdefault(place["place_id"], display[place["place_id"]])
 
 
 def _tokens(name: str) -> set[str]:
@@ -158,18 +160,45 @@ def sample(world: World, scope: dict, count: int, rng: random.Random) -> list[tu
     return chosen
 
 
+def level_facts(facts: list[tuple[str, str, str]], world: World, skip: set | None = None) -> list[tuple[str, str, str]]:
+    """One ``is_a`` level fact per region named in ``facts``, in order of first mention.
+
+    Without these the model is never told which region is a NUTS3, so a
+    question that names a level cannot be answered from the facts.
+    """
+    skip = skip or set()
+    typed: list[tuple[str, str, str]] = []
+    for subject, _pred, obj in facts:
+        for entity in (subject, obj):
+            level = world.levels.get(entity)
+            if level is None:
+                continue
+            fact = (entity, "is_a", LEVEL_TYPES[level])
+            if fact not in skip and fact not in typed:
+                typed.append(fact)
+    return typed
+
+
 def assemble(world: World, proof: list[tuple[str, str, str]], dials: dict, rng: random.Random, scope: dict, ok) -> tuple[list[list[str]], list[int]]:
-    """Add distractors and refuse a draw that changes the reasoner's answer."""
+    """Add distractors and refuse a draw that changes the reasoner's answer.
+
+    Level facts for regions on the proof are part of the proof. Level facts for
+    regions that only a distractor names come with that distractor and are not
+    counted against the distractor dial. The reasoner gets no level map, so it
+    knows a region's level only from the facts the model also sees.
+    """
     proof = list(dict.fromkeys(proof))
+    proof = proof + level_facts(proof, world)
     scope = {**scope, "forbidden": set(scope["forbidden"]) | set(proof)}
     count = int(dials["distractors"])
     for _attempt in range(10):
         local = random.Random(rng.randrange(2**31))
         extra = sample(world, scope, count, local)
+        extra = extra + level_facts(extra, world, skip=set(proof))
         facts = list(proof) + extra
         if dials["order"] == "shuffled":
             local.shuffle(facts)
-        reasoned = Reasoner([*facts, *world.ontology_facts], world.levels)
+        reasoned = Reasoner([*facts, *world.ontology_facts])
         if ok(reasoned):
             proof_set = set(proof)
             indexes = [index for index, fact in enumerate(facts) if fact in proof_set]

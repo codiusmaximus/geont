@@ -1,8 +1,10 @@
 """Forward-chaining over direct place and region triples.
 
 The closure adds transitive ``within``, ``is_a`` inheritance through
-``subclass_of``, and symmetric ``adjacent_to``. Same-level ``within``
-links are contradictions when a ``levels`` map is supplied.
+``subclass_of``, and symmetric ``adjacent_to``. A region's level is read from
+its type fact (``X is_a NUTS3``), the same fact the model sees. A ``levels``
+map may also be supplied; type facts win where both exist. Same-level
+``within`` links are contradictions.
 """
 
 from collections import defaultdict
@@ -11,11 +13,16 @@ from itertools import combinations
 
 Triple = tuple[str, str, str]
 
+# Region level -> the type name used in facts and in the ontology.
+LEVEL_TYPES = {"NUTS0": "NUTS0", "NUTS1": "NUTS1", "NUTS2": "NUTS2", "NUTS3": "NUTS3", "MUNI": "Municipality"}
+TYPE_LEVELS = {value: key for key, value in LEVEL_TYPES.items()}
+
 
 class Reasoner:
     def __init__(self, triples, levels: dict[str, str] | None = None):
         self.facts: set[Triple] = {(str(s), str(p), str(o)) for s, p, o in triples}
         self.levels = dict(levels or {})
+        self.levels.update({s: TYPE_LEVELS[o] for s, p, o in self.facts if p == "is_a" and o in TYPE_LEVELS})
         self.contradictions: list[tuple[str, str, str, str]] = []
         self._close()
         self._disjoint()

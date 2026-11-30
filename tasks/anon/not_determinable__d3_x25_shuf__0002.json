@@ -13,67 +13,67 @@
     "closed_world"
   ],
   "anonymised": true,
-  "question": "Which NUTS-2 region is F193 within?",
+  "question": "Which NUTS2 region is F193 within?",
   "facts": [
-    [
-      "P0072",
-      "is_a",
-      "ParcelLocker"
-    ],
-    [
-      "P0177",
-      "is_a",
-      "ParcelLocker"
-    ],
-    [
-      "P0289",
-      "is_a",
-      "ParcelShop"
-    ],
-    [
-      "P0216",
-      "within",
-      "E09000030"
-    ],
-    [
-      "P0059",
-      "is_a",
-      "ParcelLocker"
-    ],
-    [
-      "P0294",
-      "within",
-      "E09000033"
-    ],
     [
       "P0138",
       "is_a",
       "PostOffice"
     ],
     [
-      "UKI33",
+      "E09000016",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "UKI3",
+      "is_a",
+      "NUTS2"
+    ],
+    [
+      "E09000005",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0072",
+      "is_a",
+      "ParcelLocker"
+    ],
+    [
+      "E09000012",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0048",
       "within",
-      "UKI3"
+      "E09000019"
     ],
     [
-      "P0081",
+      "P0242",
       "is_a",
-      "ParcelShop"
+      "ParcelLocker"
     ],
     [
-      "E09000001",
+      "UKI6",
+      "is_a",
+      "NUTS2"
+    ],
+    [
+      "UKI33",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "E09000012",
       "adjacent_to",
-      "E09000030"
+      "E09000014"
     ],
     [
-      "P0261",
+      "E09000008",
       "is_a",
-      "PostOffice"
-    ],
-    [
-      "P0197",
-      "is_a",
-      "PostOffice"
+      "Municipality"
     ],
     [
       "E09000018",
@@ -81,17 +81,42 @@
       "UKI75"
     ],
     [
+      "E09000001",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0146",
+      "within",
+      "E09000016"
+    ],
+    [
+      "P0081",
+      "is_a",
+      "ParcelShop"
+    ],
+    [
       "E09000027",
       "within",
       "UKI75"
     ],
     [
-      "P0181",
+      "UKI75",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "P0037",
       "is_a",
       "ParcelLocker"
     ],
     [
-      "P0242",
+      "P0261",
+      "is_a",
+      "PostOffice"
+    ],
+    [
+      "P0181",
       "is_a",
       "ParcelLocker"
     ],
@@ -101,39 +126,29 @@
       "UKI"
     ],
     [
-      "P0037",
+      "E09000014",
       "is_a",
-      "ParcelLocker"
-    ],
-    [
-      "P0219",
-      "is_a",
-      "ParcelLocker"
-    ],
-    [
-      "P0146",
-      "within",
-      "E09000016"
-    ],
-    [
-      "E09000012",
-      "adjacent_to",
-      "E09000014"
+      "Municipality"
     ],
     [
       "E09000006",
-      "adjacent_to",
-      "E09000023"
+      "is_a",
+      "Municipality"
     ],
     [
-      "P0084",
-      "within",
-      "E09000005"
+      "E09000027",
+      "is_a",
+      "Municipality"
     ],
     [
-      "P0048",
-      "within",
-      "E09000019"
+      "P0177",
+      "is_a",
+      "ParcelLocker"
+    ],
+    [
+      "P0197",
+      "is_a",
+      "PostOffice"
     ],
     [
       "P0029",
@@ -141,9 +156,84 @@
       "E09000008"
     ],
     [
+      "UKI",
+      "is_a",
+      "NUTS1"
+    ],
+    [
+      "E09000019",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0059",
+      "is_a",
+      "ParcelLocker"
+    ],
+    [
+      "E09000033",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "E09000006",
+      "adjacent_to",
+      "E09000023"
+    ],
+    [
+      "P0294",
+      "within",
+      "E09000033"
+    ],
+    [
+      "P0216",
+      "within",
+      "E09000030"
+    ],
+    [
+      "E09000018",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "E09000030",
+      "is_a",
+      "Municipality"
+    ],
+    [
       "P0297",
       "is_a",
       "ParcelLocker"
+    ],
+    [
+      "P0084",
+      "within",
+      "E09000005"
+    ],
+    [
+      "UKI33",
+      "within",
+      "UKI3"
+    ],
+    [
+      "E09000001",
+      "adjacent_to",
+      "E09000030"
+    ],
+    [
+      "E09000023",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0219",
+      "is_a",
+      "ParcelLocker"
+    ],
+    [
+      "P0289",
+      "is_a",
+      "ParcelShop"
     ],
     [
       "P0193",
@@ -152,8 +242,10 @@
     ]
   ],
   "proof_facts": [
-    13,
-    26
+    16,
+    17,
+    24,
+    44
   ],
   "answer_type": "CANNOT_DETERMINE",
   "answer": "CANNOT_DETERMINE",

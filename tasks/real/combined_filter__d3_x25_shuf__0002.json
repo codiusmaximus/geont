@@ -17,24 +17,9 @@
   "question": "Which ParcelServices places are within Inner London \u2014 West?",
   "facts": [
     [
-      "P0178",
-      "is_a",
-      "Pharmacy"
-    ],
-    [
-      "P0055",
+      "P0139",
       "within",
-      "E09000001"
-    ],
-    [
-      "P0258",
-      "within",
-      "E09000032"
-    ],
-    [
-      "UKI33",
-      "within",
-      "UKI3"
+      "E09000007"
     ],
     [
       "P0096",
@@ -42,24 +27,9 @@
       "Clinic"
     ],
     [
-      "P0053",
-      "within",
-      "E09000033"
-    ],
-    [
-      "P0208",
-      "within",
-      "E09000020"
-    ],
-    [
-      "P0258",
+      "E09000003",
       "is_a",
-      "PostOffice"
-    ],
-    [
-      "E09000032",
-      "within",
-      "UKI34"
+      "Municipality"
     ],
     [
       "E09000007",
@@ -67,94 +37,9 @@
       "UKI31"
     ],
     [
-      "P0079",
-      "is_a",
-      "ParcelShop"
-    ],
-    [
-      "P0201",
-      "is_a",
-      "PostOffice"
-    ],
-    [
-      "E09000026",
+      "P0258",
       "within",
-      "UKI53"
-    ],
-    [
-      "P0289",
-      "is_a",
-      "ParcelShop"
-    ],
-    [
-      "P0101",
-      "is_a",
-      "PostOffice"
-    ],
-    [
-      "P0279",
-      "within",
-      "E09000020"
-    ],
-    [
-      "P0038",
-      "within",
-      "E09000033"
-    ],
-    [
-      "P0053",
-      "is_a",
-      "PostOffice"
-    ],
-    [
-      "P0252",
-      "is_a",
-      "PostOffice"
-    ],
-    [
-      "P0179",
-      "is_a",
-      "PostOffice"
-    ],
-    [
-      "P0003",
-      "within",
-      "E09000005"
-    ],
-    [
-      "E09000022",
-      "adjacent_to",
-      "E09000024"
-    ],
-    [
-      "P0277",
-      "within",
-      "E09000014"
-    ],
-    [
-      "E09000001",
-      "adjacent_to",
-      "E09000012"
-    ],
-    [
-      "P0139",
-      "is_a",
-      "ParcelShop"
-    ],
-    [
-      "E09000020",
-      "within",
-      "UKI33"
-    ],
-    [
-      "E09000014",
-      "within",
-      "UKI43"
-    ],
-    [
-      "P0279",
-      "is_a",
-      "ParcelShop"
+      "E09000032"
     ],
     [
       "P0071",
@@ -162,14 +47,279 @@
       "PostOffice"
     ],
     [
+      "P0289",
+      "is_a",
+      "ParcelShop"
+    ],
+    [
+      "P0081",
+      "is_a",
+      "ParcelShop"
+    ],
+    [
+      "E09000032",
+      "within",
+      "UKI34"
+    ],
+    [
+      "E09000026",
+      "within",
+      "UKI53"
+    ],
+    [
+      "E09000033",
+      "within",
+      "UKI32"
+    ],
+    [
+      "P0175",
+      "within",
+      "E09000013"
+    ],
+    [
+      "E09000001",
+      "adjacent_to",
+      "E09000012"
+    ],
+    [
+      "P0053",
+      "is_a",
+      "PostOffice"
+    ],
+    [
+      "E09000007",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0133",
+      "within",
+      "E09000020"
+    ],
+    [
       "P0175",
       "is_a",
       "ParcelLocker"
     ],
     [
+      "UKI32",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "UKI33",
+      "within",
+      "UKI3"
+    ],
+    [
+      "E09000014",
+      "within",
+      "UKI43"
+    ],
+    [
+      "E09000033",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0101",
+      "is_a",
+      "PostOffice"
+    ],
+    [
+      "E09000004",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0208",
+      "is_a",
+      "ParcelShop"
+    ],
+    [
+      "P0085",
+      "is_a",
+      "Clinic"
+    ],
+    [
+      "P0065",
+      "within",
+      "E09000003"
+    ],
+    [
+      "UKI34",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "E09000022",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "E09000014",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "E09000012",
+      "is_a",
+      "Municipality"
+    ],
+    [
       "E09000013",
       "within",
       "UKI33"
+    ],
+    [
+      "P0178",
+      "is_a",
+      "Pharmacy"
+    ],
+    [
+      "E09000024",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "E09000027",
+      "within",
+      "UKI75"
+    ],
+    [
+      "P0208",
+      "within",
+      "E09000020"
+    ],
+    [
+      "P0132",
+      "is_a",
+      "ParcelLocker"
+    ],
+    [
+      "P0133",
+      "is_a",
+      "ParcelShop"
+    ],
+    [
+      "UKI34",
+      "within",
+      "UKI3"
+    ],
+    [
+      "E09000022",
+      "adjacent_to",
+      "E09000024"
+    ],
+    [
+      "P0279",
+      "is_a",
+      "ParcelShop"
+    ],
+    [
+      "E09000027",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0038",
+      "within",
+      "E09000033"
+    ],
+    [
+      "E09000020",
+      "within",
+      "UKI33"
+    ],
+    [
+      "P0079",
+      "is_a",
+      "ParcelShop"
+    ],
+    [
+      "P0061",
+      "is_a",
+      "University"
+    ],
+    [
+      "P0252",
+      "is_a",
+      "PostOffice"
+    ],
+    [
+      "P0055",
+      "within",
+      "E09000001"
+    ],
+    [
+      "P0181",
+      "is_a",
+      "ParcelLocker"
+    ],
+    [
+      "E09000001",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0197",
+      "is_a",
+      "PostOffice"
+    ],
+    [
+      "UKI31",
+      "within",
+      "UKI3"
+    ],
+    [
+      "UKI75",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "UKI43",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "E09000032",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0201",
+      "is_a",
+      "PostOffice"
+    ],
+    [
+      "P0203",
+      "is_a",
+      "PostOffice"
+    ],
+    [
+      "UKI53",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "E09000005",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "E09000026",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "E09000013",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "UKI31",
+      "is_a",
+      "NUTS3"
     ],
     [
       "P0038",
@@ -182,39 +332,14 @@
       "E09000032"
     ],
     [
+      "P0056",
+      "within",
+      "E09000031"
+    ],
+    [
       "P0289",
       "within",
       "E09000033"
-    ],
-    [
-      "P0139",
-      "within",
-      "E09000007"
-    ],
-    [
-      "P0027",
-      "is_a",
-      "Pharmacy"
-    ],
-    [
-      "P0203",
-      "is_a",
-      "PostOffice"
-    ],
-    [
-      "P0061",
-      "is_a",
-      "University"
-    ],
-    [
-      "P0201",
-      "within",
-      "E09000013"
-    ],
-    [
-      "E09000027",
-      "within",
-      "UKI75"
     ],
     [
       "P0170",
@@ -222,59 +347,29 @@
       "E09000004"
     ],
     [
-      "P0133",
-      "within",
-      "E09000020"
-    ],
-    [
-      "E09000033",
-      "within",
-      "UKI32"
-    ],
-    [
-      "P0133",
+      "E09000020",
       "is_a",
-      "ParcelShop"
+      "Municipality"
     ],
     [
-      "P0175",
+      "P0027",
+      "is_a",
+      "Pharmacy"
+    ],
+    [
+      "P0003",
+      "within",
+      "E09000005"
+    ],
+    [
+      "P0258",
+      "is_a",
+      "PostOffice"
+    ],
+    [
+      "P0201",
       "within",
       "E09000013"
-    ],
-    [
-      "P0081",
-      "is_a",
-      "ParcelShop"
-    ],
-    [
-      "P0065",
-      "within",
-      "E09000003"
-    ],
-    [
-      "P0132",
-      "is_a",
-      "ParcelLocker"
-    ],
-    [
-      "P0208",
-      "is_a",
-      "ParcelShop"
-    ],
-    [
-      "P0181",
-      "is_a",
-      "ParcelLocker"
-    ],
-    [
-      "P0056",
-      "within",
-      "E09000031"
-    ],
-    [
-      "UKI31",
-      "within",
-      "UKI3"
     ],
     [
       "UKI32",
@@ -282,53 +377,88 @@
       "UKI3"
     ],
     [
-      "UKI34",
+      "P0279",
       "within",
-      "UKI3"
+      "E09000020"
     ],
     [
-      "P0197",
+      "UKI33",
+      "is_a",
+      "NUTS3"
+    ],
+    [
+      "E09000031",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "P0179",
       "is_a",
       "PostOffice"
     ],
     [
-      "P0085",
+      "UKI3",
       "is_a",
-      "Clinic"
+      "NUTS2"
+    ],
+    [
+      "P0053",
+      "within",
+      "E09000033"
+    ],
+    [
+      "P0139",
+      "is_a",
+      "ParcelShop"
+    ],
+    [
+      "P0277",
+      "within",
+      "E09000014"
     ]
   ],
   "proof_facts": [
-    2,
+    0,
     3,
-    5,
+    4,
     6,
-    7,
     8,
-    9,
+    10,
     11,
     13,
     14,
     15,
     16,
     17,
-    24,
-    25,
-    27,
-    29,
+    18,
+    20,
+    21,
+    23,
+    26,
     30,
-    31,
-    32,
-    33,
     34,
-    38,
+    36,
+    37,
+    39,
     41,
     42,
-    43,
-    44,
-    48,
-    51,
-    52,
-    53
+    50,
+    53,
+    54,
+    59,
+    60,
+    61,
+    62,
+    64,
+    66,
+    69,
+    70,
+    71,
+    72,
+    73,
+    76,
+    77,
+    78
   ],
   "answer_type": "set",
   "answer": [

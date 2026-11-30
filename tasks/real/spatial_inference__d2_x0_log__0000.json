@@ -13,7 +13,7 @@
     "within_transitive"
   ],
   "anonymised": false,
-  "question": "Which NUTS-3 region is Post Office-Lea Bridge Road 333 within?",
+  "question": "Which NUTS3 region is Post Office-Lea Bridge Road 333 within?",
   "facts": [
     [
       "P0199",
@@ -24,11 +24,23 @@
       "E09000031",
       "within",
       "UKI53"
+    ],
+    [
+      "E09000031",
+      "is_a",
+      "Municipality"
+    ],
+    [
+      "UKI53",
+      "is_a",
+      "NUTS3"
     ]
   ],
   "proof_facts": [
     0,
-    1
+    1,
+    2,
+    3
   ],
   "answer_type": "value",
   "answer": "UKI53",

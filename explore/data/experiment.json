@@ -1,0 +1,136 @@
+{
+  "intro": "What was run, what looked like a result, what turned out to be a bug, and what changed. Newest step last. Numbers are exact-match counts for gpt-4o-mini on the 48 real-name tasks; each task type has 12 tasks per version.",
+  "runs": [
+    {"id": "attempt1", "label": "Attempt 1 · 27 Nov", "file": "explore/data/runs/attempt1-english.json"},
+    {"id": "attempt2", "label": "Attempt 2 · 30 Nov", "file": "explore/data/runs/attempt2-english.json"}
+  ],
+  "entries": [
+    {
+      "date": "2026-11-25",
+      "kind": "build",
+      "title": "Pipeline built",
+      "body": [
+        "Greater London ground truth: 33 boroughs, the NUTS-3, NUTS-2 and NUTS-1 regions, and 300 Overture places in 12 subcategories. Parents and adjacency are computed from the polygons, not taken from a table.",
+        "Tasks come from proof chains with three dials: depth, distractors and order. Four task types × four base tasks × three presets give 48 tasks, each with an anonymised twin. Answers come from our own reasoner."
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "kind": "run",
+      "title": "Attempt 1: first gpt-4o-mini run",
+      "body": [
+        "English, v0/v1/v2, one run at temperature 0: 17, 23 and 23 of 48 correct. A separate format run of v1 and v2 in Turtle and JSON scored 25, 15, 22 and 12 of 48.",
+        "Read at face value, it showed four things. Definitions fix category questions (5 → 12 of 12). The ontology lowers correct abstention (9 → 7 of 12). Spatial inference is near zero everywhere (0, 0, 1). JSON is much worse than Turtle."
+      ],
+      "compare": "attempt1"
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "review",
+      "title": "Review: which of these are setup problems?",
+      "body": [
+        "Near zero across every condition usually points to a pipeline bug, not a model failure. A JSON category score of 6/12 against 12/12 in English is too big a gap for a simple category tree. v0 was told to use only the facts but was never given the category tree, so abstaining on a category question was arguably following the instruction.",
+        "The plan: read the raw responses next to the answer key before interpreting anything."
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "bug",
+      "title": "Bug 1: the facts never said which region is a NUTS3",
+      "body": [
+        "Symptom: spatial inference near 0%, with the model answering CANNOT_DETERMINE to two-fact chains.",
+        "Cause: a task listed the within chain but not the level of each region. The model could not tell which region was the NUTS3, so CANNOT_DETERMINE was the correct answer under our own instruction. Our reasoner got the levels from a lookup map the model never saw, so it believed the answer was derivable.",
+        "This also contaminated not_determinable, which asks the same question with a link removed. Some of those correct abstentions were for the wrong reason, so the apparent overconfidence effect (9 → 7) was not real."
+      ],
+      "evidence": "Facts:\nPost Office-Lea Bridge Road 333 is within Waltham Forest.\nWaltham Forest is within Redbridge and Waltham Forest.\n\nQuestion: Which NUTS-3 region is Post Office-Lea Bridge Road 333 within?\n→ {\"answer\":\"CANNOT_DETERMINE\"}      gold: Redbridge and Waltham Forest"
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "fix",
+      "title": "Fix 1: every region carries its level, and the reasoner sees only the facts",
+      "body": [
+        "Each region named in a task gets one type fact, such as \"Redbridge and Waltham Forest is a NUTS3.\" Level facts for regions on the proof are part of the proof. Those that come with a distractor are not counted against the distractor dial.",
+        "The reasoner now reads levels from those facts and gets no side map. A new test checks that every region in every task has its level stated, and that each spatial answer follows from the task's facts alone. Questions now say \"NUTS3 region\", the same word the facts and ontology use. The ontology in all three formats states the level order: NUTS0 > NUTS1 > NUTS2 > NUTS3 > Municipality."
+      ],
+      "evidence": "Facts:\nPost Office-Lea Bridge Road 333 is within Waltham Forest.\nWaltham Forest is within Redbridge and Waltham Forest.\nWaltham Forest is a Municipality.\nRedbridge and Waltham Forest is a NUTS3.\n\nQuestion: Which NUTS3 region is Post Office-Lea Bridge Road 333 within?"
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "bug",
+      "title": "Bug 2: many places and regions shared a name",
+      "body": [
+        "Overture repeats chain names: 16 places called InPost, five Lidl, five Boots, five Shell, five UPS Access Point and more. Ten boroughs share a name with their NUTS3 region: Barnet, Brent, Bromley, Croydon, Ealing, Enfield, Lambeth, Tower Hamlets, Wandsworth and Westminster.",
+        "Three effects. A fact like \"Lidl is within Harrow\" could not be tied to one Lidl. A correct answer could not be scored: \"Brent\" matched both the borough and the region, so it was marked wrong. And the anonymised twins (F001, U001…) never had this problem, so a real-versus-anonymised gap would have been misread as memorisation."
+      ],
+      "evidence": "Barnet is a Municipality.\nBarnet is a NUTS3.        ← same name, two different regions"
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "fix",
+      "title": "Fix 2: every name the model sees is distinct",
+      "body": [
+        "A borough that shares a name with a NUTS region takes its official name: London Borough of Barnet, City of Westminster. Repeated place names get a neutral number in id order (Lidl #1, Lidl #2), which says nothing about location. A test checks that every real and every anonymised name is unique."
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "bug",
+      "title": "Bug 3: the Turtle and JSON results came from out-of-date prompts",
+      "body": [
+        "Every logged run stores its prompt, so each one was re-rendered with the current code and compared. 0 of 192 format-run prompts matched. The ontology files changed in the commit that recorded the run. In the version that was run, the JSON ontology listed the type names with no category tree, so the model could not know that ParcelLocker sits under ParcelServices. That explains JSON category tasks at 6/12.",
+        "Action: the Turtle and JSON numbers are withdrawn and kept only in the archive. The Metrics page no longer shows them. The format comparison needs a fresh run."
+      ],
+      "evidence": "prompts that match the current code\n  English v0/v1 run      96 / 144  (the v2 rows were later replaced)\n  English v2 rerun       48 / 48\n  Turtle + JSON run       0 / 192"
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "fix",
+      "title": "Fix 3: one instruction for every version",
+      "body": [
+        "v0 used to say \"Do not use outside knowledge\" and gave no category tree, so a model that abstained on \"Is Amazon Locker a Mobility place?\" was following the instruction, yet it was marked wrong. Every version now gets the same instruction, so only the ontology block differs between v0, v1 and v2."
+      ],
+      "evidence": "Use ONLY the information provided for where places are and how regions are linked.\nDo not use outside knowledge about specific places or regions.\nYou may use your general understanding of what type words such as Hospital or Healthcare mean."
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "check",
+      "title": "Checked and fine",
+      "body": [
+        "Set answers respect the 12-item cap: the largest has 11. The long lists in attempt 1 were the model's extra items, not long gold lists.",
+        "After all fixes, 0 of 48 answer keys changed. The fixes only added missing information, so the tasks ask the same questions with the same answers.",
+        "In the new run, the only set answers the scorer could not resolve were literal CANNOT_DETERMINE replies, so scoring is no longer losing correct names."
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "run",
+      "title": "Attempt 2: check run after the fixes",
+      "body": [
+        "Same model, tasks and settings as attempt 1 (English, one run, temperature 0): 26, 31 and 32 of 48 for v0, v1 and v2.",
+        "Spatial now has a difficulty curve: easy chains are answered, and failures cluster at depth 3–4 with 25–100 distractors, where the model gives up on the long chain. Abstention is 11–12 of 12, so no overconfidence effect. The category effect holds, but its meaning is sharper. v0 answers \"Is Stanmore Hospital a Healthcare facility?\" correctly and abstains on our coined terms (ParcelServices, Mobility). Definitions matter for vocabulary specific to the project.",
+        "New and not yet trustworthy: on spatial, v0 (8/12) beats v1 (4/12) and v2 (5/12). That is 12 tasks in one run, so it waits for the repeated runs."
+      ],
+      "compare": "attempt2"
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "next",
+      "title": "Next",
+      "body": [
+        "Full rerun: 7 conditions (v0, v1 and v2 in English, Turtle and JSON) × 3 runs × real and anonymised names, at temperature 0.7 so the runs can differ.",
+        "Data clean-up: some clinic rows are adverts, such as fit-to-fly COVID tests and a Bulgarian ENT listing, and the Bulgarian clinic is in 6 gold answers yet the model lists it in none. Ordinary names such as Ok-mail are missed about as often, so that alone does not prove the name is the cause. Removing them changes the 300-place sample, so the ground truth must be rebuilt.",
+        "More distinct category questions: there are four, repeated at each preset."
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "lesson",
+      "title": "Lessons for the method",
+      "body": [
+        "The answer key must be built from exactly what the model sees. Any side channel, like the level map here, creates tasks that look solvable but are not.",
+        "Store the prompt with every result, and re-render it before reading the numbers. That check found the stale format run in seconds.",
+        "A score near zero in every condition, or a large gap between formats on an easy task, should be debugged before it is interpreted."
+      ]
+    }
+  ]
+}
