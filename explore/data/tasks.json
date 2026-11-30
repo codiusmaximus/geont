@@ -11,44 +11,8 @@
     "rule_tags": [
       "is_a_inheritance"
     ],
-    "question": "Is Amazon Locker - Broad a Mobility place?",
+    "question": "Is Esso #2 a Mobility place?",
     "question_anon": "Is F167 a Mobility place?",
-    "answer_type": "bool",
-    "answer": false,
-    "n_facts": 1
-  },
-  {
-    "task_id": "category_inference__dx_x0_log__0001",
-    "type": "category_inference",
-    "difficulty": "easy",
-    "dials": {
-      "depth": null,
-      "distractors": 0,
-      "order": "logical"
-    },
-    "rule_tags": [
-      "is_a_inheritance"
-    ],
-    "question": "Is Gidea Park railway station an Education place?",
-    "question_anon": "Is F141 an Education place?",
-    "answer_type": "bool",
-    "answer": false,
-    "n_facts": 1
-  },
-  {
-    "task_id": "category_inference__dx_x0_log__0002",
-    "type": "category_inference",
-    "difficulty": "easy",
-    "dials": {
-      "depth": null,
-      "distractors": 0,
-      "order": "logical"
-    },
-    "rule_tags": [
-      "is_a_inheritance"
-    ],
-    "question": "Is Stanmore Hospital a Healthcare facility?",
-    "question_anon": "Is F185 a Healthcare facility?",
     "answer_type": "bool",
     "answer": true,
     "n_facts": 1
@@ -65,47 +29,47 @@
     "rule_tags": [
       "is_a_inheritance"
     ],
-    "question": "Is Bromley Post Office a ParcelServices place?",
-    "question_anon": "Is F077 a ParcelServices place?",
+    "question": "Is UPS Access Point #3 an Education place?",
+    "question_anon": "Is F077 an Education place?",
+    "answer_type": "bool",
+    "answer": false,
+    "n_facts": 1
+  },
+  {
+    "task_id": "category_inference__dx_x0_log__0006",
+    "type": "category_inference",
+    "difficulty": "easy",
+    "dials": {
+      "depth": null,
+      "distractors": 0,
+      "order": "logical"
+    },
+    "rule_tags": [
+      "is_a_inheritance"
+    ],
+    "question": "Is B&b Off Licence (dunton Express) a Retail place?",
+    "question_anon": "Is F013 a Retail place?",
     "answer_type": "bool",
     "answer": true,
     "n_facts": 1
   },
   {
-    "task_id": "category_inference__dx_x100_shuf__0000",
+    "task_id": "category_inference__dx_x0_log__0009",
     "type": "category_inference",
-    "difficulty": "hard",
+    "difficulty": "easy",
     "dials": {
       "depth": null,
-      "distractors": 100,
-      "order": "shuffled"
+      "distractors": 0,
+      "order": "logical"
     },
     "rule_tags": [
       "is_a_inheritance"
     ],
-    "question": "Is Amazon Locker - Broad a Mobility place?",
-    "question_anon": "Is F167 a Mobility place?",
+    "question": "Is Uch Hospital an Education place?",
+    "question_anon": "Is F216 an Education place?",
     "answer_type": "bool",
     "answer": false,
-    "n_facts": 148
-  },
-  {
-    "task_id": "category_inference__dx_x100_shuf__0001",
-    "type": "category_inference",
-    "difficulty": "hard",
-    "dials": {
-      "depth": null,
-      "distractors": 100,
-      "order": "shuffled"
-    },
-    "rule_tags": [
-      "is_a_inheritance"
-    ],
-    "question": "Is Gidea Park railway station an Education place?",
-    "question_anon": "Is F141 an Education place?",
-    "answer_type": "bool",
-    "answer": false,
-    "n_facts": 149
+    "n_facts": 1
   },
   {
     "task_id": "category_inference__dx_x100_shuf__0002",
@@ -119,14 +83,14 @@
     "rule_tags": [
       "is_a_inheritance"
     ],
-    "question": "Is Stanmore Hospital a Healthcare facility?",
-    "question_anon": "Is F185 a Healthcare facility?",
+    "question": "Is Amazon Locker - Degas a ParcelServices place?",
+    "question_anon": "Is F185 a ParcelServices place?",
     "answer_type": "bool",
     "answer": true,
-    "n_facts": 143
+    "n_facts": 147
   },
   {
-    "task_id": "category_inference__dx_x100_shuf__0003",
+    "task_id": "category_inference__dx_x100_shuf__0005",
     "type": "category_inference",
     "difficulty": "hard",
     "dials": {
@@ -137,29 +101,47 @@
     "rule_tags": [
       "is_a_inheritance"
     ],
-    "question": "Is Bromley Post Office a ParcelServices place?",
-    "question_anon": "Is F077 a ParcelServices place?",
+    "question": "Is InPost #6 a Healthcare facility?",
+    "question_anon": "Is F137 a Healthcare facility?",
     "answer_type": "bool",
-    "answer": true,
-    "n_facts": 148
+    "answer": false,
+    "n_facts": 146
   },
   {
-    "task_id": "category_inference__dx_x25_shuf__0000",
+    "task_id": "category_inference__dx_x100_shuf__0008",
     "type": "category_inference",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "dials": {
       "depth": null,
-      "distractors": 25,
+      "distractors": 100,
       "order": "shuffled"
     },
     "rule_tags": [
       "is_a_inheritance"
     ],
-    "question": "Is Amazon Locker - Broad a Mobility place?",
-    "question_anon": "Is F167 a Mobility place?",
+    "question": "Is G W Pharmaceuticals a Healthcare facility?",
+    "question_anon": "Is F090 a Healthcare facility?",
+    "answer_type": "bool",
+    "answer": true,
+    "n_facts": 150
+  },
+  {
+    "task_id": "category_inference__dx_x100_shuf__0011",
+    "type": "category_inference",
+    "difficulty": "hard",
+    "dials": {
+      "depth": null,
+      "distractors": 100,
+      "order": "shuffled"
+    },
+    "rule_tags": [
+      "is_a_inheritance"
+    ],
+    "question": "Is Morrisons #1 an Education place?",
+    "question_anon": "Is F220 an Education place?",
     "answer_type": "bool",
     "answer": false,
-    "n_facts": 44
+    "n_facts": 148
   },
   {
     "task_id": "category_inference__dx_x25_shuf__0001",
@@ -173,47 +155,65 @@
     "rule_tags": [
       "is_a_inheritance"
     ],
-    "question": "Is Gidea Park railway station an Education place?",
-    "question_anon": "Is F141 an Education place?",
+    "question": "Is Iceland #2 a ParcelServices place?",
+    "question_anon": "Is F141 a ParcelServices place?",
     "answer_type": "bool",
     "answer": false,
+    "n_facts": 42
+  },
+  {
+    "task_id": "category_inference__dx_x25_shuf__0004",
+    "type": "category_inference",
+    "difficulty": "medium",
+    "dials": {
+      "depth": null,
+      "distractors": 25,
+      "order": "shuffled"
+    },
+    "rule_tags": [
+      "is_a_inheritance"
+    ],
+    "question": "Is Bromley Hospital a Healthcare facility?",
+    "question_anon": "Is F010 a Healthcare facility?",
+    "answer_type": "bool",
+    "answer": true,
+    "n_facts": 44
+  },
+  {
+    "task_id": "category_inference__dx_x25_shuf__0007",
+    "type": "category_inference",
+    "difficulty": "medium",
+    "dials": {
+      "depth": null,
+      "distractors": 25,
+      "order": "shuffled"
+    },
+    "rule_tags": [
+      "is_a_inheritance"
+    ],
+    "question": "Is Dpd Uk a Retail place?",
+    "question_anon": "Is F125 a Retail place?",
+    "answer_type": "bool",
+    "answer": false,
+    "n_facts": 47
+  },
+  {
+    "task_id": "category_inference__dx_x25_shuf__0010",
+    "type": "category_inference",
+    "difficulty": "medium",
+    "dials": {
+      "depth": null,
+      "distractors": 25,
+      "order": "shuffled"
+    },
+    "rule_tags": [
+      "is_a_inheritance"
+    ],
+    "question": "Is Boots Pharmacy a Healthcare facility?",
+    "question_anon": "Is F182 a Healthcare facility?",
+    "answer_type": "bool",
+    "answer": true,
     "n_facts": 41
-  },
-  {
-    "task_id": "category_inference__dx_x25_shuf__0002",
-    "type": "category_inference",
-    "difficulty": "medium",
-    "dials": {
-      "depth": null,
-      "distractors": 25,
-      "order": "shuffled"
-    },
-    "rule_tags": [
-      "is_a_inheritance"
-    ],
-    "question": "Is Stanmore Hospital a Healthcare facility?",
-    "question_anon": "Is F185 a Healthcare facility?",
-    "answer_type": "bool",
-    "answer": true,
-    "n_facts": 43
-  },
-  {
-    "task_id": "category_inference__dx_x25_shuf__0003",
-    "type": "category_inference",
-    "difficulty": "medium",
-    "dials": {
-      "depth": null,
-      "distractors": 25,
-      "order": "shuffled"
-    },
-    "rule_tags": [
-      "is_a_inheritance"
-    ],
-    "question": "Is Bromley Post Office a ParcelServices place?",
-    "question_anon": "Is F077 a ParcelServices place?",
-    "answer_type": "bool",
-    "answer": true,
-    "n_facts": 40
   },
   {
     "task_id": "combined_filter__d2_x0_log__0000",
@@ -228,17 +228,14 @@
       "within_transitive",
       "is_a_inheritance"
     ],
-    "question": "Which Retail places are within Harrow and Hillingdon?",
-    "question_anon": "Which Retail places are within U027?",
+    "question": "Which Mobility places are within Bromley?",
+    "question_anon": "Which Mobility places are within U021?",
     "answer_type": "set",
     "answer": [
-      "P0028",
-      "P0145",
-      "P0150",
-      "P0234",
-      "P0259"
+      "P0159",
+      "P0234"
     ],
-    "n_facts": 15
+    "n_facts": 7
   },
   {
     "task_id": "combined_filter__d2_x0_log__0001",
@@ -253,16 +250,14 @@
       "within_transitive",
       "is_a_inheritance"
     ],
-    "question": "Which Healthcare places are within Enfield?",
-    "question_anon": "Which Healthcare places are within U020?",
+    "question": "Which Healthcare places are within Harrow and Hillingdon?",
+    "question_anon": "Which Healthcare places are within U027?",
     "answer_type": "set",
     "answer": [
-      "P0128",
-      "P0180",
-      "P0192",
-      "P0227"
+      "P0198",
+      "P0299"
     ],
-    "n_facts": 11
+    "n_facts": 7
   },
   {
     "task_id": "combined_filter__d2_x0_log__0002",
@@ -277,15 +272,14 @@
       "within_transitive",
       "is_a_inheritance"
     ],
-    "question": "Which ParcelServices places are within Westminster?",
-    "question_anon": "Which ParcelServices places are within U009?",
+    "question": "Which ParcelServices places are within Wandsworth?",
+    "question_anon": "Which ParcelServices places are within U011?",
     "answer_type": "set",
     "answer": [
-      "P0038",
-      "P0053",
-      "P0289"
+      "P0259",
+      "P0297"
     ],
-    "n_facts": 9
+    "n_facts": 7
   },
   {
     "task_id": "combined_filter__d2_x0_log__0003",
@@ -300,13 +294,15 @@
       "within_transitive",
       "is_a_inheritance"
     ],
-    "question": "Which Mobility places are within Hackney and Newham?",
-    "question_anon": "Which Mobility places are within U012?",
+    "question": "Which Healthcare places are within Hounslow and Richmond upon Thames?",
+    "question_anon": "Which Healthcare places are within U028?",
     "answer_type": "set",
     "answer": [
-      "P0182"
+      "P0015",
+      "P0182",
+      "P0295"
     ],
-    "n_facts": 5
+    "n_facts": 11
   },
   {
     "task_id": "combined_filter__d3_x100_shuf__0000",
@@ -321,23 +317,18 @@
       "within_transitive",
       "is_a_inheritance"
     ],
-    "question": "Which Retail places are within Outer London \u2014 West and North West?",
-    "question_anon": "Which Retail places are within U007?",
+    "question": "Which Mobility places are within Outer London \u2014 South?",
+    "question_anon": "Which Mobility places are within U006?",
     "answer_type": "set",
     "answer": [
-      "P0028",
-      "P0046",
-      "P0108",
-      "P0130",
-      "P0145",
-      "P0150",
-      "P0186",
+      "P0159",
+      "P0231",
       "P0234",
-      "P0240",
-      "P0244",
-      "P0259"
+      "P0242",
+      "P0257",
+      "P0281"
     ],
-    "n_facts": 181
+    "n_facts": 163
   },
   {
     "task_id": "combined_filter__d3_x100_shuf__0001",
@@ -352,23 +343,22 @@
       "within_transitive",
       "is_a_inheritance"
     ],
-    "question": "Which Healthcare places are within Outer London \u2014 East and North East?",
-    "question_anon": "Which Healthcare places are within U005?",
+    "question": "Which Healthcare places are within Outer London \u2014 West and North West?",
+    "question_anon": "Which Healthcare places are within U007?",
     "answer_type": "set",
     "answer": [
-      "P0078",
-      "P0111",
-      "P0112",
-      "P0118",
-      "P0128",
-      "P0170",
-      "P0180",
-      "P0192",
-      "P0227",
-      "P0280",
-      "P0298"
+      "P0001",
+      "P0015",
+      "P0072",
+      "P0100",
+      "P0134",
+      "P0182",
+      "P0198",
+      "P0266",
+      "P0295",
+      "P0299"
     ],
-    "n_facts": 171
+    "n_facts": 172
   },
   {
     "task_id": "combined_filter__d3_x100_shuf__0002",
@@ -387,19 +377,18 @@
     "question_anon": "Which ParcelServices places are within U003?",
     "answer_type": "set",
     "answer": [
-      "P0038",
-      "P0053",
-      "P0101",
+      "P0024",
+      "P0084",
       "P0133",
       "P0139",
-      "P0175",
-      "P0201",
-      "P0208",
-      "P0258",
-      "P0279",
-      "P0289"
+      "P0173",
+      "P0194",
+      "P0197",
+      "P0259",
+      "P0287",
+      "P0297"
     ],
-    "n_facts": 175
+    "n_facts": 169
   },
   {
     "task_id": "combined_filter__d3_x100_shuf__0003",
@@ -414,23 +403,22 @@
       "within_transitive",
       "is_a_inheritance"
     ],
-    "question": "Which Mobility places are within Inner London \u2014 East?",
-    "question_anon": "Which Mobility places are within U004?",
+    "question": "Which Healthcare places are within Outer London \u2014 West and North West?",
+    "question_anon": "Which Healthcare places are within U007?",
     "answer_type": "set",
     "answer": [
-      "P0025",
-      "P0057",
-      "P0067",
-      "P0069",
-      "P0135",
-      "P0157",
+      "P0001",
+      "P0015",
+      "P0072",
+      "P0100",
+      "P0134",
       "P0182",
-      "P0216",
-      "P0277",
-      "P0282",
-      "P0283"
+      "P0198",
+      "P0266",
+      "P0295",
+      "P0299"
     ],
-    "n_facts": 181
+    "n_facts": 175
   },
   {
     "task_id": "combined_filter__d3_x25_shuf__0000",
@@ -445,23 +433,18 @@
       "within_transitive",
       "is_a_inheritance"
     ],
-    "question": "Which Retail places are within Outer London \u2014 West and North West?",
-    "question_anon": "Which Retail places are within U007?",
+    "question": "Which Mobility places are within Outer London \u2014 South?",
+    "question_anon": "Which Mobility places are within U006?",
     "answer_type": "set",
     "answer": [
-      "P0028",
-      "P0046",
-      "P0108",
-      "P0130",
-      "P0145",
-      "P0150",
-      "P0186",
+      "P0159",
+      "P0231",
       "P0234",
-      "P0240",
-      "P0244",
-      "P0259"
+      "P0242",
+      "P0257",
+      "P0281"
     ],
-    "n_facts": 84
+    "n_facts": 61
   },
   {
     "task_id": "combined_filter__d3_x25_shuf__0001",
@@ -476,23 +459,22 @@
       "within_transitive",
       "is_a_inheritance"
     ],
-    "question": "Which Healthcare places are within Outer London \u2014 East and North East?",
-    "question_anon": "Which Healthcare places are within U005?",
+    "question": "Which Healthcare places are within Outer London \u2014 West and North West?",
+    "question_anon": "Which Healthcare places are within U007?",
     "answer_type": "set",
     "answer": [
-      "P0078",
-      "P0111",
-      "P0112",
-      "P0118",
-      "P0128",
-      "P0170",
-      "P0180",
-      "P0192",
-      "P0227",
-      "P0280",
-      "P0298"
+      "P0001",
+      "P0015",
+      "P0072",
+      "P0100",
+      "P0134",
+      "P0182",
+      "P0198",
+      "P0266",
+      "P0295",
+      "P0299"
     ],
-    "n_facts": 83
+    "n_facts": 75
   },
   {
     "task_id": "combined_filter__d3_x25_shuf__0002",
@@ -511,19 +493,18 @@
     "question_anon": "Which ParcelServices places are within U003?",
     "answer_type": "set",
     "answer": [
-      "P0038",
-      "P0053",
-      "P0101",
+      "P0024",
+      "P0084",
       "P0133",
       "P0139",
-      "P0175",
-      "P0201",
-      "P0208",
-      "P0258",
-      "P0279",
-      "P0289"
+      "P0173",
+      "P0194",
+      "P0197",
+      "P0259",
+      "P0287",
+      "P0297"
     ],
-    "n_facts": 80
+    "n_facts": 78
   },
   {
     "task_id": "combined_filter__d3_x25_shuf__0003",
@@ -538,23 +519,22 @@
       "within_transitive",
       "is_a_inheritance"
     ],
-    "question": "Which Mobility places are within Inner London \u2014 East?",
-    "question_anon": "Which Mobility places are within U004?",
+    "question": "Which Healthcare places are within Outer London \u2014 West and North West?",
+    "question_anon": "Which Healthcare places are within U007?",
     "answer_type": "set",
     "answer": [
-      "P0025",
-      "P0057",
-      "P0067",
-      "P0069",
-      "P0135",
-      "P0157",
+      "P0001",
+      "P0015",
+      "P0072",
+      "P0100",
+      "P0134",
       "P0182",
-      "P0216",
-      "P0277",
-      "P0282",
-      "P0283"
+      "P0198",
+      "P0266",
+      "P0295",
+      "P0299"
     ],
-    "n_facts": 80
+    "n_facts": 78
   },
   {
     "task_id": "not_determinable__d2_x0_log__0000",
@@ -568,7 +548,7 @@
     "rule_tags": [
       "closed_world"
     ],
-    "question": "Which NUTS3 region is Martin Way within?",
+    "question": "Which NUTS3 region is Asda Tottenham High Road within?",
     "question_anon": "Which NUTS3 region is F225 within?",
     "answer_type": "CANNOT_DETERMINE",
     "answer": "CANNOT_DETERMINE",
@@ -586,7 +566,7 @@
     "rule_tags": [
       "closed_world"
     ],
-    "question": "Which NUTS3 region is The University of Law - London Bloomsbury within?",
+    "question": "Which NUTS3 region is Lidl #3 within?",
     "question_anon": "Which NUTS3 region is F061 within?",
     "answer_type": "CANNOT_DETERMINE",
     "answer": "CANNOT_DETERMINE",
@@ -604,7 +584,7 @@
     "rule_tags": [
       "closed_world"
     ],
-    "question": "Which NUTS3 region is InPost #9 within?",
+    "question": "Which NUTS3 region is Modern Montessori International Ltd. within?",
     "question_anon": "Which NUTS3 region is F193 within?",
     "answer_type": "CANNOT_DETERMINE",
     "answer": "CANNOT_DETERMINE",
@@ -622,7 +602,7 @@
     "rule_tags": [
       "closed_world"
     ],
-    "question": "Which NUTS3 region is Tesco Express #1 within?",
+    "question": "Which NUTS3 region is Croydon Day Hospital within?",
     "question_anon": "Which NUTS3 region is F017 within?",
     "answer_type": "CANNOT_DETERMINE",
     "answer": "CANNOT_DETERMINE",
@@ -640,11 +620,11 @@
     "rule_tags": [
       "closed_world"
     ],
-    "question": "Which NUTS2 region is Martin Way within?",
+    "question": "Which NUTS2 region is Asda Tottenham High Road within?",
     "question_anon": "Which NUTS2 region is F225 within?",
     "answer_type": "CANNOT_DETERMINE",
     "answer": "CANNOT_DETERMINE",
-    "n_facts": 49
+    "n_facts": 43
   },
   {
     "task_id": "not_determinable__d3_x25_shuf__0001",
@@ -658,11 +638,11 @@
     "rule_tags": [
       "closed_world"
     ],
-    "question": "Which NUTS2 region is The University of Law - London Bloomsbury within?",
+    "question": "Which NUTS2 region is Lidl #3 within?",
     "question_anon": "Which NUTS2 region is F061 within?",
     "answer_type": "CANNOT_DETERMINE",
     "answer": "CANNOT_DETERMINE",
-    "n_facts": 46
+    "n_facts": 43
   },
   {
     "task_id": "not_determinable__d3_x25_shuf__0002",
@@ -676,11 +656,11 @@
     "rule_tags": [
       "closed_world"
     ],
-    "question": "Which NUTS2 region is InPost #9 within?",
+    "question": "Which NUTS2 region is Modern Montessori International Ltd. within?",
     "question_anon": "Which NUTS2 region is F193 within?",
     "answer_type": "CANNOT_DETERMINE",
     "answer": "CANNOT_DETERMINE",
-    "n_facts": 45
+    "n_facts": 44
   },
   {
     "task_id": "not_determinable__d3_x25_shuf__0003",
@@ -694,11 +674,11 @@
     "rule_tags": [
       "closed_world"
     ],
-    "question": "Which NUTS2 region is Tesco Express #1 within?",
+    "question": "Which NUTS2 region is Croydon Day Hospital within?",
     "question_anon": "Which NUTS2 region is F017 within?",
     "answer_type": "CANNOT_DETERMINE",
     "answer": "CANNOT_DETERMINE",
-    "n_facts": 41
+    "n_facts": 46
   },
   {
     "task_id": "not_determinable__d4_x100_shuf__0000",
@@ -712,11 +692,11 @@
     "rule_tags": [
       "closed_world"
     ],
-    "question": "Which NUTS1 region is Martin Way within?",
+    "question": "Which NUTS1 region is Asda Tottenham High Road within?",
     "question_anon": "Which NUTS1 region is F225 within?",
     "answer_type": "CANNOT_DETERMINE",
     "answer": "CANNOT_DETERMINE",
-    "n_facts": 154
+    "n_facts": 153
   },
   {
     "task_id": "not_determinable__d4_x100_shuf__0001",
@@ -730,11 +710,11 @@
     "rule_tags": [
       "closed_world"
     ],
-    "question": "Which NUTS1 region is The University of Law - London Bloomsbury within?",
+    "question": "Which NUTS1 region is Lidl #3 within?",
     "question_anon": "Which NUTS1 region is F061 within?",
     "answer_type": "CANNOT_DETERMINE",
     "answer": "CANNOT_DETERMINE",
-    "n_facts": 151
+    "n_facts": 154
   },
   {
     "task_id": "not_determinable__d4_x100_shuf__0002",
@@ -748,11 +728,11 @@
     "rule_tags": [
       "closed_world"
     ],
-    "question": "Which NUTS1 region is InPost #9 within?",
+    "question": "Which NUTS1 region is Modern Montessori International Ltd. within?",
     "question_anon": "Which NUTS1 region is F193 within?",
     "answer_type": "CANNOT_DETERMINE",
     "answer": "CANNOT_DETERMINE",
-    "n_facts": 148
+    "n_facts": 155
   },
   {
     "task_id": "not_determinable__d4_x100_shuf__0003",
@@ -766,11 +746,11 @@
     "rule_tags": [
       "closed_world"
     ],
-    "question": "Which NUTS1 region is Tesco Express #1 within?",
+    "question": "Which NUTS1 region is Croydon Day Hospital within?",
     "question_anon": "Which NUTS1 region is F017 within?",
     "answer_type": "CANNOT_DETERMINE",
     "answer": "CANNOT_DETERMINE",
-    "n_facts": 151
+    "n_facts": 146
   },
   {
     "task_id": "spatial_inference__d2_x0_log__0000",
@@ -784,10 +764,10 @@
     "rule_tags": [
       "within_transitive"
     ],
-    "question": "Which NUTS3 region is Post Office-Lea Bridge Road 333 within?",
+    "question": "Which NUTS3 region is Clifton Primary School within?",
     "question_anon": "Which NUTS3 region is F199 within?",
     "answer_type": "value",
-    "answer": "UKI53",
+    "answer": "UKI73",
     "n_facts": 4
   },
   {
@@ -802,7 +782,7 @@
     "rule_tags": [
       "within_transitive"
     ],
-    "question": "Which NUTS3 region is Gipsy Hill railway station within?",
+    "question": "Which NUTS3 region is Sainsbury's Local #2 within?",
     "question_anon": "Which NUTS3 region is F283 within?",
     "answer_type": "value",
     "answer": "UKI45",
@@ -838,10 +818,10 @@
     "rule_tags": [
       "within_transitive"
     ],
-    "question": "Which NUTS3 region is JET #1 within?",
+    "question": "Which NUTS3 region is Sychet News Ag London within?",
     "question_anon": "Which NUTS3 region is F056 within?",
     "answer_type": "value",
-    "answer": "UKI53",
+    "answer": "UKI42",
     "n_facts": 4
   },
   {
@@ -856,11 +836,11 @@
     "rule_tags": [
       "within_transitive"
     ],
-    "question": "Which NUTS2 region is Post Office-Lea Bridge Road 333 within?",
+    "question": "Which NUTS2 region is Clifton Primary School within?",
     "question_anon": "Which NUTS2 region is F199 within?",
     "answer_type": "value",
-    "answer": "UKI5",
-    "n_facts": 46
+    "answer": "UKI7",
+    "n_facts": 48
   },
   {
     "task_id": "spatial_inference__d3_x25_shuf__0001",
@@ -874,11 +854,11 @@
     "rule_tags": [
       "within_transitive"
     ],
-    "question": "Which NUTS2 region is Gipsy Hill railway station within?",
+    "question": "Which NUTS2 region is Sainsbury's Local #2 within?",
     "question_anon": "Which NUTS2 region is F283 within?",
     "answer_type": "value",
     "answer": "UKI4",
-    "n_facts": 45
+    "n_facts": 46
   },
   {
     "task_id": "spatial_inference__d3_x25_shuf__0002",
@@ -896,7 +876,7 @@
     "question_anon": "Which NUTS2 region is F134 within?",
     "answer_type": "value",
     "answer": "UKI7",
-    "n_facts": 46
+    "n_facts": 47
   },
   {
     "task_id": "spatial_inference__d3_x25_shuf__0003",
@@ -910,11 +890,11 @@
     "rule_tags": [
       "within_transitive"
     ],
-    "question": "Which NUTS2 region is JET #1 within?",
+    "question": "Which NUTS2 region is Sychet News Ag London within?",
     "question_anon": "Which NUTS2 region is F056 within?",
     "answer_type": "value",
-    "answer": "UKI5",
-    "n_facts": 49
+    "answer": "UKI4",
+    "n_facts": 45
   },
   {
     "task_id": "spatial_inference__d4_x100_shuf__0000",
@@ -928,11 +908,11 @@
     "rule_tags": [
       "within_transitive"
     ],
-    "question": "Which NUTS1 region is Post Office-Lea Bridge Road 333 within?",
+    "question": "Which NUTS1 region is Clifton Primary School within?",
     "question_anon": "Which NUTS1 region is F199 within?",
     "answer_type": "value",
     "answer": "UKI",
-    "n_facts": 153
+    "n_facts": 160
   },
   {
     "task_id": "spatial_inference__d4_x100_shuf__0001",
@@ -946,11 +926,11 @@
     "rule_tags": [
       "within_transitive"
     ],
-    "question": "Which NUTS1 region is Gipsy Hill railway station within?",
+    "question": "Which NUTS1 region is Sainsbury's Local #2 within?",
     "question_anon": "Which NUTS1 region is F283 within?",
     "answer_type": "value",
     "answer": "UKI",
-    "n_facts": 155
+    "n_facts": 156
   },
   {
     "task_id": "spatial_inference__d4_x100_shuf__0002",
@@ -968,7 +948,7 @@
     "question_anon": "Which NUTS1 region is F134 within?",
     "answer_type": "value",
     "answer": "UKI",
-    "n_facts": 151
+    "n_facts": 149
   },
   {
     "task_id": "spatial_inference__d4_x100_shuf__0003",
@@ -982,7 +962,7 @@
     "rule_tags": [
       "within_transitive"
     ],
-    "question": "Which NUTS1 region is JET #1 within?",
+    "question": "Which NUTS1 region is Sychet News Ag London within?",
     "question_anon": "Which NUTS1 region is F056 within?",
     "answer_type": "value",
     "answer": "UKI",

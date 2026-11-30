@@ -1,0 +1,146 @@
+"""Combine the logs of one multi-run experiment into the file the metrics page reads.
+
+Every score is reported per run, so the page can show the mean and the spread
+across runs instead of a single number.
+
+    python -m src.eval.aggregate results/raw/A.jsonl results/raw/B.jsonl ...
+"""
+
+import argparse
+import json
+import re
+from collections import defaultdict
+from pathlib import Path
+
+from src.eval.prompt import load_entities
+from src.eval.report import _label, _when
+from src.settings import ROOT
+
+VERSIONS = ["v0", "v1", "v2"]
+FORMATS = ["en", "ttl", "json"]
+PRESETS = ["easy", "medium", "hard"]
+SPLITS = ["real", "anon"]
+
+
+def split_of(row: dict) -> str:
+    """real or anon. Rows from before the split was logged are told apart by the
+    question, which names an F001 / U001 / V001 id only in the anonymised split."""
+    if row.get("split"):
+        return row["split"]
+    return "anon" if re.search(r"\b[FUV]\d{3}\b", row.get("question", "")) else "real"
+
+
+def load_rows(paths: list[Path]) -> list[dict]:
+    rows = []
+    for path in paths:
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                rows.append(json.loads(line))
+    return rows
+
+
+def _per_run(rows: list[dict], n_runs: int) -> dict:
+    """Exact count for each run index, the item count per run, and the mean accuracy."""
+    exact = [0] * n_runs
+    count = [0] * n_runs
+    for row in rows:
+        exact[row["run_index"]] += int(row["exact"])
+        count[row["run_index"]] += 1
+    n = count[0] if count else 0
+    accuracies = [e / c for e, c in zip(exact, count) if c]
+    return {
+        "exact": exact,
+        "n": n,
+        "mean": sum(accuracies) / len(accuracies) if accuracies else 0.0,
+        "min": min(accuracies) if accuracies else 0.0,
+        "max": max(accuracies) if accuracies else 0.0,
+    }
+
+
+def _cells(rows: list[dict], n_runs: int, conditions: list[tuple[str, str]], split: str) -> list[dict]:
+    out = []
+    for version, fmt in conditions:
+        chosen = [row for row in rows if row["version"] == version and row["format"] == fmt and row["split"] == split]
+        if chosen:
+            out.append({"version": version, "format": fmt, "split": split, **_per_run(chosen, n_runs)})
+    return out
+
+
+def aggregate(rows: list[dict], entities: dict) -> dict:
+    n_runs = max(row["run_index"] for row in rows) + 1
+    present = {(row["version"], row["format"]) for row in rows}
+    conditions = [(v, f) for f in FORMATS for v in VERSIONS if (v, f) in present]
+    splits = [split for split in SPLITS if any(row["split"] == split for row in rows)]
+    types = list(dict.fromkeys(row["type"] for row in rows))
+    english = [(v, "en") for v in VERSIONS if (v, "en") in present]
+
+    tasks = []
+    real_en = [row for row in rows if row["split"] == "real" and row["format"] == "en"]
+    by_task: dict[str, list[dict]] = defaultdict(list)
+    for row in real_en:
+        by_task[row["task_id"]].append(row)
+    for task_id in sorted(by_task, key=lambda key: (by_task[key][0]["type"], PRESETS.index(by_task[key][0]["preset"]), key)):
+        chosen = by_task[task_id]
+        first = chosen[0]
+        cells = []
+        for version, _fmt in english:
+            mine = sorted((row for row in chosen if row["version"] == version), key=lambda row: row["run_index"])
+            cells.append({
+                "version": version,
+                "correct": sum(int(row["exact"]) for row in mine),
+                "runs": len(mine),
+                "answers": [_label(row["predicted"], entities) for row in mine],
+            })
+        tasks.append({
+            "task_id": task_id,
+            "type": first["type"],
+            "preset": first["preset"],
+            "question": first["question"],
+            "gold": _label(first["gold"], entities),
+            "cells": cells,
+        })
+
+    first = rows[0]
+    run_ids = sorted({row["run_id"] for row in rows})
+    return {
+        "model": first["model"],
+        "temperature": first["temperature"],
+        "n_runs": n_runs,
+        "when": _when(run_ids[0]),
+        "run_ids": run_ids,
+        "n_tasks": len({row["task_id"] for row in rows}),
+        "calls": len(rows),
+        "tokens": sum((row.get("input_tokens") or 0) + (row.get("output_tokens") or 0) for row in rows),
+        "versions": [v for v in VERSIONS if any(row["version"] == v for row in rows)],
+        "formats": [f for f in FORMATS if any(row["format"] == f for row in rows)],
+        "splits": splits,
+        "overall": [cell for split in splits for cell in _cells(rows, n_runs, conditions, split)],
+        "by_type": [
+            {"type": t, "cells": [c for split in splits for c in _cells([r for r in rows if r["type"] == t], n_runs, conditions, split)]}
+            for t in types
+        ],
+        "by_preset": [
+            {"preset": p, "cells": [c for split in splits for c in _cells([r for r in rows if r["preset"] == p], n_runs, conditions, split)]}
+            for p in PRESETS
+            if any(row["preset"] == p for row in rows)
+        ],
+        "tasks": tasks,
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("logs", nargs="+", type=Path)
+    parser.add_argument("--out", type=Path, default=ROOT / "explore" / "data" / "results.json")
+    args = parser.parse_args()
+    rows = load_rows(args.logs)
+    for row in rows:
+        row["split"] = split_of(row)
+    result = aggregate(rows, load_entities())
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"{args.out}: {result['calls']} calls, {result['n_runs']} runs, splits {result['splits']}")
+
+
+if __name__ == "__main__":
+    main()

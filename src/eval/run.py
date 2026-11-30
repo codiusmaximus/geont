@@ -109,6 +109,7 @@ def run_slice(
                             "task_id": task_id,
                             "type": task["type"],
                             "preset": task["preset"],
+                            "split": split,
                             "version": version,
                             "format": fmt,
                             "model": model,

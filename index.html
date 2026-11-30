@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>geont</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <style>
     :root {
@@ -14,11 +17,14 @@
       --panel: #fffcf8;
       --map: #f4f1ea;
       --on: #1c1917;
+      --sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
     * { box-sizing: border-box; }
     html, body { height: 100%; margin: 0; }
     body {
-      font: 14px/1.45 "Iowan Old Style", Palatino, Georgia, serif;
+      font: 14px/1.5 var(--sans);
+      font-variant-numeric: tabular-nums;
       color: var(--ink);
       background: var(--panel);
       display: grid;
@@ -32,7 +38,13 @@
       border-bottom: 1px solid var(--line);
       background: white;
     }
-    header h1 { font-size: 18px; font-weight: 500; margin: 0; }
+    header h1 { font: 600 17px/1 var(--mono); letter-spacing: -0.02em; margin: 0; }
+    nav button, .chips, th, .legend, .chart svg, .slot, .tag, label.zoom, legend, table.compare td, table.metrics td, #history td { font-family: var(--mono); }
+    table.metrics td:first-child, table.metrics td:first-child .link { font-family: var(--sans); }
+    table.metrics td { font-size: 12.5px; }
+    nav button { font-size: 13px; }
+    h2, h3 { letter-spacing: -0.01em; }
+    th { font-weight: 500; font-size: 12px; color: var(--muted); }
     nav { display: flex; gap: 4px; }
     nav button, button, select {
       font: inherit;
@@ -45,7 +57,7 @@
     }
     nav button.on { background: var(--on); color: white; border-color: var(--on); }
     .chips { margin-left: auto; display: flex; gap: 8px; color: var(--muted); font-size: 12px; }
-    .chips span { border: 1px solid var(--line); border-radius: 99px; padding: 2px 8px; }
+    .chips span { border: 1px solid var(--line); border-radius: 99px; padding: 2px 8px; white-space: nowrap; }
     .chips .bad { color: #9f2d2d; border-color: #e7c1c1; }
     main { min-height: 0; }
     section { height: 100%; overflow: auto; padding: 22px 28px 40px; }
@@ -84,7 +96,7 @@
       border-radius: 8px;
       padding: 12px 14px;
       max-width: 78ch;
-      font: 12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+      font: 12.5px/1.5 var(--mono);
     }
     .slot {
       display: inline-block;
@@ -99,7 +111,7 @@
     .prompt .label {
       display: block;
       margin: 0 0 4px;
-      font: 11px/1.2 ui-sans-serif, system-ui, sans-serif;
+      font: 11px/1.2 var(--mono);
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--muted);
@@ -146,20 +158,21 @@
     }
     .modal .sheet h3 { margin-top: 12px; }
     .modal pre { max-width: none; }
-    .pill { display: inline-block; font: 11px/1.4 ui-sans-serif, system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 99px; padding: 0 7px; color: var(--ink); background: white; }
+    .pill { display: inline-block; font: 11px/1.4 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 99px; padding: 0 7px; color: var(--ink); background: white; }
     .log { list-style: none; padding: 0; margin: 18px 0 0; max-width: 78ch; }
     .log > li { position: relative; padding: 0 0 22px 22px; border-left: 1px solid var(--line); margin-left: 6px; }
     .log > li:last-child { border-left-color: transparent; }
     .log > li::before { content: ""; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--k, var(--muted)); }
     .log h3 { margin: 0 0 4px; }
-    .log .meta { font: 11px/1.4 ui-sans-serif, system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .log .meta { font: 11px/1.4 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
     .log .meta b { color: var(--k, var(--muted)); font-weight: 600; }
     .log p { margin: 6px 0; }
     .log pre { margin: 8px 0; }
-    .log code, .log .kbd { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .log code, .log .kbd { font: 12.5px var(--mono); }
     .k-build { --k: #57534e; } .k-run { --k: #1d4e89; } .k-review { --k: #8c6a3d; }
     .k-bug { --k: #9f2d2d; } .k-fix { --k: #2f6b4f; } .k-check { --k: #2f6b4f; }
     .k-next { --k: #6d597a; } .k-lesson { --k: #1c1917; }
+    .k-finding { --k: #1d4e89; }
     table.compare td, table.compare th { text-align: right; padding-right: 14px; }
     table.compare td:first-child, table.compare th:first-child { text-align: left; }
     table.compare .up { color: #2f6b4f; } table.compare .down { color: #9f2d2d; }
@@ -559,7 +572,122 @@ ${INSTRUCTION}</div>
       if (state.task) renderPrompt(state.task);
     }
 
+    const FORMAT_LABEL = { en: "English", ttl: "Turtle", json: "JSON" };
+    const TYPE_LABEL = {
+      spatial_inference: "spatial", category_inference: "category",
+      combined_filter: "combined filter", not_determinable: "abstain",
+    };
+    const pct = (value) => `${Math.round(value * 100)}%`;
+    const spread = (cell) => cell ? `${pct(cell.mean)} <span class="muted">(${pct(cell.min)}–${pct(cell.max)})</span>` : "–";
+
+    function findCell(cells, version, format, split) {
+      return (cells || []).find((cell) => cell.version === version && cell.format === format && cell.split === split);
+    }
+
     async function loadMetrics() {
+      const response = await fetch("explore/data/results.json?t=" + Date.now());
+      if (response.ok) return renderResults(await response.json());
+      return loadSingleRunMetrics();
+    }
+
+    function renderResults(data) {
+      const body = document.getElementById("metrics-body");
+      const chart = document.getElementById("metrics-chart");
+      body.innerHTML = `<span class="pill">Pilot</span> ${escapeText(data.model)}, ${escapeText(data.when)}. ${data.n_tasks} tasks × ${data.n_runs} runs at temperature ${data.temperature}, with real and anonymised names. ${data.calls.toLocaleString()} calls, ${data.tokens.toLocaleString()} tokens. Bars show the mean over runs; whiskers span the lowest and highest run. <a href="#experiment" data-goto="experiment">How we got here</a>.`;
+      const versions = data.versions;
+      const formats = data.formats;
+      const conditions = formats.flatMap((format) => versions.map((version) => [version, format]))
+        .filter(([version, format]) => findCell(data.overall, version, format, "real"));
+      const condLabel = ([version, format]) => `${version} ${FORMAT_LABEL[format]}`;
+
+      const formatGroups = formats.map((format) => ({
+        label: FORMAT_LABEL[format],
+        cells: Object.fromEntries(versions.map((version) => [version, findCell(data.overall, version, format, "real")])),
+      }));
+      const n = (findCell(data.overall, versions[0], "en", "real") || {}).n;
+
+      const splitHead = `<tr><th>Condition</th><th>Real names</th><th>Anonymised</th><th>Real − anon</th></tr>`;
+      const splitRows = conditions.map((cond) => {
+        const real = findCell(data.overall, cond[0], cond[1], "real");
+        const anon = findCell(data.overall, cond[0], cond[1], "anon");
+        const diff = real && anon ? Math.round((real.mean - anon.mean) * 100) : null;
+        return `<tr><td>${condLabel(cond)}</td><td>${spread(real)}</td><td>${spread(anon)}</td><td>${diff === null ? "–" : (diff > 0 ? "+" : "") + diff + " pts"}</td></tr>`;
+      }).join("");
+
+      const groupBy = (list, key, label) => list.map((group) => ({
+        label: label(group[key]),
+        cells: Object.fromEntries(versions.map((version) => [version, findCell(group.cells, version, "en", "real")])),
+      }));
+      const tableBy = (list, key, label) => {
+        const head = `<tr><th></th>${conditions.map((cond) => `<th>${condLabel(cond)}</th>`).join("")}</tr>`;
+        const rows = list.map((group) => `<tr><td>${escapeText(label(group[key]))}</td>${conditions.map((cond) => `<td>${spread(findCell(group.cells, cond[0], cond[1], "real"))}</td>`).join("")}</tr>`).join("");
+        return `<table class="metrics compare">${head}${rows}</table>`;
+      };
+      const typeLabel = (type) => TYPE_LABEL[type] || type;
+      const typeN = ((data.by_type[0] || {}).cells || [])[0];
+
+      const taskHead = `<tr><th>Question</th><th>Gold</th>${versions.map((version) => `<th>${version}</th>`).join("")}</tr>`;
+      const taskRows = data.tasks.map((task) => {
+        const cells = task.cells.map((cell) => {
+          const miss = cell.correct < cell.runs ? "miss" : "";
+          const answers = [...new Set(cell.answers)].join(" | ");
+          return `<td class="${miss}" title="${escapeText(cell.answers.join("\n"))}">${cell.correct}/${cell.runs}<div class="muted">${escapeText(answers)}</div></td>`;
+        }).join("");
+        return `<tr><td><button type="button" class="link" data-task="${task.task_id}">${escapeText(task.question)}</button><div class="muted">${escapeText(typeLabel(task.type))} · ${task.preset}</div></td><td>${escapeText(task.gold)}</td>${cells}</tr>`;
+      }).join("");
+
+      chart.innerHTML = `
+        <h3>Ontology version and format</h3>
+        ${rangeChart(formatGroups, versions, `Real names. Each bar is ${n} tasks, averaged over ${data.n_runs} runs. v0 has no ontology, so it has no Turtle or JSON form.`)}
+        <h3>Real vs anonymised names</h3>
+        <p class="muted">If the model used what it knows about London, real names would score higher than F001 / U001.</p>
+        <table class="metrics compare">${splitHead}${splitRows}</table>
+        <h3>By task type</h3>
+        ${rangeChart(groupBy(data.by_type, "type", typeLabel), versions, `English, real names. Each bar is ${typeN ? typeN.n : "?"} tasks.`)}
+        ${tableBy(data.by_type, "type", typeLabel)}
+        <h3>By difficulty</h3>
+        ${rangeChart(groupBy(data.by_preset, "preset", (preset) => preset), versions, "English, real names.")}
+        ${tableBy(data.by_preset, "preset", (preset) => preset)}
+        <h3>Each task</h3>
+        <p class="muted">English, real names. Correct in how many of the ${data.n_runs} runs, with the distinct answers given. Click a question to see its prompt.</p>
+        <table class="metrics">${taskHead}${taskRows}</table>`;
+    }
+
+    function rangeChart(groups, ids, caption) {
+      if (!groups.length) return "";
+      const width = 640, height = 220, left = 40, right = 8, top = 18, bottom = 36;
+      const plotWidth = width - left - right;
+      const plotHeight = height - top - bottom;
+      const slot = plotWidth / groups.length;
+      const gap = 3;
+      const barWidth = Math.min(22, (slot - 28) / ids.length);
+      const y = (value) => top + plotHeight - value * plotHeight;
+      let svg = "";
+      for (const tick of [0, 0.25, 0.5, 0.75, 1]) {
+        svg += `<line x1="${left}" y1="${y(tick).toFixed(1)}" x2="${width - right}" y2="${y(tick).toFixed(1)}" stroke="#e7e5e4"/>`;
+        svg += `<text x="${left - 6}" y="${(y(tick) + 3).toFixed(1)}" text-anchor="end" fill="#57534e" font-size="10">${tick * 100}%</text>`;
+      }
+      groups.forEach((group, index) => {
+        const present = ids.filter((id) => group.cells[id]);
+        const block = present.length * barWidth + Math.max(0, present.length - 1) * gap;
+        const origin = left + index * slot + (slot - block) / 2;
+        present.forEach((id, seriesIndex) => {
+          const cell = group.cells[id];
+          const x = origin + seriesIndex * (barWidth + gap);
+          const mid = x + barWidth / 2;
+          svg += `<rect x="${x.toFixed(1)}" y="${y(cell.mean).toFixed(1)}" width="${barWidth.toFixed(1)}" height="${(cell.mean * plotHeight).toFixed(1)}" fill="${seriesColor[id] || "#1c1917"}"><title>${id} ${group.label}: mean ${pct(cell.mean)}, runs ${pct(cell.min)}–${pct(cell.max)}</title></rect>`;
+          if (cell.max > cell.min) {
+            svg += `<line x1="${mid.toFixed(1)}" x2="${mid.toFixed(1)}" y1="${y(cell.min).toFixed(1)}" y2="${y(cell.max).toFixed(1)}" stroke="#9f2d2d" stroke-width="1.5"/>`;
+          }
+          svg += `<text x="${mid.toFixed(1)}" y="${Math.max(12, y(cell.max) - 4).toFixed(1)}" text-anchor="middle" fill="#57534e" font-size="10">${Math.round(cell.mean * 100)}</text>`;
+        });
+        svg += `<text x="${(left + index * slot + slot / 2).toFixed(1)}" y="${height - 14}" text-anchor="middle" fill="#1c1917" font-size="12">${escapeText(group.label)}</text>`;
+      });
+      const legend = `<div class="legend">${ids.map((id) => `<span><i style="background:${seriesColor[id] || "#1c1917"}"></i>${id}</span>`).join("")}<span><i style="background:#9f2d2d;width:2px"></i>run range</span></div>`;
+      return `${legend}<p class="muted">${escapeText(caption)}</p><div class="chart"><svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeText(caption)}">${svg}</svg></div>`;
+    }
+
+    async function loadSingleRunMetrics() {
       const response = await fetch("explore/data/summary.json?t=" + Date.now());
       const body = document.getElementById("metrics-body");
       const chart = document.getElementById("metrics-chart");
@@ -788,7 +916,7 @@ Respond with JSON only: {"answer": <bool | string | list of names | "CANNOT_DETE
       return `<div class="metric-row"><span>${label}</span><span class="bar"><span style="width:${pct}%"></span></span><span>${row.exact}/${row.n}</span></div>`;
     }
 
-    const KIND_LABEL = { build: "Build", run: "Run", review: "Review", bug: "Bug", fix: "Fix", check: "Checked", next: "Next", lesson: "Lesson" };
+    const KIND_LABEL = { build: "Build", run: "Run", review: "Review", bug: "Bug", fix: "Fix", check: "Checked", next: "Next", lesson: "Lesson", finding: "Finding" };
 
     async function loadExperiment() {
       const log = await fetch("explore/data/experiment.json?t=" + Date.now()).then((response) => response.json());

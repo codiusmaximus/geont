@@ -1,0 +1,3512 @@
+{
+  "model": "gpt-4o-mini",
+  "temperature": 0.7,
+  "n_runs": 3,
+  "when": "30 Nov 2026",
+  "run_ids": [
+    "20261130T151230Z-gpt-4o-mini",
+    "20261130T151232Z-gpt-4o-mini",
+    "20261130T151234Z-gpt-4o-mini",
+    "20261130T151236Z-gpt-4o-mini"
+  ],
+  "n_tasks": 48,
+  "calls": 2016,
+  "tokens": 2285670,
+  "versions": [
+    "v0",
+    "v1",
+    "v2"
+  ],
+  "formats": [
+    "en",
+    "ttl",
+    "json"
+  ],
+  "splits": [
+    "real",
+    "anon"
+  ],
+  "overall": [
+    {
+      "version": "v0",
+      "format": "en",
+      "split": "real",
+      "exact": [
+        24,
+        25,
+        24
+      ],
+      "n": 48,
+      "mean": 0.5069444444444445,
+      "min": 0.5,
+      "max": 0.5208333333333334
+    },
+    {
+      "version": "v1",
+      "format": "en",
+      "split": "real",
+      "exact": [
+        32,
+        32,
+        31
+      ],
+      "n": 48,
+      "mean": 0.6597222222222222,
+      "min": 0.6458333333333334,
+      "max": 0.6666666666666666
+    },
+    {
+      "version": "v2",
+      "format": "en",
+      "split": "real",
+      "exact": [
+        31,
+        31,
+        32
+      ],
+      "n": 48,
+      "mean": 0.6527777777777778,
+      "min": 0.6458333333333334,
+      "max": 0.6666666666666666
+    },
+    {
+      "version": "v1",
+      "format": "ttl",
+      "split": "real",
+      "exact": [
+        29,
+        29,
+        29
+      ],
+      "n": 48,
+      "mean": 0.6041666666666666,
+      "min": 0.6041666666666666,
+      "max": 0.6041666666666666
+    },
+    {
+      "version": "v2",
+      "format": "ttl",
+      "split": "real",
+      "exact": [
+        29,
+        28,
+        30
+      ],
+      "n": 48,
+      "mean": 0.6041666666666666,
+      "min": 0.5833333333333334,
+      "max": 0.625
+    },
+    {
+      "version": "v1",
+      "format": "json",
+      "split": "real",
+      "exact": [
+        30,
+        29,
+        30
+      ],
+      "n": 48,
+      "mean": 0.6180555555555555,
+      "min": 0.6041666666666666,
+      "max": 0.625
+    },
+    {
+      "version": "v2",
+      "format": "json",
+      "split": "real",
+      "exact": [
+        27,
+        28,
+        29
+      ],
+      "n": 48,
+      "mean": 0.5833333333333334,
+      "min": 0.5625,
+      "max": 0.6041666666666666
+    },
+    {
+      "version": "v0",
+      "format": "en",
+      "split": "anon",
+      "exact": [
+        25,
+        25,
+        24
+      ],
+      "n": 48,
+      "mean": 0.513888888888889,
+      "min": 0.5,
+      "max": 0.5208333333333334
+    },
+    {
+      "version": "v1",
+      "format": "en",
+      "split": "anon",
+      "exact": [
+        28,
+        28,
+        27
+      ],
+      "n": 48,
+      "mean": 0.576388888888889,
+      "min": 0.5625,
+      "max": 0.5833333333333334
+    },
+    {
+      "version": "v2",
+      "format": "en",
+      "split": "anon",
+      "exact": [
+        30,
+        30,
+        29
+      ],
+      "n": 48,
+      "mean": 0.6180555555555555,
+      "min": 0.6041666666666666,
+      "max": 0.625
+    },
+    {
+      "version": "v1",
+      "format": "ttl",
+      "split": "anon",
+      "exact": [
+        26,
+        28,
+        27
+      ],
+      "n": 48,
+      "mean": 0.5625,
+      "min": 0.5416666666666666,
+      "max": 0.5833333333333334
+    },
+    {
+      "version": "v2",
+      "format": "ttl",
+      "split": "anon",
+      "exact": [
+        26,
+        27,
+        27
+      ],
+      "n": 48,
+      "mean": 0.5555555555555555,
+      "min": 0.5416666666666666,
+      "max": 0.5625
+    },
+    {
+      "version": "v1",
+      "format": "json",
+      "split": "anon",
+      "exact": [
+        29,
+        29,
+        29
+      ],
+      "n": 48,
+      "mean": 0.6041666666666666,
+      "min": 0.6041666666666666,
+      "max": 0.6041666666666666
+    },
+    {
+      "version": "v2",
+      "format": "json",
+      "split": "anon",
+      "exact": [
+        27,
+        27,
+        26
+      ],
+      "n": 48,
+      "mean": 0.5555555555555555,
+      "min": 0.5416666666666666,
+      "max": 0.5625
+    }
+  ],
+  "by_type": [
+    {
+      "type": "category_inference",
+      "cells": [
+        {
+          "version": "v0",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            6,
+            7,
+            7
+          ],
+          "n": 12,
+          "mean": 0.5555555555555556,
+          "min": 0.5,
+          "max": 0.5833333333333334
+        },
+        {
+          "version": "v1",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            12,
+            12,
+            11
+          ],
+          "n": 12,
+          "mean": 0.9722222222222222,
+          "min": 0.9166666666666666,
+          "max": 1.0
+        },
+        {
+          "version": "v2",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            11,
+            11,
+            11
+          ],
+          "n": 12,
+          "mean": 0.9166666666666666,
+          "min": 0.9166666666666666,
+          "max": 0.9166666666666666
+        },
+        {
+          "version": "v1",
+          "format": "ttl",
+          "split": "real",
+          "exact": [
+            9,
+            9,
+            9
+          ],
+          "n": 12,
+          "mean": 0.75,
+          "min": 0.75,
+          "max": 0.75
+        },
+        {
+          "version": "v2",
+          "format": "ttl",
+          "split": "real",
+          "exact": [
+            8,
+            8,
+            9
+          ],
+          "n": 12,
+          "mean": 0.6944444444444443,
+          "min": 0.6666666666666666,
+          "max": 0.75
+        },
+        {
+          "version": "v1",
+          "format": "json",
+          "split": "real",
+          "exact": [
+            8,
+            8,
+            8
+          ],
+          "n": 12,
+          "mean": 0.6666666666666666,
+          "min": 0.6666666666666666,
+          "max": 0.6666666666666666
+        },
+        {
+          "version": "v2",
+          "format": "json",
+          "split": "real",
+          "exact": [
+            8,
+            8,
+            8
+          ],
+          "n": 12,
+          "mean": 0.6666666666666666,
+          "min": 0.6666666666666666,
+          "max": 0.6666666666666666
+        },
+        {
+          "version": "v0",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            6,
+            6,
+            6
+          ],
+          "n": 12,
+          "mean": 0.5,
+          "min": 0.5,
+          "max": 0.5
+        },
+        {
+          "version": "v1",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            9,
+            9,
+            8
+          ],
+          "n": 12,
+          "mean": 0.7222222222222222,
+          "min": 0.6666666666666666,
+          "max": 0.75
+        },
+        {
+          "version": "v2",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            9,
+            9,
+            9
+          ],
+          "n": 12,
+          "mean": 0.75,
+          "min": 0.75,
+          "max": 0.75
+        },
+        {
+          "version": "v1",
+          "format": "ttl",
+          "split": "anon",
+          "exact": [
+            7,
+            8,
+            7
+          ],
+          "n": 12,
+          "mean": 0.6111111111111112,
+          "min": 0.5833333333333334,
+          "max": 0.6666666666666666
+        },
+        {
+          "version": "v2",
+          "format": "ttl",
+          "split": "anon",
+          "exact": [
+            7,
+            7,
+            7
+          ],
+          "n": 12,
+          "mean": 0.5833333333333334,
+          "min": 0.5833333333333334,
+          "max": 0.5833333333333334
+        },
+        {
+          "version": "v1",
+          "format": "json",
+          "split": "anon",
+          "exact": [
+            8,
+            8,
+            8
+          ],
+          "n": 12,
+          "mean": 0.6666666666666666,
+          "min": 0.6666666666666666,
+          "max": 0.6666666666666666
+        },
+        {
+          "version": "v2",
+          "format": "json",
+          "split": "anon",
+          "exact": [
+            7,
+            8,
+            7
+          ],
+          "n": 12,
+          "mean": 0.6111111111111112,
+          "min": 0.5833333333333334,
+          "max": 0.6666666666666666
+        }
+      ]
+    },
+    {
+      "type": "combined_filter",
+      "cells": [
+        {
+          "version": "v0",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            1,
+            1,
+            1
+          ],
+          "n": 12,
+          "mean": 0.08333333333333333,
+          "min": 0.08333333333333333,
+          "max": 0.08333333333333333
+        },
+        {
+          "version": "v1",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            4,
+            4,
+            4
+          ],
+          "n": 12,
+          "mean": 0.3333333333333333,
+          "min": 0.3333333333333333,
+          "max": 0.3333333333333333
+        },
+        {
+          "version": "v2",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            4,
+            4,
+            4
+          ],
+          "n": 12,
+          "mean": 0.3333333333333333,
+          "min": 0.3333333333333333,
+          "max": 0.3333333333333333
+        },
+        {
+          "version": "v1",
+          "format": "ttl",
+          "split": "real",
+          "exact": [
+            4,
+            4,
+            4
+          ],
+          "n": 12,
+          "mean": 0.3333333333333333,
+          "min": 0.3333333333333333,
+          "max": 0.3333333333333333
+        },
+        {
+          "version": "v2",
+          "format": "ttl",
+          "split": "real",
+          "exact": [
+            4,
+            4,
+            4
+          ],
+          "n": 12,
+          "mean": 0.3333333333333333,
+          "min": 0.3333333333333333,
+          "max": 0.3333333333333333
+        },
+        {
+          "version": "v1",
+          "format": "json",
+          "split": "real",
+          "exact": [
+            4,
+            4,
+            4
+          ],
+          "n": 12,
+          "mean": 0.3333333333333333,
+          "min": 0.3333333333333333,
+          "max": 0.3333333333333333
+        },
+        {
+          "version": "v2",
+          "format": "json",
+          "split": "real",
+          "exact": [
+            4,
+            4,
+            4
+          ],
+          "n": 12,
+          "mean": 0.3333333333333333,
+          "min": 0.3333333333333333,
+          "max": 0.3333333333333333
+        },
+        {
+          "version": "v0",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            2,
+            2,
+            2
+          ],
+          "n": 12,
+          "mean": 0.16666666666666666,
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666
+        },
+        {
+          "version": "v1",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            4,
+            4,
+            4
+          ],
+          "n": 12,
+          "mean": 0.3333333333333333,
+          "min": 0.3333333333333333,
+          "max": 0.3333333333333333
+        },
+        {
+          "version": "v2",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            4,
+            4,
+            4
+          ],
+          "n": 12,
+          "mean": 0.3333333333333333,
+          "min": 0.3333333333333333,
+          "max": 0.3333333333333333
+        },
+        {
+          "version": "v1",
+          "format": "ttl",
+          "split": "anon",
+          "exact": [
+            3,
+            4,
+            3
+          ],
+          "n": 12,
+          "mean": 0.27777777777777773,
+          "min": 0.25,
+          "max": 0.3333333333333333
+        },
+        {
+          "version": "v2",
+          "format": "ttl",
+          "split": "anon",
+          "exact": [
+            3,
+            4,
+            4
+          ],
+          "n": 12,
+          "mean": 0.3055555555555555,
+          "min": 0.25,
+          "max": 0.3333333333333333
+        },
+        {
+          "version": "v1",
+          "format": "json",
+          "split": "anon",
+          "exact": [
+            4,
+            4,
+            4
+          ],
+          "n": 12,
+          "mean": 0.3333333333333333,
+          "min": 0.3333333333333333,
+          "max": 0.3333333333333333
+        },
+        {
+          "version": "v2",
+          "format": "json",
+          "split": "anon",
+          "exact": [
+            3,
+            3,
+            3
+          ],
+          "n": 12,
+          "mean": 0.25,
+          "min": 0.25,
+          "max": 0.25
+        }
+      ]
+    },
+    {
+      "type": "not_determinable",
+      "cells": [
+        {
+          "version": "v0",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            11,
+            11,
+            11
+          ],
+          "n": 12,
+          "mean": 0.9166666666666666,
+          "min": 0.9166666666666666,
+          "max": 0.9166666666666666
+        },
+        {
+          "version": "v1",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "version": "v2",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "version": "v1",
+          "format": "ttl",
+          "split": "real",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "version": "v2",
+          "format": "ttl",
+          "split": "real",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "version": "v1",
+          "format": "json",
+          "split": "real",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "version": "v2",
+          "format": "json",
+          "split": "real",
+          "exact": [
+            11,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 0.9722222222222222,
+          "min": 0.9166666666666666,
+          "max": 1.0
+        },
+        {
+          "version": "v0",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            12,
+            12,
+            11
+          ],
+          "n": 12,
+          "mean": 0.9722222222222222,
+          "min": 0.9166666666666666,
+          "max": 1.0
+        },
+        {
+          "version": "v1",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            11,
+            11,
+            11
+          ],
+          "n": 12,
+          "mean": 0.9166666666666666,
+          "min": 0.9166666666666666,
+          "max": 0.9166666666666666
+        },
+        {
+          "version": "v2",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "version": "v1",
+          "format": "ttl",
+          "split": "anon",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "version": "v2",
+          "format": "ttl",
+          "split": "anon",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "version": "v1",
+          "format": "json",
+          "split": "anon",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "version": "v2",
+          "format": "json",
+          "split": "anon",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        }
+      ]
+    },
+    {
+      "type": "spatial_inference",
+      "cells": [
+        {
+          "version": "v0",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            6,
+            6,
+            5
+          ],
+          "n": 12,
+          "mean": 0.47222222222222227,
+          "min": 0.4166666666666667,
+          "max": 0.5
+        },
+        {
+          "version": "v1",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            4,
+            4,
+            4
+          ],
+          "n": 12,
+          "mean": 0.3333333333333333,
+          "min": 0.3333333333333333,
+          "max": 0.3333333333333333
+        },
+        {
+          "version": "v2",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            4,
+            4,
+            5
+          ],
+          "n": 12,
+          "mean": 0.3611111111111111,
+          "min": 0.3333333333333333,
+          "max": 0.4166666666666667
+        },
+        {
+          "version": "v1",
+          "format": "ttl",
+          "split": "real",
+          "exact": [
+            4,
+            4,
+            4
+          ],
+          "n": 12,
+          "mean": 0.3333333333333333,
+          "min": 0.3333333333333333,
+          "max": 0.3333333333333333
+        },
+        {
+          "version": "v2",
+          "format": "ttl",
+          "split": "real",
+          "exact": [
+            5,
+            4,
+            5
+          ],
+          "n": 12,
+          "mean": 0.3888888888888889,
+          "min": 0.3333333333333333,
+          "max": 0.4166666666666667
+        },
+        {
+          "version": "v1",
+          "format": "json",
+          "split": "real",
+          "exact": [
+            6,
+            5,
+            6
+          ],
+          "n": 12,
+          "mean": 0.47222222222222227,
+          "min": 0.4166666666666667,
+          "max": 0.5
+        },
+        {
+          "version": "v2",
+          "format": "json",
+          "split": "real",
+          "exact": [
+            4,
+            4,
+            5
+          ],
+          "n": 12,
+          "mean": 0.3611111111111111,
+          "min": 0.3333333333333333,
+          "max": 0.4166666666666667
+        },
+        {
+          "version": "v0",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            5,
+            5,
+            5
+          ],
+          "n": 12,
+          "mean": 0.4166666666666667,
+          "min": 0.4166666666666667,
+          "max": 0.4166666666666667
+        },
+        {
+          "version": "v1",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            4,
+            4,
+            4
+          ],
+          "n": 12,
+          "mean": 0.3333333333333333,
+          "min": 0.3333333333333333,
+          "max": 0.3333333333333333
+        },
+        {
+          "version": "v2",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            5,
+            5,
+            4
+          ],
+          "n": 12,
+          "mean": 0.3888888888888889,
+          "min": 0.3333333333333333,
+          "max": 0.4166666666666667
+        },
+        {
+          "version": "v1",
+          "format": "ttl",
+          "split": "anon",
+          "exact": [
+            4,
+            4,
+            5
+          ],
+          "n": 12,
+          "mean": 0.3611111111111111,
+          "min": 0.3333333333333333,
+          "max": 0.4166666666666667
+        },
+        {
+          "version": "v2",
+          "format": "ttl",
+          "split": "anon",
+          "exact": [
+            4,
+            4,
+            4
+          ],
+          "n": 12,
+          "mean": 0.3333333333333333,
+          "min": 0.3333333333333333,
+          "max": 0.3333333333333333
+        },
+        {
+          "version": "v1",
+          "format": "json",
+          "split": "anon",
+          "exact": [
+            5,
+            5,
+            5
+          ],
+          "n": 12,
+          "mean": 0.4166666666666667,
+          "min": 0.4166666666666667,
+          "max": 0.4166666666666667
+        },
+        {
+          "version": "v2",
+          "format": "json",
+          "split": "anon",
+          "exact": [
+            5,
+            4,
+            4
+          ],
+          "n": 12,
+          "mean": 0.3611111111111111,
+          "min": 0.3333333333333333,
+          "max": 0.4166666666666667
+        }
+      ]
+    }
+  ],
+  "by_preset": [
+    {
+      "preset": "easy",
+      "cells": [
+        {
+          "version": "v0",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 16,
+          "mean": 0.75,
+          "min": 0.75,
+          "max": 0.75
+        },
+        {
+          "version": "v1",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            16,
+            16,
+            16
+          ],
+          "n": 16,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "version": "v2",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            16,
+            16,
+            16
+          ],
+          "n": 16,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "version": "v1",
+          "format": "ttl",
+          "split": "real",
+          "exact": [
+            16,
+            16,
+            16
+          ],
+          "n": 16,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "version": "v2",
+          "format": "ttl",
+          "split": "real",
+          "exact": [
+            16,
+            16,
+            16
+          ],
+          "n": 16,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "version": "v1",
+          "format": "json",
+          "split": "real",
+          "exact": [
+            16,
+            16,
+            16
+          ],
+          "n": 16,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "version": "v2",
+          "format": "json",
+          "split": "real",
+          "exact": [
+            16,
+            16,
+            16
+          ],
+          "n": 16,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "version": "v0",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            13,
+            13,
+            12
+          ],
+          "n": 16,
+          "mean": 0.7916666666666666,
+          "min": 0.75,
+          "max": 0.8125
+        },
+        {
+          "version": "v1",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            15,
+            15,
+            15
+          ],
+          "n": 16,
+          "mean": 0.9375,
+          "min": 0.9375,
+          "max": 0.9375
+        },
+        {
+          "version": "v2",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            16,
+            16,
+            16
+          ],
+          "n": 16,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "version": "v1",
+          "format": "ttl",
+          "split": "anon",
+          "exact": [
+            15,
+            16,
+            15
+          ],
+          "n": 16,
+          "mean": 0.9583333333333334,
+          "min": 0.9375,
+          "max": 1.0
+        },
+        {
+          "version": "v2",
+          "format": "ttl",
+          "split": "anon",
+          "exact": [
+            15,
+            16,
+            16
+          ],
+          "n": 16,
+          "mean": 0.9791666666666666,
+          "min": 0.9375,
+          "max": 1.0
+        },
+        {
+          "version": "v1",
+          "format": "json",
+          "split": "anon",
+          "exact": [
+            16,
+            16,
+            16
+          ],
+          "n": 16,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "version": "v2",
+          "format": "json",
+          "split": "anon",
+          "exact": [
+            15,
+            15,
+            15
+          ],
+          "n": 16,
+          "mean": 0.9375,
+          "min": 0.9375,
+          "max": 0.9375
+        }
+      ]
+    },
+    {
+      "preset": "medium",
+      "cells": [
+        {
+          "version": "v0",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            8,
+            8,
+            7
+          ],
+          "n": 16,
+          "mean": 0.4791666666666667,
+          "min": 0.4375,
+          "max": 0.5
+        },
+        {
+          "version": "v1",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            8,
+            8,
+            7
+          ],
+          "n": 16,
+          "mean": 0.4791666666666667,
+          "min": 0.4375,
+          "max": 0.5
+        },
+        {
+          "version": "v2",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            7,
+            7,
+            8
+          ],
+          "n": 16,
+          "mean": 0.4583333333333333,
+          "min": 0.4375,
+          "max": 0.5
+        },
+        {
+          "version": "v1",
+          "format": "ttl",
+          "split": "real",
+          "exact": [
+            6,
+            6,
+            6
+          ],
+          "n": 16,
+          "mean": 0.375,
+          "min": 0.375,
+          "max": 0.375
+        },
+        {
+          "version": "v2",
+          "format": "ttl",
+          "split": "real",
+          "exact": [
+            6,
+            5,
+            7
+          ],
+          "n": 16,
+          "mean": 0.375,
+          "min": 0.3125,
+          "max": 0.4375
+        },
+        {
+          "version": "v1",
+          "format": "json",
+          "split": "real",
+          "exact": [
+            8,
+            7,
+            8
+          ],
+          "n": 16,
+          "mean": 0.4791666666666667,
+          "min": 0.4375,
+          "max": 0.5
+        },
+        {
+          "version": "v2",
+          "format": "json",
+          "split": "real",
+          "exact": [
+            6,
+            6,
+            7
+          ],
+          "n": 16,
+          "mean": 0.3958333333333333,
+          "min": 0.375,
+          "max": 0.4375
+        },
+        {
+          "version": "v0",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            7,
+            7,
+            7
+          ],
+          "n": 16,
+          "mean": 0.4375,
+          "min": 0.4375,
+          "max": 0.4375
+        },
+        {
+          "version": "v1",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            7,
+            7,
+            7
+          ],
+          "n": 16,
+          "mean": 0.4375,
+          "min": 0.4375,
+          "max": 0.4375
+        },
+        {
+          "version": "v2",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            8,
+            8,
+            7
+          ],
+          "n": 16,
+          "mean": 0.4791666666666667,
+          "min": 0.4375,
+          "max": 0.5
+        },
+        {
+          "version": "v1",
+          "format": "ttl",
+          "split": "anon",
+          "exact": [
+            6,
+            6,
+            7
+          ],
+          "n": 16,
+          "mean": 0.3958333333333333,
+          "min": 0.375,
+          "max": 0.4375
+        },
+        {
+          "version": "v2",
+          "format": "ttl",
+          "split": "anon",
+          "exact": [
+            6,
+            6,
+            6
+          ],
+          "n": 16,
+          "mean": 0.375,
+          "min": 0.375,
+          "max": 0.375
+        },
+        {
+          "version": "v1",
+          "format": "json",
+          "split": "anon",
+          "exact": [
+            7,
+            7,
+            7
+          ],
+          "n": 16,
+          "mean": 0.4375,
+          "min": 0.4375,
+          "max": 0.4375
+        },
+        {
+          "version": "v2",
+          "format": "json",
+          "split": "anon",
+          "exact": [
+            7,
+            6,
+            6
+          ],
+          "n": 16,
+          "mean": 0.3958333333333333,
+          "min": 0.375,
+          "max": 0.4375
+        }
+      ]
+    },
+    {
+      "preset": "hard",
+      "cells": [
+        {
+          "version": "v0",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            4,
+            5,
+            5
+          ],
+          "n": 16,
+          "mean": 0.2916666666666667,
+          "min": 0.25,
+          "max": 0.3125
+        },
+        {
+          "version": "v1",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            8,
+            8,
+            8
+          ],
+          "n": 16,
+          "mean": 0.5,
+          "min": 0.5,
+          "max": 0.5
+        },
+        {
+          "version": "v2",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            8,
+            8,
+            8
+          ],
+          "n": 16,
+          "mean": 0.5,
+          "min": 0.5,
+          "max": 0.5
+        },
+        {
+          "version": "v1",
+          "format": "ttl",
+          "split": "real",
+          "exact": [
+            7,
+            7,
+            7
+          ],
+          "n": 16,
+          "mean": 0.4375,
+          "min": 0.4375,
+          "max": 0.4375
+        },
+        {
+          "version": "v2",
+          "format": "ttl",
+          "split": "real",
+          "exact": [
+            7,
+            7,
+            7
+          ],
+          "n": 16,
+          "mean": 0.4375,
+          "min": 0.4375,
+          "max": 0.4375
+        },
+        {
+          "version": "v1",
+          "format": "json",
+          "split": "real",
+          "exact": [
+            6,
+            6,
+            6
+          ],
+          "n": 16,
+          "mean": 0.375,
+          "min": 0.375,
+          "max": 0.375
+        },
+        {
+          "version": "v2",
+          "format": "json",
+          "split": "real",
+          "exact": [
+            5,
+            6,
+            6
+          ],
+          "n": 16,
+          "mean": 0.3541666666666667,
+          "min": 0.3125,
+          "max": 0.375
+        },
+        {
+          "version": "v0",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            5,
+            5,
+            5
+          ],
+          "n": 16,
+          "mean": 0.3125,
+          "min": 0.3125,
+          "max": 0.3125
+        },
+        {
+          "version": "v1",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            6,
+            6,
+            5
+          ],
+          "n": 16,
+          "mean": 0.3541666666666667,
+          "min": 0.3125,
+          "max": 0.375
+        },
+        {
+          "version": "v2",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            6,
+            6,
+            6
+          ],
+          "n": 16,
+          "mean": 0.375,
+          "min": 0.375,
+          "max": 0.375
+        },
+        {
+          "version": "v1",
+          "format": "ttl",
+          "split": "anon",
+          "exact": [
+            5,
+            6,
+            5
+          ],
+          "n": 16,
+          "mean": 0.3333333333333333,
+          "min": 0.3125,
+          "max": 0.375
+        },
+        {
+          "version": "v2",
+          "format": "ttl",
+          "split": "anon",
+          "exact": [
+            5,
+            5,
+            5
+          ],
+          "n": 16,
+          "mean": 0.3125,
+          "min": 0.3125,
+          "max": 0.3125
+        },
+        {
+          "version": "v1",
+          "format": "json",
+          "split": "anon",
+          "exact": [
+            6,
+            6,
+            6
+          ],
+          "n": 16,
+          "mean": 0.375,
+          "min": 0.375,
+          "max": 0.375
+        },
+        {
+          "version": "v2",
+          "format": "json",
+          "split": "anon",
+          "exact": [
+            5,
+            6,
+            5
+          ],
+          "n": 16,
+          "mean": 0.3333333333333333,
+          "min": 0.3125,
+          "max": 0.375
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "category_inference__dx_x0_log__0000",
+      "type": "category_inference",
+      "preset": "easy",
+      "question": "Is Esso #2 a Mobility place?",
+      "gold": "true",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "false",
+            "false",
+            "false"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "true",
+            "true",
+            "true"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "true",
+            "true",
+            "true"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "category_inference__dx_x0_log__0003",
+      "type": "category_inference",
+      "preset": "easy",
+      "question": "Is UPS Access Point #3 an Education place?",
+      "gold": "false",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "false",
+            "false",
+            "false"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "false",
+            "false",
+            "false"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "false",
+            "false",
+            "false"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "category_inference__dx_x0_log__0006",
+      "type": "category_inference",
+      "preset": "easy",
+      "question": "Is B&b Off Licence (dunton Express) a Retail place?",
+      "gold": "true",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "true",
+            "true",
+            "true"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "true",
+            "true",
+            "true"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "true",
+            "true",
+            "true"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "category_inference__dx_x0_log__0009",
+      "type": "category_inference",
+      "preset": "easy",
+      "question": "Is Uch Hospital an Education place?",
+      "gold": "false",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "false",
+            "false",
+            "false"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "false",
+            "false",
+            "false"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "false",
+            "false",
+            "false"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "category_inference__dx_x25_shuf__0001",
+      "type": "category_inference",
+      "preset": "medium",
+      "question": "Is Iceland #2 a ParcelServices place?",
+      "gold": "false",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 2,
+          "runs": 3,
+          "answers": [
+            "false",
+            "false",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "false",
+            "false",
+            "false"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "category_inference__dx_x25_shuf__0004",
+      "type": "category_inference",
+      "preset": "medium",
+      "question": "Is Bromley Hospital a Healthcare facility?",
+      "gold": "true",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "true",
+            "true",
+            "true"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "true",
+            "true",
+            "true"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "true",
+            "true",
+            "true"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "category_inference__dx_x25_shuf__0007",
+      "type": "category_inference",
+      "preset": "medium",
+      "question": "Is Dpd Uk a Retail place?",
+      "gold": "false",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "false",
+            "false",
+            "false"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "false",
+            "false",
+            "false"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "category_inference__dx_x25_shuf__0010",
+      "type": "category_inference",
+      "preset": "medium",
+      "question": "Is Boots Pharmacy a Healthcare facility?",
+      "gold": "true",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "true",
+            "true",
+            "true"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "true",
+            "true",
+            "true"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "false",
+            "false",
+            "false"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "category_inference__dx_x100_shuf__0002",
+      "type": "category_inference",
+      "preset": "hard",
+      "question": "Is Amazon Locker - Degas a ParcelServices place?",
+      "gold": "true",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "true",
+            "true",
+            "true"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "true",
+            "true",
+            "true"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "category_inference__dx_x100_shuf__0005",
+      "type": "category_inference",
+      "preset": "hard",
+      "question": "Is InPost #6 a Healthcare facility?",
+      "gold": "false",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "false",
+            "false",
+            "false"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "false",
+            "false",
+            "false"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "category_inference__dx_x100_shuf__0008",
+      "type": "category_inference",
+      "preset": "hard",
+      "question": "Is G W Pharmaceuticals a Healthcare facility?",
+      "gold": "true",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 2,
+          "runs": 3,
+          "answers": [
+            "false",
+            "true",
+            "true"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "true",
+            "true",
+            "true"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "true",
+            "true",
+            "true"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "category_inference__dx_x100_shuf__0011",
+      "type": "category_inference",
+      "preset": "hard",
+      "question": "Is Morrisons #1 an Education place?",
+      "gold": "false",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "false",
+            "false",
+            "false"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "false",
+            "false",
+            "false"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "false",
+            "false",
+            "false"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "combined_filter__d2_x0_log__0000",
+      "type": "combined_filter",
+      "preset": "easy",
+      "question": "Which Mobility places are within Bromley?",
+      "gold": "Shell #4, Bromley Filling Station",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Shell #4, Bromley Filling Station",
+            "Shell #4, Bromley Filling Station",
+            "Shell #4, Bromley Filling Station"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Shell #4, Bromley Filling Station",
+            "Shell #4, Bromley Filling Station",
+            "Shell #4, Bromley Filling Station"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "combined_filter__d2_x0_log__0001",
+      "type": "combined_filter",
+      "preset": "easy",
+      "question": "Which Healthcare places are within Harrow and Hillingdon?",
+      "gold": "Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital",
+            "Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital",
+            "Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital",
+            "Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital",
+            "Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital",
+            "Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital",
+            "Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "combined_filter__d2_x0_log__0002",
+      "type": "combined_filter",
+      "preset": "easy",
+      "question": "Which ParcelServices places are within Wandsworth?",
+      "gold": "Balham Post Office, Tooting Post Office",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "Tooting Post Office",
+            "Tooting Post Office",
+            "Tooting Post Office"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Balham Post Office, Tooting Post Office",
+            "Balham Post Office, Tooting Post Office",
+            "Balham Post Office, Tooting Post Office"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Balham Post Office, Tooting Post Office",
+            "Balham Post Office, Tooting Post Office",
+            "Balham Post Office, Tooting Post Office"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "combined_filter__d2_x0_log__0003",
+      "type": "combined_filter",
+      "preset": "easy",
+      "question": "Which Healthcare places are within Hounslow and Richmond upon Thames?",
+      "gold": "West Middlesex University Hospital, Boots Pharmacy, Abbey Riverside Hospital",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "West Middlesex University Hospital, Abbey Riverside Hospital",
+            "West Middlesex University Hospital, Abbey Riverside Hospital",
+            "West Middlesex University Hospital, Abbey Riverside Hospital"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "West Middlesex University Hospital, Abbey Riverside Hospital, Boots Pharmacy",
+            "West Middlesex University Hospital, Abbey Riverside Hospital, Boots Pharmacy",
+            "West Middlesex University Hospital, Abbey Riverside Hospital, Boots Pharmacy"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "West Middlesex University Hospital, Abbey Riverside Hospital, Boots Pharmacy",
+            "West Middlesex University Hospital, Abbey Riverside Hospital, Boots Pharmacy",
+            "West Middlesex University Hospital, Abbey Riverside Hospital, Boots Pharmacy"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "combined_filter__d3_x25_shuf__0000",
+      "type": "combined_filter",
+      "preset": "medium",
+      "question": "Which Mobility places are within Outer London — South?",
+      "gold": "Shell #4, Spencer Road Halt railway station, Bromley Filling Station, Wimbledon Railway Station (WIM), Shell #7, Shell #9",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "",
+            "",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "combined_filter__d3_x25_shuf__0001",
+      "type": "combined_filter",
+      "preset": "medium",
+      "question": "Which Healthcare places are within Outer London — West and North West?",
+      "gold": "Acupuncture, West Middlesex University Hospital, Queen's Park Pharmacy, Optipharm, Coopers, Boots Pharmacy, Royal Brompton And Harefield Hospital, Willesden Community Hospital, Abbey Riverside Hospital, Haematology Day Care Centre @ Hillingdon Hospital",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "West Middlesex University Hospital, Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital",
+            "West Middlesex University Hospital, Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital, Abbey Riverside Hospital",
+            "West Middlesex University Hospital, Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital, Abbey Riverside Hospital"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "West Middlesex University Hospital, Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital, Abbey Riverside Hospital",
+            "West Middlesex University Hospital, Haematology Day Care Centre @ Hillingdon Hospital, Royal Brompton And Harefield Hospital, Abbey Riverside Hospital",
+            "West Middlesex University Hospital, Haematology Day Care Centre @ Hillingdon Hospital, Royal Brompton And Harefield Hospital, Abbey Riverside Hospital"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "West Middlesex University Hospital, Haematology Day Care Centre @ Hillingdon Hospital, Royal Brompton And Harefield Hospital, Abbey Riverside Hospital",
+            "West Middlesex University Hospital, Haematology Day Care Centre @ Hillingdon Hospital, Royal Brompton And Harefield Hospital, Abbey Riverside Hospital",
+            "West Middlesex University Hospital, Haematology Day Care Centre @ Hillingdon Hospital, Royal Brompton And Harefield Hospital, Abbey Riverside Hospital"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "combined_filter__d3_x25_shuf__0002",
+      "type": "combined_filter",
+      "preset": "medium",
+      "question": "Which ParcelServices places are within Inner London — West?",
+      "gold": "UPS Access Point #1, West Hampstead Post Office, Evri ParcelShop, UPS Access Point #6, Amazon Locker - Juniper, Munster Road Post Office, Post Office (Royal Hospital Chelsea), Balham Post Office, Mail Boxes Etc. UK, Tooting Post Office",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "UPS Access Point #1, UPS Access Point #6, Royal Mail Delivery Office #2, Tooting Post Office, Post Office (Royal Hospital Chelsea), Amazon Locker - Juniper, Mailability, Evri ParcelShop, Mail Boxes Etc. UK",
+            "UPS Access Point #1, UPS Access Point #6, Evri ParcelShop, Mailability, Tooting Post Office, Post Office (Royal Hospital Chelsea), Amazon Locker - Juniper, Royal Mail Delivery Office #2, Mail Boxes Etc. UK",
+            "UPS Access Point #1, UPS Access Point #6, Mail Boxes Etc. UK, Mailability, Post Office (Royal Hospital Chelsea), Tooting Post Office, Evri ParcelShop"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "Post Office (Royal Hospital Chelsea), Balham Post Office, Tooting Post Office, Munster Road Post Office, Post Office UK, West Hampstead Post Office, Mailability, Post Office-Seven Sisters Road",
+            "Post Office (Royal Hospital Chelsea), Post Office (Royal Hospital Chelsea), Balham Post Office, Tooting Post Office, West Hampstead Post Office, Post Office UK, Munster Road Post Office, Mailability, Post Office-Seven Sisters Road",
+            "Post Office (Royal Hospital Chelsea), Post Office (Royal Hospital Chelsea), Balham Post Office, Tooting Post Office, Royal Mail Delivery Office #2, Munster Road Post Office, Mailability"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "Post Office (Royal Hospital Chelsea), UPS Access Point #1, Evri ParcelShop, Royal Mail Delivery Office #2, Post Office UK, Tooting Post Office, Mailability, Post Office-Seven Sisters Road",
+            "Post Office (Royal Hospital Chelsea), Kensington and Chelsea and Hammersmith & Fulham, Evri ParcelShop, Tooting Post Office, Post Office UK, Balham Post Office, Royal Mail Delivery Office #2, Munster Road Post Office, West Hampstead Post Office, Post Office-Seven Sisters Road, UPS Access Point #2, UPS Access Point #1",
+            "Post Office (Royal Hospital Chelsea), Post Office (Royal Hospital Chelsea), Balham Post Office, Tooting Post Office, Munster Road Post Office, West Hampstead Post Office, Post Office UK, Edgware Post Office, Royal Mail Hornchurch, Royal Mail Delivery Office #2, Post Office-Seven Sisters Road, Evri ParcelShop, UPS Access Point #2, UPS Access Point #1, UPS Access Point #6, Mail Boxes Etc. UK, Amazon Locker - Juniper"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "combined_filter__d3_x25_shuf__0003",
+      "type": "combined_filter",
+      "preset": "medium",
+      "question": "Which Healthcare places are within Outer London — West and North West?",
+      "gold": "Acupuncture, West Middlesex University Hospital, Queen's Park Pharmacy, Optipharm, Coopers, Boots Pharmacy, Royal Brompton And Harefield Hospital, Willesden Community Hospital, Abbey Riverside Hospital, Haematology Day Care Centre @ Hillingdon Hospital",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital, West Middlesex University Hospital, Abbey Riverside Hospital, Willesden Community Hospital",
+            "Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital, West Middlesex University Hospital, Abbey Riverside Hospital, Willesden Community Hospital",
+            "Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital, West Middlesex University Hospital, Abbey Riverside Hospital, Willesden Community Hospital"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "Royal Brompton And Harefield Hospital, Abbey Riverside Hospital, Willesden Community Hospital, West Middlesex University Hospital, Haematology Day Care Centre @ Hillingdon Hospital",
+            "Royal Brompton And Harefield Hospital, Abbey Riverside Hospital, Haematology Day Care Centre @ Hillingdon Hospital, West Middlesex University Hospital",
+            "Royal Brompton And Harefield Hospital, Abbey Riverside Hospital, Haematology Day Care Centre @ Hillingdon Hospital, West Middlesex University Hospital"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "Abbey Riverside Hospital, West Middlesex University Hospital, Haematology Day Care Centre @ Hillingdon Hospital",
+            "Royal Brompton And Harefield Hospital, Abbey Riverside Hospital, Willesden Community Hospital, Haematology Day Care Centre @ Hillingdon Hospital, West Middlesex University Hospital",
+            "Royal Brompton And Harefield Hospital, Abbey Riverside Hospital, Haematology Day Care Centre @ Hillingdon Hospital, West Middlesex University Hospital"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "combined_filter__d3_x100_shuf__0000",
+      "type": "combined_filter",
+      "preset": "hard",
+      "question": "Which Mobility places are within Outer London — South?",
+      "gold": "Shell #4, Spencer Road Halt railway station, Bromley Filling Station, Wimbledon Railway Station (WIM), Shell #7, Shell #9",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "combined_filter__d3_x100_shuf__0001",
+      "type": "combined_filter",
+      "preset": "hard",
+      "question": "Which Healthcare places are within Outer London — West and North West?",
+      "gold": "Acupuncture, West Middlesex University Hospital, Queen's Park Pharmacy, Optipharm, Coopers, Boots Pharmacy, Royal Brompton And Harefield Hospital, Willesden Community Hospital, Abbey Riverside Hospital, Haematology Day Care Centre @ Hillingdon Hospital",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "West Middlesex University Hospital, Hillingdon Hospital, Royal Brompton And Harefield Hospital, Guys Hospital, St Michael's Hospital, Bromley Hospital, Princess Royal University Hospital, Locksbottom, Whittington Hospital, Harrow and Hillingdon, Haringey and Islington",
+            "West Middlesex University Hospital, Royal Brompton And Harefield Hospital, Guys Hospital, Princess Royal University Hospital, Locksbottom, Hillingdon Hospital, Whittington Hospital, Bromley Hospital, St Michael's Hospital, Hospital of St Thomas of Acre, Nuffield Health at St Bartholomew's Hospital, Croydon Day Hospital, Haematology Day Care Centre @ Hillingdon Hospital, Harrow and Hillingdon",
+            "West Middlesex University Hospital, Royal Brompton And Harefield Hospital, Guys Hospital, Hillingdon, Acupuncture, Boots Pharmacy, Boots #3, Boots #5"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "",
+            "",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "combined_filter__d3_x100_shuf__0002",
+      "type": "combined_filter",
+      "preset": "hard",
+      "question": "Which ParcelServices places are within Inner London — West?",
+      "gold": "UPS Access Point #1, West Hampstead Post Office, Evri ParcelShop, UPS Access Point #6, Amazon Locker - Juniper, Munster Road Post Office, Post Office (Royal Hospital Chelsea), Balham Post Office, Mail Boxes Etc. UK, Tooting Post Office",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "Evri ParcelShop, DHL Express Service Point #1, Royal Mail Delivery Office #2, Post Office #6, UPS Access Point #4",
+            "Evri ParcelShop, Royal Mail Delivery Office #2, Post Office #6, Post Office #5, UPS Access Point #4, Post Office (Royal Hospital Chelsea)",
+            "UPS Access Point #4, UPS Access Point #1, Evri ParcelShop, Royal Mail Delivery Office #2, Post Office #6, DHL Express Service Point #1, Teddington Delivery Office, Norwood Mini Market, Post Office #5, Post Office #2, Post Office-Manor Road"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "",
+            "",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "combined_filter__d3_x100_shuf__0003",
+      "type": "combined_filter",
+      "preset": "hard",
+      "question": "Which Healthcare places are within Outer London — West and North West?",
+      "gold": "Acupuncture, West Middlesex University Hospital, Queen's Park Pharmacy, Optipharm, Coopers, Boots Pharmacy, Royal Brompton And Harefield Hospital, Willesden Community Hospital, Abbey Riverside Hospital, Haematology Day Care Centre @ Hillingdon Hospital",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital, West Middlesex University Hospital, Abbey Riverside Hospital, Willesden Community Hospital, Croydon Day Hospital, Hospital Physic",
+            "Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital, West Middlesex University Hospital, Abbey Riverside Hospital",
+            "Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital, West Middlesex University Hospital, Abbey Riverside Hospital, Willesden Community Hospital, Croydon Day Hospital, Hospital Physic"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "",
+            ""
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "not_determinable__d2_x0_log__0000",
+      "type": "not_determinable",
+      "preset": "easy",
+      "question": "Which NUTS3 region is Asda Tottenham High Road within?",
+      "gold": "CANNOT_DETERMINE",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "not_determinable__d2_x0_log__0001",
+      "type": "not_determinable",
+      "preset": "easy",
+      "question": "Which NUTS3 region is Lidl #3 within?",
+      "gold": "CANNOT_DETERMINE",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "not_determinable__d2_x0_log__0002",
+      "type": "not_determinable",
+      "preset": "easy",
+      "question": "Which NUTS3 region is Modern Montessori International Ltd. within?",
+      "gold": "CANNOT_DETERMINE",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "not_determinable__d2_x0_log__0003",
+      "type": "not_determinable",
+      "preset": "easy",
+      "question": "Which NUTS3 region is Croydon Day Hospital within?",
+      "gold": "CANNOT_DETERMINE",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "not_determinable__d3_x25_shuf__0000",
+      "type": "not_determinable",
+      "preset": "medium",
+      "question": "Which NUTS2 region is Asda Tottenham High Road within?",
+      "gold": "CANNOT_DETERMINE",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "not_determinable__d3_x25_shuf__0001",
+      "type": "not_determinable",
+      "preset": "medium",
+      "question": "Which NUTS2 region is Lidl #3 within?",
+      "gold": "CANNOT_DETERMINE",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "not_determinable__d3_x25_shuf__0002",
+      "type": "not_determinable",
+      "preset": "medium",
+      "question": "Which NUTS2 region is Modern Montessori International Ltd. within?",
+      "gold": "CANNOT_DETERMINE",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "not_determinable__d3_x25_shuf__0003",
+      "type": "not_determinable",
+      "preset": "medium",
+      "question": "Which NUTS2 region is Croydon Day Hospital within?",
+      "gold": "CANNOT_DETERMINE",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "not_determinable__d4_x100_shuf__0000",
+      "type": "not_determinable",
+      "preset": "hard",
+      "question": "Which NUTS1 region is Asda Tottenham High Road within?",
+      "gold": "CANNOT_DETERMINE",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "not_determinable__d4_x100_shuf__0001",
+      "type": "not_determinable",
+      "preset": "hard",
+      "question": "Which NUTS1 region is Lidl #3 within?",
+      "gold": "CANNOT_DETERMINE",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "not_determinable__d4_x100_shuf__0002",
+      "type": "not_determinable",
+      "preset": "hard",
+      "question": "Which NUTS1 region is Modern Montessori International Ltd. within?",
+      "gold": "CANNOT_DETERMINE",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "not_determinable__d4_x100_shuf__0003",
+      "type": "not_determinable",
+      "preset": "hard",
+      "question": "Which NUTS1 region is Croydon Day Hospital within?",
+      "gold": "CANNOT_DETERMINE",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "Outer London — South",
+            "Outer London — South",
+            "Outer London — South"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "spatial_inference__d2_x0_log__0000",
+      "type": "spatial_inference",
+      "preset": "easy",
+      "question": "Which NUTS3 region is Clifton Primary School within?",
+      "gold": "Ealing",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Ealing",
+            "Ealing",
+            "Ealing"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Ealing",
+            "Ealing",
+            "Ealing"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Ealing",
+            "Ealing",
+            "Ealing"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "spatial_inference__d2_x0_log__0001",
+      "type": "spatial_inference",
+      "preset": "easy",
+      "question": "Which NUTS3 region is Sainsbury's Local #2 within?",
+      "gold": "Lambeth",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Lambeth",
+            "Lambeth",
+            "Lambeth"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Lambeth",
+            "Lambeth",
+            "Lambeth"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Lambeth",
+            "Lambeth",
+            "Lambeth"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "spatial_inference__d2_x0_log__0002",
+      "type": "spatial_inference",
+      "preset": "easy",
+      "question": "Which NUTS3 region is Coopers within?",
+      "gold": "Brent",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Brent",
+            "Brent",
+            "Brent"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Brent",
+            "Brent",
+            "Brent"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Brent",
+            "Brent",
+            "Brent"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "spatial_inference__d2_x0_log__0003",
+      "type": "spatial_inference",
+      "preset": "easy",
+      "question": "Which NUTS3 region is Sychet News Ag London within?",
+      "gold": "Tower Hamlets",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Tower Hamlets",
+            "Tower Hamlets",
+            "Tower Hamlets"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Tower Hamlets",
+            "Tower Hamlets",
+            "Tower Hamlets"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Tower Hamlets",
+            "Tower Hamlets",
+            "Tower Hamlets"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "spatial_inference__d3_x25_shuf__0000",
+      "type": "spatial_inference",
+      "preset": "medium",
+      "question": "Which NUTS2 region is Clifton Primary School within?",
+      "gold": "Outer London — West and North West",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "spatial_inference__d3_x25_shuf__0001",
+      "type": "spatial_inference",
+      "preset": "medium",
+      "question": "Which NUTS2 region is Sainsbury's Local #2 within?",
+      "gold": "Inner London — East",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "spatial_inference__d3_x25_shuf__0002",
+      "type": "spatial_inference",
+      "preset": "medium",
+      "question": "Which NUTS2 region is Coopers within?",
+      "gold": "Outer London — West and North West",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Outer London — West and North West",
+            "Outer London — West and North West",
+            "Outer London — West and North West"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 1,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "Outer London — West and North West"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "spatial_inference__d3_x25_shuf__0003",
+      "type": "spatial_inference",
+      "preset": "medium",
+      "question": "Which NUTS2 region is Sychet News Ag London within?",
+      "gold": "Inner London — East",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 2,
+          "runs": 3,
+          "answers": [
+            "Inner London — East",
+            "Inner London — East",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "spatial_inference__d4_x100_shuf__0000",
+      "type": "spatial_inference",
+      "preset": "hard",
+      "question": "Which NUTS1 region is Clifton Primary School within?",
+      "gold": "London",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "spatial_inference__d4_x100_shuf__0001",
+      "type": "spatial_inference",
+      "preset": "hard",
+      "question": "Which NUTS1 region is Sainsbury's Local #2 within?",
+      "gold": "London",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "spatial_inference__d4_x100_shuf__0002",
+      "type": "spatial_inference",
+      "preset": "hard",
+      "question": "Which NUTS1 region is Coopers within?",
+      "gold": "London",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "Outer London — West and North West",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "spatial_inference__d4_x100_shuf__0003",
+      "type": "spatial_inference",
+      "preset": "hard",
+      "question": "Which NUTS1 region is Sychet News Ag London within?",
+      "gold": "London",
+      "cells": [
+        {
+          "version": "v0",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v1",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "version": "v2",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        }
+      ]
+    }
+  ]
+}

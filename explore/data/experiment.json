@@ -1,8 +1,16 @@
 {
-  "intro": "What was run, what looked like a result, what turned out to be a bug, and what changed. Newest step last. Numbers are exact-match counts for gpt-4o-mini on the 48 real-name tasks; each task type has 12 tasks per version.",
+  "intro": "What was run, what looked like a result, what turned out to be a bug, and what changed. Newest step last. Attempts 1 and 2 are exact-match counts on the first 48-task set; attempt 3 uses the cleaned task set, with 3 runs per condition.",
   "runs": [
-    {"id": "attempt1", "label": "Attempt 1 · 27 Nov", "file": "explore/data/runs/attempt1-english.json"},
-    {"id": "attempt2", "label": "Attempt 2 · 30 Nov", "file": "explore/data/runs/attempt2-english.json"}
+    {
+      "id": "attempt1",
+      "label": "Attempt 1 · 27 Nov",
+      "file": "explore/data/runs/attempt1-english.json"
+    },
+    {
+      "id": "attempt2",
+      "label": "Attempt 2 · 30 Nov",
+      "file": "explore/data/runs/attempt2-english.json"
+    }
   ],
   "entries": [
     {
@@ -114,12 +122,53 @@
     },
     {
       "date": "2026-11-30",
+      "kind": "fix",
+      "title": "Data clean-up and 12 distinct category questions",
+      "body": [
+        "Clinic adverts (COVID test listings, slimming, homeopathy, pharmacy-run clinics, a Bulgarian-language listing), university sub-units and a hospital delivery bay are excluded by name. Clinic falls from 14 to 7 places, and convenience stores fill the gap.",
+        "Category questions no longer repeat across presets: there are 12 distinct questions, 6 true and 6 false, so always answering one way scores 50%.",
+        "The cleaner sample keeps 196 of the 300 places, so the task set changed. Attempt 3 is not comparable task-by-task with attempts 1 and 2."
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "run",
+      "title": "Attempt 3: full run, 3 runs, real and anonymised names",
+      "body": [
+        "gpt-4o-mini at temperature 0.7, 48 tasks × 3 runs × 7 conditions × real and anonymised names: 2,016 calls. The Metrics page shows this run.",
+        "Real names, English, mean of 3 runs: v0 51%, v1 66%, v2 65%. Runs differ by at most three tasks, so model randomness is small. The uncertainty that matters is the small number of tasks (12 per type)."
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "check",
+      "title": "Raw answers checked before reading the numbers",
+      "body": [
+        "Spatial misses are almost all CANNOT_DETERMINE on medium and hard tasks. In a sampled failure the three-step chain is present and the reasoner derives the answer, yet the model gave up in all 9 attempts. That is model behaviour, not a missing fact.",
+        "Combined-filter misses are empty lists, CANNOT_DETERMINE, or near-miss distractors such as a hospital in the neighbouring region. The scorer resolved every named answer."
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "finding",
+      "title": "What attempt 3 shows",
+      "body": [
+        "Definitions carry the gain; rules add nothing. v1 and v2 score the same overall (66% vs 65%), and the gain over v0 comes from category questions (56% → 97%) and from the easy tasks (75% → 100%).",
+        "The ontology does not help multi-step location chains. Spatial is 47% for v0 and 33–36% for v1/v2. Every version answers the easy two-step chains and gives up on three- and four-step chains among distractors. v0 ahead of v1 is about two tasks out of 12, so treat it as \"no help\", not as harm.",
+        "Large set answers fail everywhere. Combined filter is 33% for v1/v2, all of it from the easy tasks; medium and hard are 0% in every condition, with recall falling to 8% on hard.",
+        "No overconfidence: correct abstention is 92% for v0 and 100% with an ontology.",
+        "Plain English beats structured formats, mainly on categories. v1 scores 66% in English, 62% in JSON and 60% in Turtle. On category questions it is 97% vs 67% and 75%: given subClassOf triples, the model often answers CANNOT_DETERMINE instead of applying them.",
+        "Anonymising names does not show memorised geography. v0 is 51% with real names and 51% with IDs. With an ontology, IDs cost 3–8 points, mostly on category questions, where a real name like \"Amazon Locker\" hints at the category. The gap is about what the names mean, not about knowing London."
+      ]
+    },
+    {
+      "date": "2026-11-30",
       "kind": "next",
       "title": "Next",
       "body": [
-        "Full rerun: 7 conditions (v0, v1 and v2 in English, Turtle and JSON) × 3 runs × real and anonymised names, at temperature 0.7 so the runs can differ.",
-        "Data clean-up: some clinic rows are adverts, such as fit-to-fly COVID tests and a Bulgarian ENT listing, and the Bulgarian clinic is in 6 gold answers yet the model lists it in none. Ordinary names such as Ok-mail are missed about as often, so that alone does not prove the name is the cause. Removing them changes the 300-place sample, so the ground truth must be rebuilt.",
-        "More distinct category questions: there are four, repeated at each preset."
+        "A second, stronger model on English (v0/v1/v2), to see whether the give-up behaviour on long chains is a gpt-4o-mini limit.",
+        "More base tasks for spatial, combined filter and not determinable. Each has 4 distinct questions, so the task count, not run noise, limits what can be claimed.",
+        "Read the spatial failures by depth and distractor count separately. That is the one-dial-at-a-time sweep the design already describes."
       ]
     },
     {
