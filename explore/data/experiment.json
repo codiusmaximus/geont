@@ -20,7 +20,8 @@
       "body": [
         "Greater London ground truth: 33 boroughs, the NUTS-3, NUTS-2 and NUTS-1 regions, and 300 Overture places in 12 subcategories. Parents and adjacency are computed from the polygons, not taken from a table.",
         "Tasks come from proof chains with three dials: depth, distractors and order. Four task types × four base tasks × three presets give 48 tasks, each with an anonymised twin. Answers come from our own reasoner."
-      ]
+      ],
+      "id": "build"
     },
     {
       "date": "2026-11-27",
@@ -30,7 +31,8 @@
         "English, v0/v1/v2, one run at temperature 0: 17, 23 and 23 of 48 correct. A separate format run of v1 and v2 in Turtle and JSON scored 25, 15, 22 and 12 of 48.",
         "Read at face value, it showed four things. Definitions fix category questions (5 → 12 of 12). The ontology lowers correct abstention (9 → 7 of 12). Spatial inference is near zero everywhere (0, 0, 1). JSON is much worse than Turtle."
       ],
-      "compare": "attempt1"
+      "compare": "attempt1",
+      "id": "attempt1"
     },
     {
       "date": "2026-11-30",
@@ -39,7 +41,8 @@
       "body": [
         "Near zero across every condition usually points to a pipeline bug, not a model failure. A JSON category score of 6/12 against 12/12 in English is too big a gap for a simple category tree. v0 was told to use only the facts but was never given the category tree, so abstaining on a category question was arguably following the instruction.",
         "The plan: read the raw responses next to the answer key before interpreting anything."
-      ]
+      ],
+      "id": "review"
     },
     {
       "date": "2026-11-30",
@@ -50,7 +53,8 @@
         "Cause: a task listed the within chain but not the level of each region. The model could not tell which region was the NUTS3, so CANNOT_DETERMINE was the correct answer under our own instruction. Our reasoner got the levels from a lookup map the model never saw, so it believed the answer was derivable.",
         "This also contaminated not_determinable, which asks the same question with a link removed. Some of those correct abstentions were for the wrong reason, so the apparent overconfidence effect (9 → 7) was not real."
       ],
-      "evidence": "Facts:\nPost Office-Lea Bridge Road 333 is within Waltham Forest.\nWaltham Forest is within Redbridge and Waltham Forest.\n\nQuestion: Which NUTS-3 region is Post Office-Lea Bridge Road 333 within?\n→ {\"answer\":\"CANNOT_DETERMINE\"}      gold: Redbridge and Waltham Forest"
+      "evidence": "Facts:\nPost Office-Lea Bridge Road 333 is within Waltham Forest.\nWaltham Forest is within Redbridge and Waltham Forest.\n\nQuestion: Which NUTS-3 region is Post Office-Lea Bridge Road 333 within?\n→ {\"answer\":\"CANNOT_DETERMINE\"}      gold: Redbridge and Waltham Forest",
+      "id": "bug1"
     },
     {
       "date": "2026-11-30",
@@ -60,7 +64,8 @@
         "Each region named in a task gets one type fact, such as \"Redbridge and Waltham Forest is a NUTS3.\" Level facts for regions on the proof are part of the proof. Those that come with a distractor are not counted against the distractor dial.",
         "The reasoner now reads levels from those facts and gets no side map. A new test checks that every region in every task has its level stated, and that each spatial answer follows from the task's facts alone. Questions now say \"NUTS3 region\", the same word the facts and ontology use. The ontology in all three formats states the level order: NUTS0 > NUTS1 > NUTS2 > NUTS3 > Municipality."
       ],
-      "evidence": "Facts:\nPost Office-Lea Bridge Road 333 is within Waltham Forest.\nWaltham Forest is within Redbridge and Waltham Forest.\nWaltham Forest is a Municipality.\nRedbridge and Waltham Forest is a NUTS3.\n\nQuestion: Which NUTS3 region is Post Office-Lea Bridge Road 333 within?"
+      "evidence": "Facts:\nPost Office-Lea Bridge Road 333 is within Waltham Forest.\nWaltham Forest is within Redbridge and Waltham Forest.\nWaltham Forest is a Municipality.\nRedbridge and Waltham Forest is a NUTS3.\n\nQuestion: Which NUTS3 region is Post Office-Lea Bridge Road 333 within?",
+      "id": "fix1"
     },
     {
       "date": "2026-11-30",
@@ -70,7 +75,8 @@
         "Overture repeats chain names: 16 places called InPost, five Lidl, five Boots, five Shell, five UPS Access Point and more. Ten boroughs share a name with their NUTS3 region: Barnet, Brent, Bromley, Croydon, Ealing, Enfield, Lambeth, Tower Hamlets, Wandsworth and Westminster.",
         "Three effects. A fact like \"Lidl is within Harrow\" could not be tied to one Lidl. A correct answer could not be scored: \"Brent\" matched both the borough and the region, so it was marked wrong. And the anonymised twins (F001, U001…) never had this problem, so a real-versus-anonymised gap would have been misread as memorisation."
       ],
-      "evidence": "Barnet is a Municipality.\nBarnet is a NUTS3.        ← same name, two different regions"
+      "evidence": "Barnet is a Municipality.\nBarnet is a NUTS3.        ← same name, two different regions",
+      "id": "bug2"
     },
     {
       "date": "2026-11-30",
@@ -78,7 +84,8 @@
       "title": "Fix 2: every name the model sees is distinct",
       "body": [
         "A borough that shares a name with a NUTS region takes its official name: London Borough of Barnet, City of Westminster. Repeated place names get a neutral number in id order (Lidl #1, Lidl #2), which says nothing about location. A test checks that every real and every anonymised name is unique."
-      ]
+      ],
+      "id": "fix2"
     },
     {
       "date": "2026-11-30",
@@ -88,7 +95,8 @@
         "Every logged run stores its prompt, so each one was re-rendered with the current code and compared. 0 of 192 format-run prompts matched. The ontology files changed in the commit that recorded the run. In the version that was run, the JSON ontology listed the type names with no category tree, so the model could not know that ParcelLocker sits under ParcelServices. That explains JSON category tasks at 6/12.",
         "Action: the Turtle and JSON numbers are withdrawn and kept only in the archive. The Metrics page no longer shows them. The format comparison needs a fresh run."
       ],
-      "evidence": "prompts that match the current code\n  English v0/v1 run      96 / 144  (the v2 rows were later replaced)\n  English v2 rerun       48 / 48\n  Turtle + JSON run       0 / 192"
+      "evidence": "prompts that match the current code\n  English v0/v1 run      96 / 144  (the v2 rows were later replaced)\n  English v2 rerun       48 / 48\n  Turtle + JSON run       0 / 192",
+      "id": "bug3"
     },
     {
       "date": "2026-11-30",
@@ -97,7 +105,8 @@
       "body": [
         "v0 used to say \"Do not use outside knowledge\" and gave no category tree, so a model that abstained on \"Is Amazon Locker a Mobility place?\" was following the instruction, yet it was marked wrong. Every version now gets the same instruction, so only the ontology block differs between v0, v1 and v2."
       ],
-      "evidence": "Use ONLY the information provided for where places are and how regions are linked.\nDo not use outside knowledge about specific places or regions.\nYou may use your general understanding of what type words such as Hospital or Healthcare mean."
+      "evidence": "Use ONLY the information provided for where places are and how regions are linked.\nDo not use outside knowledge about specific places or regions.\nYou may use your general understanding of what type words such as Hospital or Healthcare mean.",
+      "id": "instr"
     },
     {
       "date": "2026-11-30",
@@ -107,7 +116,8 @@
         "Set answers respect the 12-item cap: the largest has 11. The long lists in attempt 1 were the model's extra items, not long gold lists.",
         "After all fixes, 0 of 48 answer keys changed. The fixes only added missing information, so the tasks ask the same questions with the same answers.",
         "In the new run, the only set answers the scorer could not resolve were literal CANNOT_DETERMINE replies, so scoring is no longer losing correct names."
-      ]
+      ],
+      "id": "checked"
     },
     {
       "date": "2026-11-30",
@@ -118,7 +128,8 @@
         "Spatial now has a difficulty curve: easy chains are answered, and failures cluster at depth 3–4 with 25–100 distractors, where the model gives up on the long chain. Abstention is 11–12 of 12, so no overconfidence effect. The category effect holds, but its meaning is sharper. v0 answers \"Is Stanmore Hospital a Healthcare facility?\" correctly and abstains on our coined terms (ParcelServices, Mobility). Definitions matter for vocabulary specific to the project.",
         "New and not yet trustworthy: on spatial, v0 (8/12) beats v1 (4/12) and v2 (5/12). That is 12 tasks in one run, so it waits for the repeated runs."
       ],
-      "compare": "attempt2"
+      "compare": "attempt2",
+      "id": "attempt2"
     },
     {
       "date": "2026-11-30",
@@ -128,7 +139,8 @@
         "Clinic adverts (COVID test listings, slimming, homeopathy, pharmacy-run clinics, a Bulgarian-language listing), university sub-units and a hospital delivery bay are excluded by name. Clinic falls from 14 to 7 places, and convenience stores fill the gap.",
         "Category questions no longer repeat across presets: there are 12 distinct questions, 6 true and 6 false, so always answering one way scores 50%.",
         "The cleaner sample keeps 196 of the 300 places, so the task set changed. Attempt 3 is not comparable task-by-task with attempts 1 and 2."
-      ]
+      ],
+      "id": "cleanup"
     },
     {
       "date": "2026-11-30",
@@ -137,7 +149,8 @@
       "body": [
         "gpt-4o-mini at temperature 0.7, 48 tasks × 3 runs × 7 conditions × real and anonymised names: 2,016 calls. The Metrics page shows this run.",
         "Real names, English, mean of 3 runs: v0 51%, v1 66%, v2 65%. Runs differ by at most three tasks, so model randomness is small. The uncertainty that matters is the small number of tasks (12 per type)."
-      ]
+      ],
+      "id": "attempt3"
     },
     {
       "date": "2026-11-30",
@@ -146,7 +159,8 @@
       "body": [
         "Spatial misses are almost all CANNOT_DETERMINE on medium and hard tasks. In a sampled failure the three-step chain is present and the reasoner derives the answer, yet the model gave up in all 9 attempts. That is model behaviour, not a missing fact.",
         "Combined-filter misses are empty lists, CANNOT_DETERMINE, or near-miss distractors such as a hospital in the neighbouring region. The scorer resolved every named answer."
-      ]
+      ],
+      "id": "rawcheck"
     },
     {
       "date": "2026-11-30",
@@ -159,7 +173,8 @@
         "No overconfidence: correct abstention is 92% for v0 and 100% with an ontology.",
         "Plain English beats structured formats, mainly on categories. v1 scores 66% in English, 62% in JSON and 60% in Turtle. On category questions it is 97% vs 67% and 75%: given subClassOf triples, the model often answers CANNOT_DETERMINE instead of applying them.",
         "Anonymising names does not show memorised geography. v0 is 51% with real names and 51% with IDs. With an ontology, IDs cost 3–8 points, mostly on category questions, where a real name like \"Amazon Locker\" hints at the category. The gap is about what the names mean, not about knowing London."
-      ]
+      ],
+      "id": "findings"
     },
     {
       "date": "2026-11-30",
@@ -169,7 +184,8 @@
         "A second, stronger model on English (v0/v1/v2), to see whether the give-up behaviour on long chains is a gpt-4o-mini limit.",
         "More base tasks for spatial, combined filter and not determinable. Each has 4 distinct questions, so the task count, not run noise, limits what can be claimed.",
         "Read the spatial failures by depth and distractor count separately. That is the one-dial-at-a-time sweep the design already describes."
-      ]
+      ],
+      "id": "next"
     },
     {
       "date": "2026-11-30",
@@ -179,7 +195,481 @@
         "The answer key must be built from exactly what the model sees. Any side channel, like the level map here, creates tasks that look solvable but are not.",
         "Store the prompt with every result, and re-render it before reading the numbers. That check found the stale format run in seconds.",
         "A score near zero in every condition, or a large gap between formats on an easy task, should be debugged before it is interpreted."
-      ]
+      ],
+      "id": "lessons"
     }
-  ]
+  ],
+  "diagram": {
+    "width": 1000,
+    "height": 560,
+    "nodes": [
+      {
+        "id": "out_quality",
+        "x": 20,
+        "y": 16,
+        "w": 225,
+        "h": 70,
+        "title": "Source data quality",
+        "lines": [
+          "accuracy of open POIs and",
+          "boundaries — taken as given"
+        ],
+        "scope": "out"
+      },
+      {
+        "id": "out_factgen",
+        "x": 510,
+        "y": 16,
+        "w": 225,
+        "h": 70,
+        "title": "Fact creation",
+        "lines": [
+          "extracting reliable facts from",
+          "raw data or text — taken as given"
+        ],
+        "scope": "out"
+      },
+      {
+        "id": "out_select",
+        "x": 755,
+        "y": 16,
+        "w": 225,
+        "h": 70,
+        "title": "Fact selection",
+        "lines": [
+          "which facts to hand the model;",
+          "data-lake approach B, later"
+        ],
+        "scope": "out"
+      },
+      {
+        "id": "sources",
+        "x": 20,
+        "y": 130,
+        "w": 225,
+        "h": 92,
+        "title": "Open data",
+        "lines": [
+          "Overture places, GISCO NUTS,",
+          "ONS borough boundaries"
+        ],
+        "scope": "in"
+      },
+      {
+        "id": "truth",
+        "x": 265,
+        "y": 130,
+        "w": 225,
+        "h": 92,
+        "title": "Ground truth",
+        "lines": [
+          "300 places, 61 regions;",
+          "levels, parents, adjacency",
+          "computed from geometry"
+        ],
+        "scope": "in"
+      },
+      {
+        "id": "facts",
+        "x": 510,
+        "y": 130,
+        "w": 225,
+        "h": 92,
+        "title": "Facts",
+        "lines": [
+          "direct links only: place →",
+          "borough → NUTS3 → NUTS2;",
+          "category of each place"
+        ],
+        "scope": "in"
+      },
+      {
+        "id": "tasks",
+        "x": 755,
+        "y": 130,
+        "w": 225,
+        "h": 92,
+        "title": "Task generator",
+        "lines": [
+          "proof chain + near-miss",
+          "distractors; 4 kinds × 3 levels;",
+          "real and anonymised names"
+        ],
+        "scope": "in"
+      },
+      {
+        "id": "prompt",
+        "x": 20,
+        "y": 300,
+        "w": 225,
+        "h": 92,
+        "title": "Prompt",
+        "lines": [
+          "instruction + ontology",
+          "(v0/v1/v2 × EN/TTL/JSON)",
+          "+ facts + question"
+        ],
+        "scope": "in"
+      },
+      {
+        "id": "model",
+        "x": 265,
+        "y": 300,
+        "w": 225,
+        "h": 92,
+        "title": "Model",
+        "lines": [
+          "gpt-4o-mini",
+          "3 runs at temperature 0.7"
+        ],
+        "scope": "in"
+      },
+      {
+        "id": "scoring",
+        "x": 510,
+        "y": 300,
+        "w": 225,
+        "h": 92,
+        "title": "Scoring",
+        "lines": [
+          "parse JSON, map names to ids,",
+          "exact match; F1 for lists"
+        ],
+        "scope": "in"
+      },
+      {
+        "id": "key",
+        "x": 755,
+        "y": 300,
+        "w": 225,
+        "h": 92,
+        "title": "Answer key",
+        "lines": [
+          "our reasoner on the same",
+          "facts the model sees"
+        ],
+        "scope": "in"
+      },
+      {
+        "id": "out_onto",
+        "x": 20,
+        "y": 450,
+        "w": 225,
+        "h": 92,
+        "title": "Ontology design",
+        "lines": [
+          "which concepts and rules to",
+          "model — fixed versions here"
+        ],
+        "scope": "out"
+      },
+      {
+        "id": "out_models",
+        "x": 265,
+        "y": 450,
+        "w": 225,
+        "h": 92,
+        "title": "Other models & tools",
+        "lines": [
+          "stronger models, SPARQL and",
+          "agent tools — next steps"
+        ],
+        "scope": "out"
+      },
+      {
+        "id": "results",
+        "x": 510,
+        "y": 450,
+        "w": 225,
+        "h": 92,
+        "title": "Results",
+        "lines": [
+          "Metrics page, this log,",
+          "raw logs with every prompt"
+        ],
+        "scope": "in"
+      },
+      {
+        "id": "findings",
+        "x": 755,
+        "y": 450,
+        "w": 225,
+        "h": 92,
+        "title": "Findings · attempt 3",
+        "lines": [
+          "definitions help (51→66%), rules",
+          "add nothing; English beats",
+          "TTL/JSON; no overconfidence"
+        ],
+        "scope": "in"
+      }
+    ],
+    "edges": [
+      {
+        "points": [
+          [
+            245,
+            176.0
+          ],
+          [
+            265,
+            176.0
+          ]
+        ]
+      },
+      {
+        "points": [
+          [
+            490,
+            176.0
+          ],
+          [
+            510,
+            176.0
+          ]
+        ]
+      },
+      {
+        "points": [
+          [
+            735,
+            176.0
+          ],
+          [
+            755,
+            176.0
+          ]
+        ]
+      },
+      {
+        "points": [
+          [
+            867.5,
+            222
+          ],
+          [
+            867.5,
+            300
+          ]
+        ]
+      },
+      {
+        "points": [
+          [
+            800,
+            222
+          ],
+          [
+            800,
+            261
+          ],
+          [
+            132.5,
+            261
+          ],
+          [
+            132.5,
+            300
+          ]
+        ]
+      },
+      {
+        "points": [
+          [
+            245,
+            346.0
+          ],
+          [
+            265,
+            346.0
+          ]
+        ]
+      },
+      {
+        "points": [
+          [
+            490,
+            346.0
+          ],
+          [
+            510,
+            346.0
+          ]
+        ]
+      },
+      {
+        "points": [
+          [
+            755,
+            346.0
+          ],
+          [
+            735,
+            346.0
+          ]
+        ]
+      },
+      {
+        "points": [
+          [
+            622.5,
+            392
+          ],
+          [
+            622.5,
+            450
+          ]
+        ]
+      },
+      {
+        "points": [
+          [
+            735,
+            496.0
+          ],
+          [
+            755,
+            496.0
+          ]
+        ]
+      },
+      {
+        "points": [
+          [
+            132.5,
+            86
+          ],
+          [
+            132.5,
+            130
+          ]
+        ],
+        "dashed": true
+      },
+      {
+        "points": [
+          [
+            622.5,
+            86
+          ],
+          [
+            622.5,
+            130
+          ]
+        ],
+        "dashed": true
+      },
+      {
+        "points": [
+          [
+            867.5,
+            86
+          ],
+          [
+            867.5,
+            130
+          ]
+        ],
+        "dashed": true
+      },
+      {
+        "points": [
+          [
+            132.5,
+            450
+          ],
+          [
+            132.5,
+            392
+          ]
+        ],
+        "dashed": true
+      },
+      {
+        "points": [
+          [
+            377.5,
+            450
+          ],
+          [
+            377.5,
+            392
+          ]
+        ],
+        "dashed": true
+      }
+    ],
+    "marks": [
+      {
+        "node": "truth",
+        "label": "D1",
+        "kind": "bug",
+        "text": "Advert rows in the place sample (COVID-test clinics, university departments)",
+        "entry": "cleanup"
+      },
+      {
+        "node": "facts",
+        "label": "B1",
+        "kind": "bug",
+        "text": "Facts never said which region is a NUTS3, so level questions were unanswerable",
+        "entry": "bug1"
+      },
+      {
+        "node": "key",
+        "label": "B1",
+        "kind": "bug",
+        "text": "The answer key read region levels from a map the model never saw",
+        "entry": "bug1"
+      },
+      {
+        "node": "tasks",
+        "label": "D2",
+        "kind": "bug",
+        "text": "Only 4 category questions, repeated across levels and mostly true",
+        "entry": "cleanup"
+      },
+      {
+        "node": "tasks",
+        "label": "✓",
+        "kind": "check",
+        "text": "Set answers respect the 12-item cap; no answer key changed after the fixes",
+        "entry": "checked"
+      },
+      {
+        "node": "prompt",
+        "label": "B2",
+        "kind": "bug",
+        "text": "Repeated names (16 × InPost, Barnet borough vs Barnet NUTS3) made facts ambiguous",
+        "entry": "bug2"
+      },
+      {
+        "node": "prompt",
+        "label": "B4",
+        "kind": "bug",
+        "text": "v0 was told not to use outside knowledge, so it could not read category words",
+        "entry": "instr"
+      },
+      {
+        "node": "scoring",
+        "label": "B2",
+        "kind": "bug",
+        "text": "A correct answer like \"Brent\" matched two regions and was marked wrong",
+        "entry": "bug2"
+      },
+      {
+        "node": "scoring",
+        "label": "✓",
+        "kind": "check",
+        "text": "Raw answers read before the numbers: spatial misses are real give-ups",
+        "entry": "rawcheck"
+      },
+      {
+        "node": "results",
+        "label": "B3",
+        "kind": "bug",
+        "text": "Turtle/JSON scores came from out-of-date prompts (0 of 192 matched the code)",
+        "entry": "bug3"
+      }
+    ]
+  }
 }

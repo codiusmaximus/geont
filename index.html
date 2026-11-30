@@ -188,6 +188,24 @@
     table.metrics.types { max-width: 900px; margin: 6px 0; }
     table.metrics.types td:not(:first-child) { white-space: nowrap; }
     details { margin: 8px 0; } summary { cursor: pointer; color: var(--muted); font: 12px var(--mono); }
+    .diagram { max-width: 1000px; overflow-x: auto; margin: 6px 0 4px; }
+    .diagram svg { width: 100%; min-width: 760px; height: auto; display: block; }
+    .d-node rect { fill: white; stroke: #44403c; stroke-width: 1.4; }
+    .d-node.out rect { fill: transparent; stroke: #a8a29e; stroke-dasharray: 6 4; }
+    .d-title { font: 600 13px var(--mono); fill: var(--ink); }
+    .d-node.out .d-title { fill: var(--muted); font-weight: 500; }
+    .d-line { font: 11.5px var(--sans); fill: var(--muted); }
+    .d-mark { cursor: pointer; }
+    .d-mark text { font: 600 11px var(--mono); fill: white; pointer-events: none; }
+    .d-mark:hover rect, .d-mark:focus rect { stroke: var(--ink); stroke-width: 2; }
+    .d-legend { flex-wrap: wrap; align-items: center; }
+    .d-legend svg { vertical-align: -2px; margin-right: 5px; }
+    .d-list { list-style: none; padding: 0; margin: 4px 0 18px; max-width: 90ch; }
+    .d-list li { margin: 3px 0; }
+    .d-list button { text-decoration: none; color: var(--ink); }
+    .d-list button:hover b { text-decoration: underline; }
+    .d-pill { display: inline-block; min-width: 26px; text-align: center; color: white; border-radius: 99px; font: 600 11px/18px var(--mono); padding: 0 6px; margin-right: 8px; }
+    .log > li.flash { background: #fdf6e3; transition: background 0.3s; }
     @media (max-width: 800px) {
       .split, #map-view { grid-template-columns: 1fr; }
       .chips { display: none; }
@@ -301,6 +319,7 @@
     <section id="experiment" hidden>
       <h2>Experiment log</h2>
       <p id="exp-intro" class="muted"></p>
+      <div id="exp-diagram"></div>
       <div id="exp-compare"></div>
       <ol class="log" id="exp-log"></ol>
     </section>
@@ -984,6 +1003,7 @@ Respond with JSON only: {"answer": <bool | string | list of names | "CANNOT_DETE
     async function loadExperiment() {
       const log = await fetch("explore/data/experiment.json?t=" + Date.now()).then((response) => response.json());
       document.getElementById("exp-intro").textContent = log.intro;
+      if (log.diagram) document.getElementById("exp-diagram").innerHTML = systemDiagram(log.diagram, log.entries);
       const runs = {};
       for (const run of log.runs) {
         const response = await fetch(run.file + "?t=" + Date.now());
@@ -994,9 +1014,72 @@ Respond with JSON only: {"answer": <bool | string | list of names | "CANNOT_DETE
         const body = entry.body.map((text) => `<p>${inline(text)}</p>`).join("");
         const evidence = entry.evidence ? `<pre>${escapeText(entry.evidence)}</pre>` : "";
         const scores = entry.compare && runs[entry.compare] ? versionLine(runs[entry.compare].summary) : "";
-        return `<li class="k-${entry.kind}"><div class="meta">${entry.date} · <b>${KIND_LABEL[entry.kind] || entry.kind}</b></div><h3>${escapeText(entry.title)}</h3>${body}${scores}${evidence}</li>`;
+        return `<li class="k-${entry.kind}"${entry.id ? ` id="e-${entry.id}"` : ""}><div class="meta">${entry.date} · <b>${KIND_LABEL[entry.kind] || entry.kind}</b></div><h3>${escapeText(entry.title)}</h3>${body}${scores}${evidence}</li>`;
       }).join("");
     }
+
+    const MARK_COLOR = { bug: "#9f2d2d", check: "#2f6b4f" };
+
+    function systemDiagram(spec, entries) {
+      const titleOf = Object.fromEntries(entries.filter((entry) => entry.id).map((entry) => [entry.id, entry.title]));
+      const byId = Object.fromEntries(spec.nodes.map((node) => [node.id, node]));
+      const edges = spec.edges.map((edge) => {
+        const points = edge.points.map(([x, y]) => `${x},${y}`).join(" ");
+        return `<polyline points="${points}" fill="none" stroke="${edge.dashed ? "#a8a29e" : "#44403c"}" stroke-width="1.4"${edge.dashed ? ' stroke-dasharray="5 4"' : ""} marker-end="url(#${edge.dashed ? "arrow-out" : "arrow-in"})"/>`;
+      }).join("");
+      const nodes = spec.nodes.map((node) => {
+        const out = node.scope === "out";
+        const lines = node.lines.map((line, index) =>
+          `<text x="${node.x + 12}" y="${node.y + 40 + index * 15}" class="d-line">${escapeText(line)}</text>`).join("");
+        return `<g class="d-node${out ? " out" : ""}"><rect x="${node.x}" y="${node.y}" width="${node.w}" height="${node.h}" rx="8"/>`
+          + `<text x="${node.x + 12}" y="${node.y + 22}" class="d-title">${escapeText(node.title)}</text>${lines}</g>`;
+      }).join("");
+      const perNode = {};
+      const marks = spec.marks.map((mark) => {
+        const node = byId[mark.node];
+        const index = (perNode[mark.node] = (perNode[mark.node] || 0) + 1) - 1;
+        const width = mark.label.length > 1 ? 30 : 22;
+        const x = node.x + node.w - 10 - (index + 1) * (width + 4) + 4;
+        const y = node.y - 10;
+        const tip = `${mark.label} · ${mark.text}${titleOf[mark.entry] ? ` → ${titleOf[mark.entry]}` : ""}`;
+        return `<g class="d-mark" data-entry="${mark.entry}" tabindex="0" role="button"><title>${escapeText(tip)}</title>`
+          + `<rect x="${x}" y="${y}" width="${width}" height="20" rx="10" fill="${MARK_COLOR[mark.kind] || "#1c1917"}"/>`
+          + `<text x="${x + width / 2}" y="${y + 14}" text-anchor="middle">${escapeText(mark.label)}</text></g>`;
+      }).join("");
+      const defs = `<defs>
+        <marker id="arrow-in" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44403c"/></marker>
+        <marker id="arrow-out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a8a29e"/></marker>
+      </defs>`;
+      const legend = `<div class="legend d-legend">
+        <span><svg width="26" height="12"><rect x="1" y="1" width="24" height="10" rx="3" fill="white" stroke="#44403c"/></svg>in this experiment</span>
+        <span><svg width="26" height="12"><rect x="1" y="1" width="24" height="10" rx="3" fill="none" stroke="#a8a29e" stroke-dasharray="4 3"/></svg>outside its scope, taken as given</span>
+        <span><i style="background:${MARK_COLOR.bug};border-radius:99px"></i>problem found here</span>
+        <span><i style="background:${MARK_COLOR.check};border-radius:99px"></i>checked, fine</span>
+      </div>`;
+      const stageName = (id) => (byId[id] || {}).title || id;
+      const list = spec.marks.map((mark) =>
+        `<li><button type="button" class="link d-jump" data-entry="${mark.entry}"><span class="d-pill" style="background:${MARK_COLOR[mark.kind]}">${escapeText(mark.label)}</span><b>${escapeText(stageName(mark.node))}</b> — ${escapeText(mark.text)}</button></li>`).join("");
+      return `<h3>How the experiment works, and where it broke</h3>${legend}
+        <div class="diagram"><svg viewBox="0 0 ${spec.width} ${spec.height}" role="img" aria-label="Pipeline from open data to findings, with the stages where problems were found">${defs}${edges}${nodes}${marks}</svg></div>
+        <p class="muted">Click a marker, or a line below, to jump to its entry in the log.</p>
+        <ul class="d-list">${list}</ul>`;
+    }
+
+    function jumpToEntry(id) {
+      const target = document.getElementById("e-" + id);
+      if (!target) return;
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      target.classList.add("flash");
+      setTimeout(() => target.classList.remove("flash"), 1600);
+    }
+    document.getElementById("exp-diagram").addEventListener("click", (event) => {
+      const hit = event.target.closest("[data-entry]");
+      if (hit) jumpToEntry(hit.dataset.entry);
+    });
+    document.getElementById("exp-diagram").addEventListener("keydown", (event) => {
+      const hit = event.target.closest(".d-mark");
+      if (hit && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); jumpToEntry(hit.dataset.entry); }
+    });
 
     function inline(text) {
       return escapeText(text).replace(/\b(CANNOT_DETERMINE|CONTRADICTION|NUTS[0-3]|not_determinable)\b/g, '<span class="kbd">$1</span>');
