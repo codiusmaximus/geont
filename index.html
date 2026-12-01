@@ -172,7 +172,14 @@
     .k-build { --k: #57534e; } .k-run { --k: #1d4e89; } .k-review { --k: #8c6a3d; }
     .k-bug { --k: #9f2d2d; } .k-fix { --k: #2f6b4f; } .k-check { --k: #2f6b4f; }
     .k-next { --k: #6d597a; } .k-lesson { --k: #1c1917; }
-    .k-finding { --k: #1d4e89; }
+    .k-finding, .k-result { --k: #1d4e89; } .k-found { --k: #b7791f; }
+    .log .change { border-left: 2px solid var(--k, var(--muted)); padding: 2px 0 2px 10px; margin: 8px 0; }
+    .log .change span { display: block; font: 11px/1.4 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .log p.bullet { margin: 3px 0 3px 2px; }
+    .log details { margin: 6px 0; }
+    .d-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4px 28px; max-width: 1000px; margin: 4px 0 18px; }
+    .d-group .label { font: 11px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 6px 0 2px; }
+    .d-pill.open { background: white; border: 1.5px dashed; line-height: 15px; }
     table.compare td, table.compare th { text-align: right; padding-right: 14px; }
     table.compare td:first-child, table.compare th:first-child { text-align: left; }
     table.compare .up { color: #2f6b4f; } table.compare .down { color: #9f2d2d; }
@@ -320,7 +327,6 @@
       <h2>Experiment log</h2>
       <p id="exp-intro" class="muted"></p>
       <div id="exp-diagram"></div>
-      <div id="exp-compare"></div>
       <ol class="log" id="exp-log"></ol>
     </section>
   </main>
@@ -1037,7 +1043,7 @@ Respond with JSON only: {"answer": <bool | string | list of names | "CANNOT_DETE
       return `<div class="metric-row"><span>${label}</span><span class="bar"><span style="width:${pct}%"></span></span><span>${row.exact}/${row.n}</span></div>`;
     }
 
-    const KIND_LABEL = { build: "Build", run: "Run", review: "Review", bug: "Bug", fix: "Fix", check: "Checked", next: "Next", lesson: "Lesson", finding: "Finding" };
+    const KIND_LABEL = { build: "Built", run: "Run", review: "Review", bug: "Bug", found: "Discovery", fix: "Fix", check: "Checked", result: "Result", finding: "Result", next: "Next", lesson: "Lessons" };
 
     async function loadExperiment() {
       const log = await fetch("explore/data/experiment.json?t=" + Date.now()).then((response) => response.json());
@@ -1048,16 +1054,19 @@ Respond with JSON only: {"answer": <bool | string | list of names | "CANNOT_DETE
         const response = await fetch(run.file + "?t=" + Date.now());
         if (response.ok) runs[run.id] = { ...run, summary: await response.json() };
       }
-      document.getElementById("exp-compare").innerHTML = compareTable(log.runs.map((run) => runs[run.id]).filter(Boolean));
+      const compare = compareTable(log.runs.map((run) => runs[run.id]).filter(Boolean));
       document.getElementById("exp-log").innerHTML = log.entries.map((entry) => {
-        const body = entry.body.map((text) => `<p>${inline(text)}</p>`).join("");
-        const evidence = entry.evidence ? `<pre>${escapeText(entry.evidence)}</pre>` : "";
+        const body = entry.body.map((text) => `<p${text.startsWith("•") ? ' class="bullet"' : ""}>${inline(text)}</p>`).join("");
+        const change = entry.change ? `<p class="change"><span>Changed</span>${inline(entry.change)}</p>` : "";
+        const evidence = entry.evidence ? `<details><summary>Example</summary><pre>${escapeText(entry.evidence)}</pre></details>` : "";
         const scores = entry.compare && runs[entry.compare] ? versionLine(runs[entry.compare].summary) : "";
-        return `<li class="k-${entry.kind}"${entry.id ? ` id="e-${entry.id}"` : ""}><div class="meta">${entry.date} · <b>${KIND_LABEL[entry.kind] || entry.kind}</b></div><h3>${escapeText(entry.title)}</h3>${body}${scores}${evidence}</li>`;
+        const table = entry.compareTable && compare ? `<details><summary>Attempt 1 → 2, by kind of question</summary>${compare}</details>` : "";
+        return `<li class="k-${entry.kind}"${entry.id ? ` id="e-${entry.id}"` : ""}><div class="meta">${entry.date} · <b>${KIND_LABEL[entry.kind] || entry.kind}</b></div><h3>${escapeText(entry.title)}</h3>${body}${change}${scores}${evidence}${table}</li>`;
       }).join("");
     }
 
-    const MARK_COLOR = { bug: "#9f2d2d", check: "#2f6b4f" };
+    const MARK_COLOR = { bug: "#9f2d2d", found: "#b7791f", open: "#b7791f", check: "#2f6b4f" };
+    const MARK_GROUPS = [["bug", "Bugs we fixed"], ["found", "Discoveries along the way"], ["open", "Open questions"], ["check", "Checks"]];
 
     function systemDiagram(spec, entries) {
       const titleOf = Object.fromEntries(entries.filter((entry) => entry.id).map((entry) => [entry.id, entry.title]));
@@ -1076,14 +1085,19 @@ Respond with JSON only: {"answer": <bool | string | list of names | "CANNOT_DETE
       const perNode = {};
       const marks = spec.marks.map((mark) => {
         const node = byId[mark.node];
-        const index = (perNode[mark.node] = (perNode[mark.node] || 0) + 1) - 1;
         const width = mark.label.length > 1 ? 30 : 22;
-        const x = node.x + node.w - 10 - (index + 1) * (width + 4) + 4;
+        // Markers stack leftwards from the box's top-right corner, each after the one before.
+        const used = perNode[mark.node] || 0;
+        perNode[mark.node] = used + width + 4;
+        const x = node.x + node.w - 10 - used - width;
         const y = node.y - 10;
         const tip = `${mark.label} · ${mark.text}${titleOf[mark.entry] ? ` → ${titleOf[mark.entry]}` : ""}`;
         return `<g class="d-mark" data-entry="${mark.entry}" tabindex="0" role="button"><title>${escapeText(tip)}</title>`
-          + `<rect x="${x}" y="${y}" width="${width}" height="20" rx="10" fill="${MARK_COLOR[mark.kind] || "#1c1917"}"/>`
-          + `<text x="${x + width / 2}" y="${y + 14}" text-anchor="middle">${escapeText(mark.label)}</text></g>`;
+          + (mark.kind === "open"
+            ? `<rect x="${x}" y="${y}" width="${width}" height="20" rx="10" fill="white" stroke="${MARK_COLOR.open}" stroke-width="1.5" stroke-dasharray="3 2"/>`
+              + `<text x="${x + width / 2}" y="${y + 14}" text-anchor="middle" style="fill:${MARK_COLOR.open}">${escapeText(mark.label)}</text></g>`
+            : `<rect x="${x}" y="${y}" width="${width}" height="20" rx="10" fill="${MARK_COLOR[mark.kind] || "#1c1917"}"/>`
+              + `<text x="${x + width / 2}" y="${y + 14}" text-anchor="middle">${escapeText(mark.label)}</text></g>`);
       }).join("");
       const defs = `<defs>
         <marker id="arrow-in" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44403c"/></marker>
@@ -1092,16 +1106,26 @@ Respond with JSON only: {"answer": <bool | string | list of names | "CANNOT_DETE
       const legend = `<div class="legend d-legend">
         <span><svg width="26" height="12"><rect x="1" y="1" width="24" height="10" rx="3" fill="white" stroke="#44403c"/></svg>in this experiment</span>
         <span><svg width="26" height="12"><rect x="1" y="1" width="24" height="10" rx="3" fill="none" stroke="#a8a29e" stroke-dasharray="4 3"/></svg>outside its scope, taken as given</span>
-        <span><i style="background:${MARK_COLOR.bug};border-radius:99px"></i>problem found here</span>
-        <span><i style="background:${MARK_COLOR.check};border-radius:99px"></i>checked, fine</span>
+        <span><i style="background:${MARK_COLOR.bug};border-radius:99px"></i>bug</span>
+        <span><i style="background:${MARK_COLOR.found};border-radius:99px"></i>discovery</span>
+        <span><i style="background:white;border:1.5px dashed ${MARK_COLOR.open};border-radius:99px"></i>open question</span>
+        <span><i style="background:${MARK_COLOR.check};border-radius:99px"></i>check</span>
       </div>`;
       const stageName = (id) => (byId[id] || {}).title || id;
-      const list = spec.marks.map((mark) =>
-        `<li><button type="button" class="link d-jump" data-entry="${mark.entry}"><span class="d-pill" style="background:${MARK_COLOR[mark.kind]}">${escapeText(mark.label)}</span><b>${escapeText(stageName(mark.node))}</b> — ${escapeText(mark.text)}</button></li>`).join("");
-      return `<h3>How the experiment works, and where it broke</h3>${legend}
-        <div class="diagram"><svg viewBox="0 0 ${spec.width} ${spec.height}" role="img" aria-label="Pipeline from open data to findings, with the stages where problems were found">${defs}${edges}${nodes}${marks}</svg></div>
-        <p class="muted">Click a marker, or a line below, to jump to its entry in the log.</p>
-        <ul class="d-list">${list}</ul>`;
+      const pill = (mark) => mark.kind === "open"
+        ? `<span class="d-pill open" style="color:${MARK_COLOR.open};border-color:${MARK_COLOR.open}">${escapeText(mark.label)}</span>`
+        : `<span class="d-pill" style="background:${MARK_COLOR[mark.kind]}">${escapeText(mark.label)}</span>`;
+      const seen = new Set();
+      const groups = MARK_GROUPS.map(([kind, title]) => {
+        const items = spec.marks.filter((mark) => mark.kind === kind && !seen.has(mark.label + mark.text) && seen.add(mark.label + mark.text));
+        if (!items.length) return "";
+        return `<div class="d-group"><div class="label">${escapeText(title)}</div><ul class="d-list">${items.map((mark) =>
+          `<li><button type="button" class="link d-jump" data-entry="${mark.entry}">${pill(mark)}${escapeText(mark.text)} <span class="muted">· ${escapeText(stageName(mark.node))}</span></button></li>`).join("")}</ul></div>`;
+      }).join("");
+      return `<h3>How the experiment works, and what we found along the way</h3>${legend}
+        <div class="diagram"><svg viewBox="0 0 ${spec.width} ${spec.height}" role="img" aria-label="Pipeline from open data to findings, with the stages where bugs and discoveries were found">${defs}${edges}${nodes}${marks}</svg></div>
+        <p class="muted">Click a marker or a line below to jump to its entry.</p>
+        <div class="d-groups">${groups}</div>`;
     }
 
     function jumpToEntry(id) {
