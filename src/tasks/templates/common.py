@@ -50,7 +50,7 @@ def region_at_depth(muni_id: str, depth: int, world: World) -> str:
 
 def answer_with(facts: list[list[str]], world: World) -> Reasoner:
     triples = [tuple(fact) for fact in facts]
-    return Reasoner([*triples, *world.ontology_facts], world.levels)
+    return Reasoner([*triples, *world.ontology_facts])
 
 
 def label(entity_id: str, anonymised: bool, world: World) -> str:

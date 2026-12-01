@@ -1,8 +1,8 @@
 {
-  "sha": "af86089",
+  "sha": "e679bb9",
   "dirty": true,
   "date": "2026-12-01",
-  "tests": "26 passed in 3.10s",
+  "tests": "27 passed in 2.80s",
   "tests_ok": true,
   "study_area": "Greater London",
   "tasks": 48,

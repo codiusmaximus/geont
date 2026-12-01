@@ -88,7 +88,23 @@ def _model_info(rows: list[dict]) -> list[dict]:
     return info
 
 
+def drop_duplicates(rows: list[dict]) -> tuple[list[dict], list[str]]:
+    """Count each question once per difficulty. Two different starting places can lead the
+    generator to the same question and answer; the later task id is dropped."""
+    first: dict[tuple, str] = {}
+    dropped: set[str] = set()
+    for row in sorted(rows, key=lambda item: item["task_id"]):
+        if row["split"] != "real":
+            continue
+        key = (row["type"], row["preset"], row["question"], json.dumps(row["gold"], sort_keys=True))
+        owner = first.setdefault(key, row["task_id"])
+        if owner != row["task_id"]:
+            dropped.add(row["task_id"])
+    return [row for row in rows if row["task_id"] not in dropped], sorted(dropped)
+
+
 def aggregate(rows: list[dict], entities: dict) -> dict:
+    rows, dropped = drop_duplicates(rows)
     n_runs = max(row["run_index"] for row in rows) + 1
     present = {(row["version"], row["format"]) for row in rows}
     conditions = [(v, f) for f in FORMATS for v in VERSIONS if (v, f) in present]
@@ -132,6 +148,7 @@ def aggregate(rows: list[dict], entities: dict) -> dict:
     run_ids = sorted({row["run_id"] for row in rows})
     return {
         "models": _model_info(rows),
+        "dropped_duplicates": dropped,
         "model": first["model"],
         "temperature": first["temperature"],
         "n_runs": n_runs,

@@ -155,3 +155,26 @@ def test_every_version_gets_the_same_instruction():
         assert "No inference rules" not in render_prompt(task, "v1", fmt, entities)
     instruction = lambda prompt: prompt.split("\n", 1)[1].split("\n\n", 1)[0]
     assert instruction(prompts["v0"]) == instruction(prompts["v1"]) == instruction(prompts["v2"])
+
+
+def test_scorer_tolerates_formatting_but_not_wrong_answers():
+    from src.eval.score import _key
+
+    entities = _entities()
+    for field in ("name", "anon"):
+        keys = [_key(record[field]) for record in entities.values()]
+        assert len(keys) == len(set(keys)), f"two {field}s look the same to the scorer"
+    spatial = _task("spatial_inference__d3_x25_shuf__0000")
+    gold_name = entities[spatial["answer"]]["name"]
+    loose = gold_name.replace("—", "-").lower()
+    assert score_task(spatial, json.dumps({"answer": loose}), entities)["exact"] == 1
+    missing = _task("not_determinable__d2_x0_log__0000")
+    for text in ("Cannot determine", "cannot_determine", "CANNOT DETERMINE."):
+        assert score_task(missing, json.dumps({"answer": text}), entities)["exact"] == 1
+    assert score_task(missing, json.dumps({"answer": "CONTRADICTION"}), entities)["exact"] == 0
+    category = _task("category_inference__dx_x0_log__0000")
+    word = "yes" if category["answer"] else "no"
+    assert score_task(category, json.dumps({"answer": word}), entities)["exact"] == 1
+    combined = _task("combined_filter__d2_x0_log__0000")
+    joined = ", ".join(entities[item]["name"] for item in combined["answer"])
+    assert score_task(combined, json.dumps({"answer": joined}), entities)["exact"] == 1

@@ -37,7 +37,7 @@ def score_task(task: dict, text: str, entities: dict) -> dict:
         return {"parsed": True, "exact": exact, "precision": None, "recall": None, "f1": None, "predicted": predicted}
     resolved = _resolve(predicted, entities, mentioned)
     if kind in {"CANNOT_DETERMINE", "CONTRADICTION"} or gold in {"CANNOT_DETERMINE", "CONTRADICTION"}:
-        exact = int(str(predicted).strip() == str(gold))
+        exact = int(_as_token(predicted) == str(gold))
     else:
         exact = int(resolved == gold or str(predicted).strip() == str(gold))
     return {"parsed": True, "exact": exact, "precision": None, "recall": None, "f1": None, "predicted": predicted}
@@ -45,7 +45,7 @@ def score_task(task: dict, text: str, entities: dict) -> dict:
 
 def _score_set(gold: list, predicted, entities: dict, mentioned: set[str]) -> dict:
     if isinstance(predicted, str):
-        predicted = [predicted]
+        predicted = _split_joined(predicted, entities, mentioned)
     if not isinstance(predicted, list):
         return {"parsed": True, "exact": 0, "precision": 0.0, "recall": 0.0, "f1": 0.0, "predicted": predicted}
     gold_ids = set(gold)
@@ -70,9 +70,33 @@ def _score_set(gold: list, predicted, entities: dict, mentioned: set[str]) -> di
 def _as_bool(value):
     if isinstance(value, bool):
         return value
-    if isinstance(value, str) and value.strip().casefold() in {"true", "false"}:
-        return value.strip().casefold() == "true"
+    if isinstance(value, str) and value.strip().casefold() in {"true", "false", "yes", "no"}:
+        return value.strip().casefold() in {"true", "yes"}
     return None
+
+
+def _as_token(value) -> str:
+    """CANNOT_DETERMINE however it is written: "Cannot determine", "cannot_determine.", ..."""
+    return re.sub(r"[^A-Z]+", "_", str(value).upper()).strip("_")
+
+
+def _split_joined(text: str, entities: dict, mentioned: set[str]) -> list[str]:
+    """One string holding a comma-joined list becomes that list, but only when the whole
+    string is not itself a name and every part is one (some names contain commas)."""
+    if _resolve(text, entities, mentioned) or "," not in text:
+        return [text]
+    parts = [part.strip() for part in text.split(",") if part.strip()]
+    if all(_resolve(part, entities, mentioned) for part in parts):
+        return parts
+    return [text]
+
+
+_DASHES = str.maketrans({"\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2013": "-", "\u2014": "-", "\u2212": "-"})
+
+
+def _key(text: str) -> str:
+    """Compare names ignoring case, extra spaces, and which dash was typed."""
+    return " ".join(text.translate(_DASHES).casefold().replace(" - ", "-").replace("-", " - ").split())
 
 
 def _mentioned(task: dict) -> set[str]:
@@ -90,11 +114,11 @@ def _resolve(value, entities: dict, mentioned: set[str] | None = None) -> str | 
     text = " ".join(value.strip().split())
     if text in entities:
         return text
-    folded = text.casefold()
+    folded = _key(text)
     hits = [
         entity_id
         for entity_id, record in entities.items()
-        if record.get("name", "").casefold() == folded or record.get("anon", "").casefold() == folded
+        if _key(record.get("name", "")) == folded or _key(record.get("anon", "")) == folded
     ]
     if mentioned:
         on_sheet = [entity_id for entity_id in hits if entity_id in mentioned]

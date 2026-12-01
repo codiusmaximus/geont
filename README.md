@@ -4,6 +4,18 @@ Does giving an LLM a geospatial ontology, and refining that ontology's design, i
 
 This README is both the **project proposal** and the **build spec**. Sections marked *Spec* define what the code must do.
 
+## Status (1 Dec 2026)
+
+What has been built and run, where it departs from the spec below. Results, the experiment log and a diagram of the pipeline are in the explorer (`index.html`, or https://codiusmaximus.github.io/geont/).
+
+- **Tasks:** 4 of the 11 task types in §6 (spatial inference, category inference, combined filter, not determinable), 4 base questions per type, 3 presets. One combined-filter question is generated twice at medium and hard; the aggregator counts it once, leaving 46 tasks. Each task has an anonymised twin.
+- **Prompts:** `render_prompt(task, version, fmt, entities)` in `src/ontology/render.py`. The layout dial (§3.4) is not built. The instruction is identical for v0, v1 and v2 and states that each place has exactly one type.
+- **Models run:** gpt-4o-mini (temperature 0.7) and gpt-5.2 (no temperature; `reasoning_effort=medium`), each on v0/v1/v2 in English and v1/v2 in Turtle and JSON, with real and anonymised names, 3 runs. Only the OpenAI adapter exists.
+- **Scoring:** names are matched ignoring case, spacing and dash style; any spelling of CANNOT_DETERMINE, yes/no for booleans, a one-item list for a single value, and a list written as one string are accepted. `src.eval.aggregate --rescore` scores stored answers again with the current scorer.
+- **Known gaps:** the Turtle and JSON ontologies say less than the English one (no relation definitions; v2 Turtle has no closed-world rule), and with one NUTS1 region every hard spatial answer is London.
+
+Run a model: `python -m src.eval.run --model gpt-4o-mini --all --split real --versions v0 v1 v2 --n-runs 3 --temperature 0.7`. Build the page data: `python -m src.eval.aggregate --rescore results/raw/<logs>.jsonl`.
+
 ---
 
 ## 1. Research question
@@ -97,7 +109,7 @@ The same facts can be laid out in two ways, to test whether organisation matters
 - `shuffled`: one flat, randomised list of sentences.
 - `grouped`: facts organised along the ontology's structure, the region hierarchy first, then places grouped by municipality with their type.
 
-The content and number of facts are identical in both layouts. Layout is applied at render time, to v0, v1 and v2 alike. `render.py` is not built yet, so this dial is specified but not generated.
+The content and number of facts are identical in both layouts. Layout is applied at render time, to v0, v1 and v2 alike. The layout dial is specified but not built.
 
 ### 3.5 Context mode (optional)
 
@@ -293,7 +305,7 @@ The expected answer is **always** computed by the reasoner on the given facts, n
 
 ## 9. Ontology rendering (`src/ontology/render.py`) (*Spec*)
 
-`render(task, version, fmt, layout, anonymised) -> str`
+Spec: `render(task, version, fmt, layout, anonymised) -> str`. Built: `render_prompt(task, version, fmt, entities)`, without the layout dial; anonymisation follows the task's `anonymised` flag.
 
 - The **ontology block** comes from `ontologies/<version>/` and is the same for every task (§3.1). v0 has no block.
 - The **facts block** is always plain English, in the given `layout`. Format does not change it.
@@ -327,7 +339,7 @@ Respond with JSON only: {"answer": <bool | string | list of names | "CANNOT_DETE
 ### 10.1 Runner (`src/eval/run.py`)
 
 - Takes a list of models, conditions, formats, task split and `n_runs` from `config.yaml`.
-- Provider-agnostic adapter interface `complete(model, prompt, temperature) -> {text, input_tokens, output_tokens, latency_ms}`. Implement Anthropic and OpenAI first; read keys from the environment.
+- Provider-agnostic adapter interface `complete(model, prompt, temperature, reasoning_effort) -> {text, input_tokens, output_tokens, reasoning_tokens, latency_ms}`. Built for OpenAI only; GPT-5 models get `reasoning_effort` instead of a temperature. Keys come from the environment or `.env`.
 - **Disk cache** keyed by a hash of (model, prompt, temperature, run_index), so re-scoring never re-calls the API.
 - Writes `results/raw/<run_id>.jsonl`: one row per (task, model, condition, format, run), with the response text and usage.
 - Temperature configurable (default 0.7, so variance across runs is measurable; also support 0).
@@ -336,9 +348,9 @@ Respond with JSON only: {"answer": <bool | string | list of names | "CANNOT_DETE
 
 - Parse JSON robustly (strip code fences). An unparseable response scores 0 and is flagged.
 - Normalise names (case, whitespace), map back to ids, then score:
-  - **bool / value / special tokens:** exact match
+  - **bool / value / special tokens:** exact match after normalising (dash style, case, spacing; any spelling of CANNOT_DETERMINE; yes/no; a one-item list)
   - **set:** precision, recall, F1, and exact match
-- Write `results/scores.parquet`.
+- Append every call to `results/raw/<run_id>.jsonl`; `src.eval.aggregate` builds `explore/data/results.json` from those logs.
 
 ### 10.3 Metrics and reports (`src/eval/report.py`)
 

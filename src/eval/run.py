@@ -14,7 +14,6 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-import pandas as pd
 
 from src.eval.prompt import load_entities, render_prompt
 from src.eval.report import baseline_rows, replace_version, write_format_summary, write_summary
@@ -147,19 +146,14 @@ def run_slice(
                             f"{task_id}  {version}  {fmt}  {mark}  in={row['input_tokens']} out={row['output_tokens']}",
                             flush=True,
                         )
-    published = replace_version(baseline_rows(), rows, replace) if replace else rows
-    frame = pd.DataFrame(published)
-    for column in ("gold", "predicted"):
-        frame[column] = frame[column].map(lambda value: json.dumps(value, ensure_ascii=False))
-    scores_name = "scores-format.parquet" if summary_path and summary_path.name != "summary.json" else "scores.parquet"
-    frame.to_parquet(ROOT / "results" / scores_name, index=False)
-    if summary_path and summary_path.name == "summary-formats.json":
-        write_format_summary(rows, summary_path)
-    else:
-        note = ""
-        if replace == "v2":
-            note = "v2 English is the v1 definitions plus the five rules."
-        write_summary(published, summary_path, note)
+    # The raw log is the record. Results for the page come from src.eval.aggregate;
+    # a per-slice summary is written only when one is asked for.
+    if summary_path:
+        published = replace_version(baseline_rows(), rows, replace) if replace else rows
+        if summary_path.name == "summary-formats.json":
+            write_format_summary(rows, summary_path)
+        else:
+            write_summary(published, summary_path)
     return run_id, rows
 
 
@@ -209,11 +203,11 @@ def main() -> None:
     parser.add_argument("--all", action="store_true", help="Every task in the chosen split.")
     parser.add_argument("--split", default="real", choices=["real", "anon"])
     parser.add_argument("--replace-version", default=None, help="Keep the other versions from the English baseline.")
-    parser.add_argument("--summary", default="explore/data/summary.json")
+    parser.add_argument("--summary", default=None, help="Optional per-slice summary file; results.json comes from src.eval.aggregate.")
     args = parser.parse_args()
     if args.all:
         args.tasks = sorted(path.stem for path in (ROOT / "tasks" / args.split).glob("*.json"))
-    summary_path = ROOT / args.summary
+    summary_path = ROOT / args.summary if args.summary else None
     calls = len(args.tasks) * len(args.versions) * len(args.format) * args.n_runs
     print(
         f"{calls} calls  model={args.model}  versions={','.join(args.versions)}  formats={','.join(args.format)}  temperature={args.temperature}",

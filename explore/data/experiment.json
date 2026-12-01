@@ -1,5 +1,5 @@
 {
-  "intro": "What was run, what looked like a result, what turned out to be a bug, and what changed. Newest step last. Attempts 1 and 2 used the first 48-task set; attempts 3–5 use the cleaned set with 3 runs per condition. The Metrics page shows attempt 5.",
+  "intro": "What was run, what looked like a result, what turned out to be a bug, and what changed, in date order, with the lessons at the end. Attempts 1 and 2 used the first 48-task set; attempts 3–5 use the cleaned set (46 tasks after one duplicate was removed) with 3 runs per condition. The Metrics page shows attempt 5.",
   "runs": [
     {
       "id": "attempt1",
@@ -101,7 +101,7 @@
     {
       "date": "2026-11-30",
       "kind": "fix",
-      "title": "Fix 3: one instruction for every version",
+      "title": "Bug 4 and Fix 3: one instruction for every version",
       "body": [
         "v0 used to say \"Do not use outside knowledge\" and gave no category tree, so a model that abstained on \"Is Amazon Locker a Mobility place?\" was following the instruction, yet it was marked wrong. Every version now gets the same instruction, so only the ontology block differs between v0, v1 and v2."
       ],
@@ -138,7 +138,7 @@
       "body": [
         "Clinic adverts (COVID test listings, slimming, homeopathy, pharmacy-run clinics, a Bulgarian-language listing), university sub-units and a hospital delivery bay are excluded by name. Clinic falls from 14 to 7 places, and convenience stores fill the gap.",
         "Category questions no longer repeat across presets: there are 12 distinct questions, 6 true and 6 false, so always answering one way scores 50%.",
-        "The cleaner sample keeps 196 of the 300 places, so the task set changed. Attempt 3 is not comparable task-by-task with attempts 1 and 2."
+        "196 of the original 300 places remain in the new sample and the rest were replaced, so the task set changed. Attempt 3 is not comparable task-by-task with attempts 1 and 2."
       ],
       "id": "cleanup"
     },
@@ -147,8 +147,8 @@
       "kind": "run",
       "title": "Attempt 3: full run, 3 runs, real and anonymised names",
       "body": [
-        "gpt-4o-mini at temperature 0.7, 48 tasks × 3 runs × 7 conditions × real and anonymised names: 2,016 calls. The Metrics page shows this run.",
-        "Real names, English, mean of 3 runs: v0 51%, v1 66%, v2 65%. Runs differ by at most three tasks, so model randomness is small. The uncertainty that matters is the small number of tasks (12 per type)."
+        "gpt-4o-mini at temperature 0.7, 48 tasks × 3 runs × 7 conditions × real and anonymised names: 2,016 calls. The Metrics page showed this run until attempt 5.",
+        "Real names, English, mean of 3 runs: v0 51%, v1 66%, v2 65%. Runs differ by at most two tasks, so model randomness is small. The uncertainty that matters is the small number of tasks (12 per type)."
       ],
       "id": "attempt3"
     },
@@ -172,7 +172,7 @@
         "Large set answers fail everywhere. Combined filter is 33% for v1/v2, all of it from the easy tasks; medium and hard are 0% in every condition, with recall falling to 8% on hard.",
         "No overconfidence: correct abstention is 92% for v0 and 100% with an ontology.",
         "Plain English beats structured formats, mainly on categories. v1 scores 66% in English, 62% in JSON and 60% in Turtle. On category questions it is 97% vs 67% and 75%: given subClassOf triples, the model often answers CANNOT_DETERMINE instead of applying them.",
-        "Anonymising names does not show memorised geography. v0 is 51% with real names and 51% with IDs. With an ontology, IDs cost 3–8 points, mostly on category questions, where a real name like \"Amazon Locker\" hints at the category. The gap is about what the names mean, not about knowing London."
+        "Anonymising names does not show memorised geography. v0 is 51% with real names and 51% with IDs. With an ontology, IDs cost 1–8 points, mostly on category questions, where a real name like \"Amazon Locker\" hints at the category. The gap is about what the names mean, not about knowing London."
       ],
       "id": "findings"
     },
@@ -182,8 +182,8 @@
       "kind": "run",
       "title": "Attempt 4: gpt-5.2, a larger reasoning model",
       "body": [
-        "gpt-5.2 with reasoning effort medium, English v0/v1/v2, real and anonymised names, 3 runs: 864 calls for $3.73. GPT-5 models take no temperature setting, so they run at their own default sampling.",
-        "Real names, English, re-scored with the corrected scorer: v0 88%, v1 74%, v2 94%, against 51%, 66% and 65% for gpt-4o-mini. Hard tasks reach 98% with v2, and correct \"can't tell\" answers are 100% in every version.",
+        "gpt-5.2 with reasoning effort medium, English v0/v1/v2, real and anonymised names, 3 runs: 864 calls for $3.73, including a 12-call cost pilot (about $0.11). GPT-5 models take no temperature setting, so they run at their own default sampling.",
+        "Real names, English, re-scored with the corrected scorer: v0 88%, v1 74%, v2 94%, against 51%, 66% and 65% for gpt-4o-mini. Hard tasks reach 100% with v2, and correct \"can't tell\" answers are 100% in every version.",
         "But v1 scored below v0, almost entirely on list-places questions (72% → 19% → 97%). That was the first sign of a problem in our own prompts, not in the model."
       ]
     },
@@ -242,7 +242,7 @@
       "title": "Attempt 5: both models on the same corrected prompts",
       "body": [
         "gpt-4o-mini (2,016 calls, temperature 0.7, English, Turtle and JSON) and gpt-5.2 (864 calls, reasoning effort medium, English) were rerun on the corrected prompts, with real and anonymised names, 3 runs each. Cost: $0.36 and $3.71. The Metrics page shows this run.",
-        "Real names, English: gpt-4o-mini 56%, 67%, 64% and gpt-5.2 97%, 99%, 100% for v0, v1, v2. No answers failed to parse."
+        "Real names, English: gpt-4o-mini 58%, 70%, 67% and gpt-5.2 97%, 99%, 100% for v0, v1, v2, over 46 tasks. (Before one duplicated question was removed in the deep check, gpt-4o-mini read 56%, 67%, 64% over 48.) No answers failed to parse."
       ]
     },
     {
@@ -252,7 +252,7 @@
       "title": "Raw answers checked",
       "body": [
         "gpt-5.2 v1 now chains: its list-places score went from 19% to 94% once the \"no rules\" sentence was gone.",
-        "gpt-5.2 got only 7 of 864 answers wrong, all on list questions. Four are a place missed from a long list. The other three are the same v0 question run three times: petrol stations left out of \"Mobility\", a category word the facts alone don't define.",
+        "gpt-5.2 got only 7 of 864 answers wrong, all on list questions. Four are the v0 \"Mobility\" lists (medium and hard, two runs each) that leave out petrol stations; without the definitions, nothing says petrol stations count as Mobility. The other three are one or two places missed from a long list.",
         "gpt-4o-mini's misses are the same as before: it gives up on long chains (CANNOT_DETERMINE), returns empty or partial lists, and picks near-miss distractors."
       ]
     },
@@ -262,9 +262,9 @@
       "kind": "finding",
       "title": "What attempt 5 shows",
       "body": [
-        "The ontology helps the small model and hardly matters to the large one. gpt-4o-mini gains 11 points from definitions; rules add nothing. gpt-5.2 is at 97–100% in every version.",
-        "What the definitions add is vocabulary. Both models need them for our own category words (\"Mobility\" includes petrol stations). Neither model gets reasoning from them: gpt-4o-mini still fails long chains and long lists with or without an ontology, and gpt-5.2 solves them without one.",
-        "No overconfidence with either model, and no sign of memorised London geography. The ontology's format matters only for gpt-4o-mini, where plain English works best; gpt-5.2 scores 98–100% in English, Turtle and JSON.",
+        "The ontology helps the small model and hardly matters to the large one. gpt-4o-mini gains 12 points from definitions (58% → 70%); rules add nothing. gpt-5.2 is at 97–100% in every version.",
+        "What the definitions add is vocabulary. gpt-4o-mini needs them for our category words (category questions 75% → 100%). gpt-5.2 answers those questions without them, but leaves petrol stations out of \"Mobility\" lists until the definitions are given. Neither model gets reasoning from them: gpt-4o-mini still fails long chains with or without an ontology, and gpt-5.2 solves them without one.",
+        "No overconfidence with either model, and no sign of memorised London geography. The ontology's format matters only for gpt-4o-mini, where plain English works best; gpt-5.2 scores 98–100% in English, Turtle and JSON, with real or anonymised names.",
         "For a strong model, this benchmark is now at its ceiling. To measure an ontology effect there, the tasks must get harder: longer chains, more distractors, and the rule-trap tasks (adjacency is not transitive, contradictions)."
       ]
     },
@@ -279,13 +279,28 @@
       ]
     },
     {
+      "id": "deepcheck",
+      "date": "2026-12-01",
+      "kind": "review",
+      "title": "Deep check: two independent reviewers, code and published text",
+      "body": [
+        "One reviewer re-derived every answer key from its task's facts, re-scored every logged answer and re-rendered every prompt; all matched. The other checked every number in the log and the Metrics notes against the data. Fixed in this pass, with no new model calls:",
+        "The page's \"see the prompt\" view showed IDs instead of real names for every fact after the first (a JavaScript map passed the list position as the anonymise flag); the models were never affected. Old result files from attempts 1 and 2 were deleted, and the runner no longer writes them. The scorer now accepts any dash, any spelling of CANNOT_DETERMINE, yes/no, and a list written as one string; re-scoring all 4,032 answers changed none.",
+        "One list question (\"Which Healthcare places are within Outer London — West and North West?\") had been generated twice at medium and hard, from two boroughs in the same region. Each copy after the first is now left out, leaving 46 tasks. gpt-4o-mini's overall scores rise by 2–3 points; gpt-5.2's don't change.",
+        "Several statements in this log and in the Metrics notes were wrong in detail and have been corrected: how gpt-5.2's misses split, attempt 4's hard-task score, the range of real-vs-ID gaps, the spread between runs, and whether gpt-5.2 needs definitions for category questions.",
+        "Left open, noted under Next: the Turtle and JSON ontologies say less than the English one, so part of the format gap for gpt-4o-mini may be content, not format; and with only one NUTS1 region, every hard \"find the region\" answer is London, which a model could guess from real names."
+      ]
+    },
+    {
       "id": "next",
       "date": "2026-12-01",
       "kind": "next",
       "title": "Next",
       "body": [
         "Harder tasks for strong models: depth beyond 4 steps through added levels, several hundred distractors, and the adjacency-trap and contradiction tasks the design already describes. These are where rules (v2) should matter.",
-        "Sweep one dial at a time (depth, distractors, order) to find where gpt-4o-mini breaks and whether the ontology moves that point."
+        "Sweep one dial at a time (depth, distractors, order) to find where gpt-4o-mini breaks and whether the ontology moves that point.",
+        "Make the Turtle and JSON ontologies say exactly what the English one says, and rerun the format comparison (about $6 for both models).",
+        "Stop the generator from producing the same question twice, and use a study area with several NUTS1 regions, so hard location answers are not all the same."
       ]
     },
     {
@@ -295,7 +310,8 @@
       "body": [
         "The answer key must be built from exactly what the model sees. Any side channel, like the level map here, creates tasks that look solvable but are not.",
         "Store the prompt with every result, and re-render it before reading the numbers. That check found the stale format run in seconds.",
-        "A score near zero in every condition, or a large gap between formats on an easy task, should be debugged before it is interpreted."
+        "A score near zero in every condition, or a large gap between formats on an easy task, should be debugged before it is interpreted.",
+        "Have someone else check the work. Two reviewers who hadn't seen my reasoning found a page bug present since the first metrics commit, a duplicated task, a content gap between formats, and several of my own sentences that the data did not support."
       ],
       "id": "lessons"
     }
@@ -499,7 +515,7 @@
         "h": 92,
         "title": "Findings · attempt 5",
         "lines": [
-          "4o-mini: definitions +11 pts;",
+          "4o-mini: definitions +12 pts;",
           "gpt-5.2: 97–100% in any version;",
           "no overconfidence, no memory"
         ],
@@ -566,11 +582,11 @@
             261
           ],
           [
-            80,
+            44,
             261
           ],
           [
-            80,
+            44,
             300
           ]
         ]
@@ -727,7 +743,7 @@
         "node": "tasks",
         "label": "D2",
         "kind": "bug",
-        "text": "Only 4 category questions, repeated across levels and mostly true",
+        "text": "Only 4 category questions, each repeated at all three difficulty levels",
         "entry": "cleanup"
       },
       {
@@ -792,6 +808,34 @@
         "kind": "bug",
         "text": "A correct answer wrapped in a list, e.g. [\"Lambeth\"], was marked wrong",
         "entry": "bug6"
+      },
+      {
+        "node": "tasks",
+        "label": "D3",
+        "kind": "bug",
+        "text": "One list question was generated twice at medium and hard; now counted once",
+        "entry": "deepcheck"
+      },
+      {
+        "node": "results",
+        "label": "B8",
+        "kind": "bug",
+        "text": "The page's prompt view showed IDs instead of names after the first fact",
+        "entry": "deepcheck"
+      },
+      {
+        "node": "prompt",
+        "label": "B9",
+        "kind": "bug",
+        "text": "Open: Turtle and JSON ontologies say less than the English one",
+        "entry": "deepcheck"
+      },
+      {
+        "node": "truth",
+        "label": "D4",
+        "kind": "bug",
+        "text": "Open: only one NUTS1 region, so every hard location answer is London",
+        "entry": "deepcheck"
       }
     ]
   }
