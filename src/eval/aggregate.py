@@ -58,12 +58,34 @@ def _per_run(rows: list[dict], n_runs: int) -> dict:
 
 
 def _cells(rows: list[dict], n_runs: int, conditions: list[tuple[str, str]], split: str) -> list[dict]:
+    """One cell per model and condition that has rows in this split."""
     out = []
-    for version, fmt in conditions:
-        chosen = [row for row in rows if row["version"] == version and row["format"] == fmt and row["split"] == split]
-        if chosen:
-            out.append({"version": version, "format": fmt, "split": split, **_per_run(chosen, n_runs)})
+    for model in dict.fromkeys(row["model"] for row in rows):
+        for version, fmt in conditions:
+            chosen = [
+                row for row in rows
+                if row["model"] == model and row["version"] == version and row["format"] == fmt and row["split"] == split
+            ]
+            if chosen:
+                out.append({"model": model, "version": version, "format": fmt, "split": split, **_per_run(chosen, n_runs)})
     return out
+
+
+def _model_info(rows: list[dict]) -> list[dict]:
+    info = []
+    for model in dict.fromkeys(row["model"] for row in rows):
+        mine = [row for row in rows if row["model"] == model]
+        info.append({
+            "name": model,
+            "temperature": mine[0].get("temperature"),
+            "reasoning_effort": mine[0].get("reasoning_effort"),
+            "n_runs": max(row["run_index"] for row in mine) + 1,
+            "calls": len(mine),
+            "tokens": sum((row.get("input_tokens") or 0) + (row.get("output_tokens") or 0) for row in mine),
+            "formats": [f for f in FORMATS if any(row["format"] == f for row in mine)],
+            "when": _when(min(row["run_id"] for row in mine)),
+        })
+    return info
 
 
 def aggregate(rows: list[dict], entities: dict) -> dict:
@@ -83,9 +105,15 @@ def aggregate(rows: list[dict], entities: dict) -> dict:
         chosen = by_task[task_id]
         first = chosen[0]
         cells = []
-        for version, _fmt in english:
-            mine = sorted((row for row in chosen if row["version"] == version), key=lambda row: row["run_index"])
+        for model, version in [(m, v) for m in dict.fromkeys(row["model"] for row in rows) for v, _fmt in english]:
+            mine = sorted(
+                (row for row in chosen if row["version"] == version and row["model"] == model),
+                key=lambda row: row["run_index"],
+            )
+            if not mine:
+                continue
             cells.append({
+                "model": model,
                 "version": version,
                 "correct": sum(int(row["exact"]) for row in mine),
                 "runs": len(mine),
@@ -103,6 +131,7 @@ def aggregate(rows: list[dict], entities: dict) -> dict:
     first = rows[0]
     run_ids = sorted({row["run_id"] for row in rows})
     return {
+        "models": _model_info(rows),
         "model": first["model"],
         "temperature": first["temperature"],
         "n_runs": n_runs,

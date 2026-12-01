@@ -627,8 +627,22 @@ ${INSTRUCTION}</div>
     const pct = (value) => `${Math.round(value * 100)}%`;
     const spread = (cell) => cell ? `${pct(cell.mean)} <span class="muted">(${pct(cell.min)}–${pct(cell.max)})</span>` : "–";
 
-    function findCell(cells, version, format, split) {
-      return (cells || []).find((cell) => cell.version === version && cell.format === format && cell.split === split);
+    function findCell(cells, version, format, split, model) {
+      return (cells || []).find((cell) => cell.version === version && cell.format === format && cell.split === split
+        && (!model || !cell.model || cell.model === model));
+    }
+
+    // gpt-4o-mini keeps the original greys; each further model gets its own hue.
+    const MODEL_COLORS = {
+      "gpt-5.2": { v0: "#bfd4ea", v1: "#1d4e89", v2: "#5b8cc4" },
+    };
+    const seriesKey = (model, version) => `${model}|${version}`;
+    function seriesColorOf(key) {
+      const [model, version] = key.includes("|") ? key.split("|") : [null, key];
+      return ((MODEL_COLORS[model] || {})[version]) || seriesColor[version] || "#1c1917";
+    }
+    function modelColor(model) {
+      return (MODEL_COLORS[model] || {}).v1 || "#1c1917";
     }
 
     async function loadMetrics() {
@@ -642,73 +656,85 @@ ${INSTRUCTION}</div>
     function renderResults(data, notes) {
       const body = document.getElementById("metrics-body");
       const chart = document.getElementById("metrics-chart");
-      body.innerHTML = `<span class="pill">Pilot</span> ${escapeText(data.model)}, ${escapeText(data.when)}. ${data.n_tasks} tasks × ${data.n_runs} runs at temperature ${data.temperature}, with real and anonymised names. ${data.calls.toLocaleString()} calls. <a href="#experiment" data-goto="experiment">How we got here</a>.`;
+      const models = data.models || [{ name: data.model, temperature: data.temperature, n_runs: data.n_runs, calls: data.calls, formats: data.formats }];
+      const modelNames = models.map((model) => model.name);
       const versions = data.versions;
       const formats = data.formats;
-      const conditions = formats.flatMap((format) => versions.map((version) => [version, format]))
-        .filter(([version, format]) => findCell(data.overall, version, format, "real"));
-      const condLabel = ([version, format]) => `${version} ${FORMAT_LABEL[format]}`;
+      const series = modelNames.flatMap((model) => versions.map((version) => seriesKey(model, version)));
+      const split = (key) => key.split("|");
+      const setting = (model) => model.reasoning_effort ? `reasoning effort ${model.reasoning_effort}` : `temperature ${model.temperature}`;
+      const formatList = (model) => (model.formats || []).map((format) => FORMAT_LABEL[format]).join(", ");
+      body.innerHTML = `<span class="pill">Pilot</span> ${data.n_tasks} tasks, ${models.map((model) => `<b style="color:${modelColor(model.name)}">${escapeText(model.name)}</b> (${model.n_runs} runs, ${escapeText(setting(model))}, ${escapeText(formatList(model))})`).join(" and ")}, with real and anonymised names. ${data.calls.toLocaleString()} calls. <a href="#experiment" data-goto="experiment">How we got here</a>.`;
+
+      const conditions = modelNames.flatMap((model) => formats.flatMap((format) => versions.map((version) => [model, version, format])))
+        .filter(([model, version, format]) => findCell(data.overall, version, format, "real", model));
+      const condLabel = ([model, version, format]) => `${model} ${version} ${FORMAT_LABEL[format]}`;
       const typeInfo = (type) => TYPES[type] || { short: type, name: type, help: "" };
       const note = (key) => notes[key] ? `<p class="takeaway"><span class="label">What this shows</span>${escapeText(notes[key])}</p>` : "";
       const step = (index, title, content) =>
         `<div class="step" id="${STEPS[index][0]}"><h3><span class="num">${index + 1}</span>${escapeText(title)}</h3>${content}</div>`;
-      const english = (cells) => Object.fromEntries(versions.map((version) => [version, findCell(cells, version, "en", "real")]));
-      const versionCells = (cells) => versions.map((version) => `<td>${spread(findCell(cells, version, "en", "real"))}</td>`).join("");
-      const versionHead = versions.map((version) => `<th>${version}</th>`).join("");
-      const n = (findCell(data.overall, versions[0], "en", "real") || {}).n;
+      const english = (cells) => Object.fromEntries(series.map((key) => [key, findCell(cells, split(key)[1], "en", "real", split(key)[0])]));
+      const seriesHead = series.map((key) => `<th style="color:${seriesColorOf(seriesKey(split(key)[0], "v1"))}">${escapeText(split(key)[0])}<br>${split(key)[1]}</th>`).join("");
+      const seriesCells = (cells) => series.map((key) => `<td>${spread(findCell(cells, split(key)[1], "en", "real", split(key)[0]))}</td>`).join("");
+      const n = (findCell(data.overall, versions[0], "en", "real", modelNames[0]) || {}).n;
       const typeOrder = Object.keys(TYPES);
       data.by_type = [...data.by_type].sort((a, b) => typeOrder.indexOf(a.type) - typeOrder.indexOf(b.type));
 
       const howTo = `<div class="howto">
-        <p><b>How to read this.</b> A task is one question plus the facts it may use. A score is the share of tasks answered exactly right, averaged over ${data.n_runs} runs; the red whisker spans the lowest and highest run. <b>v0</b> gets the facts only, <b>v1</b> adds definitions (region levels, relations, category tree), <b>v2</b> adds rules. Steps 1–3 use English prompts and real place names.</p>
+        <p><b>How to read this.</b> A task is one question plus the facts it may use. A score is the share of tasks answered exactly right, averaged over the runs; the red whisker spans the lowest and highest run. <b>v0</b> gets the facts only, <b>v1</b> adds definitions (region levels, relations, category tree), <b>v2</b> adds rules. Grey bars are <b>${escapeText(modelNames[0])}</b>${modelNames.length > 1 ? `; blue bars are <b style="color:${modelColor(modelNames[1])}">${escapeText(modelNames.slice(1).join(", "))}</b>, a larger reasoning model given the same prompts` : ""}. Steps 1–3 use English prompts and real place names.</p>
         <div class="steps">${STEPS.map(([id, title], index) => `<button type="button" class="link" data-scroll="${id}">${index + 1}. ${escapeText(title)}</button>`).join("")}</div>
       </div>`;
 
       const s1 = step(0, "Does the ontology help?",
-        rangeChart([{ label: "all tasks", cells: english(data.overall) }], versions, `All ${n} tasks, English, real names.`) + note("overall"));
+        rangeChart([{ label: "all tasks", cells: english(data.overall) }], series, `All ${n} tasks, English, real names.`) + note("overall"));
 
       const typeRows = data.by_type.map((group) => {
         const info = typeInfo(group.type);
         const example = data.tasks.find((task) => task.type === group.type);
-        return `<tr><td><b>${escapeText(info.name)}</b><div class="muted">${escapeText(info.help)}</div>${example ? `<div class="muted">e.g. “${escapeText(example.question)}”</div>` : ""}</td>${versionCells(group.cells)}</tr>`;
+        return `<tr><td><b>${escapeText(info.name)}</b><div class="muted">${escapeText(info.help)}</div>${example ? `<div class="muted">e.g. “${escapeText(example.question)}”</div>` : ""}</td>${seriesCells(group.cells)}</tr>`;
       }).join("");
-      const typeN = ((data.by_type[0] || {}).cells || [])[0];
+      const typeN = (findCell((data.by_type[0] || {}).cells, versions[0], "en", "real", modelNames[0]) || {}).n;
       const s2 = step(1, "Where does it help? By kind of question",
-        rangeChart(data.by_type.map((group) => ({ label: typeInfo(group.type).short, cells: english(group.cells) })), versions, `English, real names. Each bar is ${typeN ? typeN.n : "?"} tasks.`)
-        + `<table class="metrics types"><tr><th>Kind of question</th>${versionHead}</tr>${typeRows}</table>` + note("type"));
+        rangeChart(data.by_type.map((group) => ({ label: typeInfo(group.type).short, cells: english(group.cells) })), series, `English, real names. Each bar is ${typeN || "?"} tasks.`)
+        + `<table class="metrics types"><tr><th>Kind of question</th>${seriesHead}</tr>${typeRows}</table>` + note("type"));
 
-      const presetRows = data.by_preset.map((group) => `<tr><td><b>${group.preset}</b><div class="muted">${escapeText(PRESET_HELP[group.preset] || "")}</div></td>${versionCells(group.cells)}</tr>`).join("");
+      const presetRows = data.by_preset.map((group) => `<tr><td><b>${group.preset}</b><div class="muted">${escapeText(PRESET_HELP[group.preset] || "")}</div></td>${seriesCells(group.cells)}</tr>`).join("");
+      const presetN = (findCell((data.by_preset[0] || {}).cells, versions[0], "en", "real", modelNames[0]) || {}).n;
       const s3 = step(2, "When does it help? By difficulty",
-        rangeChart(data.by_preset.map((group) => ({ label: group.preset, cells: english(group.cells) })), versions, `English, real names. Each bar is ${(findCell((data.by_preset[0] || {}).cells, versions[0], "en", "real") || {}).n} tasks, an equal share of each kind.`)
-        + `<table class="metrics types"><tr><th>Difficulty</th>${versionHead}</tr>${presetRows}</table>` + note("difficulty"));
+        rangeChart(data.by_preset.map((group) => ({ label: group.preset, cells: english(group.cells) })), series, `English, real names. Each bar is ${presetN || "?"} tasks, an equal share of each kind.`)
+        + `<table class="metrics types"><tr><th>Difficulty</th>${seriesHead}</tr>${presetRows}</table>` + note("difficulty"));
 
       const formatGroups = formats.map((format) => ({
         label: FORMAT_LABEL[format],
-        cells: Object.fromEntries(versions.map((version) => [version, findCell(data.overall, version, format, "real")])),
+        cells: Object.fromEntries(series.map((key) => [key, findCell(data.overall, split(key)[1], format, "real", split(key)[0])])),
       }));
-      const detailHead = `<tr><th>Kind of question</th>${conditions.map((cond) => `<th>${condLabel(cond)}</th>`).join("")}</tr>`;
-      const detailRows = data.by_type.map((group) => `<tr><td>${escapeText(typeInfo(group.type).name)}</td>${conditions.map((cond) => `<td>${spread(findCell(group.cells, cond[0], cond[1], "real"))}</td>`).join("")}</tr>`).join("");
+      const englishOnly = models.filter((model) => (model.formats || []).length === 1).map((model) => model.name);
+      const detailHead = `<tr><th>Kind of question</th>${conditions.map((cond) => `<th>${escapeText(condLabel(cond))}</th>`).join("")}</tr>`;
+      const detailRows = data.by_type.map((group) => `<tr><td>${escapeText(typeInfo(group.type).name)}</td>${conditions.map((cond) => `<td>${spread(findCell(group.cells, cond[1], cond[2], "real", cond[0]))}</td>`).join("")}</tr>`).join("");
       const s4 = step(3, "Does the format of the ontology matter?",
-        `<p class="muted">The same ontology written as plain English, Turtle (RDF) or JSON. The facts are English sentences in every format. v0 has no ontology, so it appears only under English.</p>`
-        + rangeChart(formatGroups, versions, `All ${n} tasks, real names.`)
+        `<p class="muted">The same ontology written as plain English, Turtle (RDF) or JSON. The facts are English sentences in every format. v0 has no ontology, so it appears only under English.${englishOnly.length ? ` ${escapeText(englishOnly.join(", "))} was run in English only.` : ""}</p>`
+        + rangeChart(formatGroups, series, `All ${n} tasks, real names.`)
         + note("format")
         + `<details><summary>Detail: every kind of question in every format</summary><table class="metrics compare">${detailHead}${detailRows}</table></details>`);
 
       const splitHead = `<tr><th>Condition</th><th>Real names</th><th>Anonymised</th><th>Real − anon</th></tr>`;
       const splitRows = conditions.map((cond) => {
-        const real = findCell(data.overall, cond[0], cond[1], "real");
-        const anon = findCell(data.overall, cond[0], cond[1], "anon");
+        const real = findCell(data.overall, cond[1], cond[2], "real", cond[0]);
+        const anon = findCell(data.overall, cond[1], cond[2], "anon", cond[0]);
         const diff = real && anon ? Math.round((real.mean - anon.mean) * 100) : null;
-        return `<tr><td>${condLabel(cond)}</td><td>${spread(real)}</td><td>${spread(anon)}</td><td>${diff === null ? "–" : (diff > 0 ? "+" : "") + diff + " pts"}</td></tr>`;
+        return `<tr><td style="color:${modelColor(cond[0])}">${escapeText(condLabel(cond))}</td><td>${spread(real)}</td><td>${spread(anon)}</td><td>${diff === null ? "–" : (diff > 0 ? "+" : "") + diff + " pts"}</td></tr>`;
       }).join("");
       const s5 = step(4, "Is the model using what it already knows about London?",
         `<p class="muted">Every task is also asked with names replaced by IDs (F001, U001). If the model relied on its own knowledge of London, real names would score clearly higher.</p>`
         + `<table class="metrics compare">${splitHead}${splitRows}</table>` + note("names"));
 
       const typeOptions = `<option value="">All kinds of question</option>` + data.by_type.map((group) => `<option value="${group.type}">${escapeText(typeInfo(group.type).name)}</option>`).join("");
-      const taskHead = `<tr><th>Question</th><th>Gold</th>${versionHead}</tr>`;
+      const taskHead = `<tr><th>Question</th><th>Gold</th>${seriesHead}</tr>`;
       const taskRows = data.tasks.map((task) => {
-        const cells = task.cells.map((cell) => {
+        const cells = series.map((key) => {
+          const [model, version] = split(key);
+          const cell = task.cells.find((item) => item.version === version && (!item.model || item.model === model));
+          if (!cell) return "<td>–</td>";
           const miss = cell.correct < cell.runs ? "miss" : "";
           const answers = [...new Set(cell.answers)].join(" | ");
           return `<td class="${miss}" title="${escapeText(cell.answers.join("\n"))}">${cell.correct}/${cell.runs}<div class="muted">${escapeText(answers)}</div></td>`;
@@ -716,7 +742,7 @@ ${INSTRUCTION}</div>
         return `<tr data-type="${task.type}"><td><button type="button" class="link" data-task="${task.task_id}">${escapeText(task.question)}</button><div class="muted">${escapeText(typeInfo(task.type).name)} · ${task.preset}</div></td><td>${escapeText(task.gold)}</td>${cells}</tr>`;
       }).join("");
       const s6 = step(5, "Each task",
-        `<p class="muted">English, real names. How many of the ${data.n_runs} runs were right, with the distinct answers given. Click a question to see its full prompt.</p>
+        `<p class="muted">English, real names. How many runs were right, with the distinct answers given. Click a question to see its full prompt.</p>
         <div class="filters"><select id="metrics-type">${typeOptions}</select></div>
         <table class="metrics" id="metrics-tasks">${taskHead}${taskRows}</table>`);
 
@@ -742,6 +768,8 @@ ${INSTRUCTION}</div>
       const plotHeight = height - top - bottom;
       const slot = plotWidth / groups.length;
       const gap = 3;
+      const modelGap = 7;
+      const modelOf = (id) => id.includes("|") ? id.split("|")[0] : "";
       const barWidth = Math.min(22, (slot - 28) / ids.length);
       const y = (value) => top + plotHeight - value * plotHeight;
       let svg = "";
@@ -751,21 +779,27 @@ ${INSTRUCTION}</div>
       }
       groups.forEach((group, index) => {
         const present = ids.filter((id) => group.cells[id]);
-        const block = present.length * barWidth + Math.max(0, present.length - 1) * gap;
-        const origin = left + index * slot + (slot - block) / 2;
+        const switches = present.filter((id, i) => i > 0 && modelOf(id) !== modelOf(present[i - 1])).length;
+        const block = present.length * barWidth + Math.max(0, present.length - 1) * gap + switches * modelGap;
+        let x = left + index * slot + (slot - block) / 2;
         present.forEach((id, seriesIndex) => {
+          if (seriesIndex > 0) x += gap + (modelOf(id) !== modelOf(present[seriesIndex - 1]) ? modelGap : 0);
           const cell = group.cells[id];
-          const x = origin + seriesIndex * (barWidth + gap);
           const mid = x + barWidth / 2;
-          svg += `<rect x="${x.toFixed(1)}" y="${y(cell.mean).toFixed(1)}" width="${barWidth.toFixed(1)}" height="${(cell.mean * plotHeight).toFixed(1)}" fill="${seriesColor[id] || "#1c1917"}"><title>${id} ${group.label}: mean ${pct(cell.mean)}, runs ${pct(cell.min)}–${pct(cell.max)}</title></rect>`;
+          const name = id.replace("|", " ");
+          svg += `<rect x="${x.toFixed(1)}" y="${y(cell.mean).toFixed(1)}" width="${barWidth.toFixed(1)}" height="${(cell.mean * plotHeight).toFixed(1)}" fill="${seriesColorOf(id)}"><title>${escapeText(name)} · ${escapeText(group.label)}: mean ${pct(cell.mean)}, runs ${pct(cell.min)}–${pct(cell.max)}</title></rect>`;
           if (cell.max > cell.min) {
             svg += `<line x1="${mid.toFixed(1)}" x2="${mid.toFixed(1)}" y1="${y(cell.min).toFixed(1)}" y2="${y(cell.max).toFixed(1)}" stroke="#9f2d2d" stroke-width="1.5"/>`;
           }
-          svg += `<text x="${mid.toFixed(1)}" y="${Math.max(12, y(cell.max) - 4).toFixed(1)}" text-anchor="middle" fill="#57534e" font-size="10">${Math.round(cell.mean * 100)}</text>`;
+          svg += `<text x="${mid.toFixed(1)}" y="${Math.max(12, y(cell.max) - 4).toFixed(1)}" text-anchor="middle" fill="#57534e" font-size="${ids.length > 4 ? 9 : 10}">${Math.round(cell.mean * 100)}</text>`;
+          x += barWidth;
         });
         svg += `<text x="${(left + index * slot + slot / 2).toFixed(1)}" y="${height - 14}" text-anchor="middle" fill="#1c1917" font-size="12">${escapeText(group.label)}</text>`;
       });
-      const legend = `<div class="legend">${ids.map((id) => `<span><i style="background:${seriesColor[id] || "#1c1917"}"></i>${id}</span>`).join("")}<span><i style="background:#9f2d2d;width:2px"></i>run range</span></div>`;
+      const byModel = {};
+      for (const id of ids) (byModel[modelOf(id)] ||= []).push(id);
+      const legend = `<div class="legend">${Object.entries(byModel).map(([model, keys]) =>
+        `<span>${model ? `<b style="color:${modelColor(model)}">${escapeText(model)}</b>&nbsp;` : ""}${keys.map((id) => `<i style="background:${seriesColorOf(id)}"></i>${escapeText(id.split("|").pop())}`).join(" ")}</span>`).join("")}<span><i style="background:#9f2d2d;width:2px"></i>run range</span></div>`;
       return `${legend}<p class="muted">${escapeText(caption)}</p><div class="chart"><svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeText(caption)}">${svg}</svg></div>`;
     }
 

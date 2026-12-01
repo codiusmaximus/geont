@@ -89,3 +89,46 @@ def test_facts_stay_sentences_and_spo_is_the_ontology():
     assert "TransitiveProperty" not in v1
     assert '"s": "within"' in v2 and "TransitiveProperty" in v2
     assert "owl:TransitiveProperty" in render_prompt(task, "v2", "ttl", entities).split("Facts:", 1)[0]
+
+
+def test_gpt5_payload_has_reasoning_effort_and_no_temperature(monkeypatch):
+    import io
+
+    from src.eval import run
+
+    sent = []
+
+    class _Response(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    def fake_urlopen(request, timeout):
+        sent.append(json.loads(request.data))
+        body = {"choices": [{"message": {"content": "{}"}}], "usage": {"prompt_tokens": 1, "completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 1}}}
+        return _Response(json.dumps(body).encode())
+
+    monkeypatch.setattr(run, "_api_key", lambda: "test")
+    monkeypatch.setattr(run.urllib.request, "urlopen", fake_urlopen)
+    result = run.complete("gpt-5.2", "hi", 0.7, "medium")
+    assert "temperature" not in sent[-1] and sent[-1]["reasoning_effort"] == "medium"
+    assert result["reasoning_tokens"] == 1
+    run.complete("gpt-4o-mini", "hi", 0.7, "medium")
+    assert sent[-1]["temperature"] == 0.7 and "reasoning_effort" not in sent[-1]
+
+
+def test_aggregate_keeps_models_apart():
+    from src.eval.aggregate import aggregate
+
+    def row(model, exact, run_index=0):
+        return {"run_id": "20261201T000000Z-x", "task_id": "t1", "type": "spatial_inference", "preset": "easy",
+                "split": "real", "version": "v1", "format": "en", "model": model, "temperature": None,
+                "run_index": run_index, "exact": exact, "question": "Q?", "gold": "UKI", "predicted": "UKI"}
+
+    result = aggregate([row("gpt-4o-mini", 0), row("gpt-5.2", 1)], {"UKI": {"name": "London"}})
+    by_model = {cell["model"]: cell["mean"] for cell in result["overall"]}
+    assert by_model == {"gpt-4o-mini": 0.0, "gpt-5.2": 1.0}
+    assert [info["name"] for info in result["models"]] == ["gpt-4o-mini", "gpt-5.2"]
+    assert {cell["model"] for cell in result["tasks"][0]["cells"]} == {"gpt-4o-mini", "gpt-5.2"}

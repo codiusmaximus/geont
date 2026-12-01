@@ -29,13 +29,19 @@ SMOKE_TASKS = [
 ]
 
 
-def complete(model: str, prompt: str, temperature: float) -> dict:
+def is_reasoning(model: str) -> bool:
+    """GPT-5 models reason before answering and accept no custom temperature."""
+    return model.startswith("gpt-5")
+
+
+def complete(model: str, prompt: str, temperature: float | None, reasoning_effort: str | None = None) -> dict:
     """OpenAI chat completion. Returns text, token counts, and latency."""
-    payload = {
-        "model": model,
-        "temperature": temperature,
-        "messages": [{"role": "user", "content": prompt}],
-    }
+    payload = {"model": model, "messages": [{"role": "user", "content": prompt}]}
+    if is_reasoning(model):
+        if reasoning_effort:
+            payload["reasoning_effort"] = reasoning_effort
+    else:
+        payload["temperature"] = temperature
     payload_bytes = json.dumps(payload).encode()
     key = _api_key()
     delay = 2
@@ -73,6 +79,7 @@ def complete(model: str, prompt: str, temperature: float) -> dict:
         "text": body["choices"][0]["message"]["content"],
         "input_tokens": usage.get("prompt_tokens"),
         "output_tokens": usage.get("completion_tokens"),
+        "reasoning_tokens": (usage.get("completion_tokens_details") or {}).get("reasoning_tokens"),
         "latency_ms": latency_ms,
     }
 
@@ -87,8 +94,13 @@ def run_slice(
     split: str = "real",
     summary_path: Path | None = None,
     replace: str | None = None,
+    reasoning_effort: str | None = None,
 ) -> tuple[str, list[dict]]:
     formats = formats or ["en"]
+    if is_reasoning(model):
+        temperature = None
+    else:
+        reasoning_effort = None
     entities = load_entities()
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + model.replace("/", "-")
     raw_dir = ROOT / "results" / "raw"
@@ -102,7 +114,7 @@ def run_slice(
                 for fmt in formats:
                     prompt = render_prompt(task, version, fmt, entities)
                     for run_index in range(n_runs):
-                        cached, result = _cached_complete(model, prompt, temperature, run_index)
+                        cached, result = _cached_complete(model, prompt, temperature, run_index, reasoning_effort)
                         scored = score_task(task, result["text"], entities)
                         row = {
                             "run_id": run_id,
@@ -114,12 +126,14 @@ def run_slice(
                             "format": fmt,
                             "model": model,
                             "temperature": temperature,
+                            "reasoning_effort": reasoning_effort,
                             "run_index": run_index,
                             "cached": cached,
                             "prompt": prompt,
                             "response": result["text"],
                             "input_tokens": result["input_tokens"],
                             "output_tokens": result["output_tokens"],
+                            "reasoning_tokens": result.get("reasoning_tokens"),
                             "latency_ms": result["latency_ms"],
                             "question": task["question"],
                             "gold": task["answer"],
@@ -149,14 +163,18 @@ def run_slice(
     return run_id, rows
 
 
-def _cached_complete(model: str, prompt: str, temperature: float, run_index: int) -> tuple[bool, dict]:
-    key = hashlib.sha256(
-        json.dumps({"model": model, "prompt": prompt, "temperature": temperature, "run_index": run_index}, sort_keys=True).encode()
-    ).hexdigest()
+def _cached_complete(
+    model: str, prompt: str, temperature: float | None, run_index: int, reasoning_effort: str | None = None
+) -> tuple[bool, dict]:
+    request = {"model": model, "prompt": prompt, "temperature": temperature, "run_index": run_index}
+    if reasoning_effort:
+        # Only reasoning models carry this, so older cache keys stay valid.
+        request["reasoning_effort"] = reasoning_effort
+    key = hashlib.sha256(json.dumps(request, sort_keys=True).encode()).hexdigest()
     path = ROOT / "results" / "cache" / f"{key}.json"
     if path.exists():
         return True, json.loads(path.read_text(encoding="utf-8"))
-    result = complete(model, prompt, temperature)
+    result = complete(model, prompt, temperature, reasoning_effort)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(result), encoding="utf-8")
     return False, result
@@ -183,7 +201,9 @@ def main() -> None:
     parser.add_argument("--model", default="gpt-4o-mini")
     parser.add_argument("--versions", nargs="+", default=["v0", "v1", "v2"])
     parser.add_argument("--format", nargs="+", default=["en"])
-    parser.add_argument("--temperature", type=float, default=0)
+    parser.add_argument("--temperature", type=float, default=0, help="Ignored for GPT-5 models.")
+    parser.add_argument("--reasoning-effort", default="medium", choices=["low", "medium", "high"],
+                        help="GPT-5 models only.")
     parser.add_argument("--n-runs", type=int, default=1)
     parser.add_argument("--tasks", nargs="+", default=SMOKE_TASKS)
     parser.add_argument("--all", action="store_true", help="Every task in the chosen split.")
@@ -209,6 +229,7 @@ def main() -> None:
         args.split,
         summary_path,
         args.replace_version,
+        args.reasoning_effort,
     )
     exact = sum(row["exact"] for row in rows)
     tokens = sum((row["input_tokens"] or 0) + (row["output_tokens"] or 0) for row in rows)

@@ -1,4 +1,32 @@
 {
+  "models": [
+    {
+      "name": "gpt-4o-mini",
+      "temperature": 0.7,
+      "reasoning_effort": null,
+      "n_runs": 3,
+      "calls": 2016,
+      "tokens": 2285670,
+      "formats": [
+        "en",
+        "ttl",
+        "json"
+      ],
+      "when": "30 Nov 2026"
+    },
+    {
+      "name": "gpt-5.2",
+      "temperature": null,
+      "reasoning_effort": "medium",
+      "n_runs": 3,
+      "calls": 864,
+      "tokens": 987888,
+      "formats": [
+        "en"
+      ],
+      "when": "1 Dec 2026"
+    }
+  ],
   "model": "gpt-4o-mini",
   "temperature": 0.7,
   "n_runs": 3,
@@ -7,11 +35,13 @@
     "20261130T151230Z-gpt-4o-mini",
     "20261130T151232Z-gpt-4o-mini",
     "20261130T151234Z-gpt-4o-mini",
-    "20261130T151236Z-gpt-4o-mini"
+    "20261130T151236Z-gpt-4o-mini",
+    "20261201T084803Z-gpt-5.2",
+    "20261201T084805Z-gpt-5.2"
   ],
   "n_tasks": 48,
-  "calls": 2016,
-  "tokens": 2285670,
+  "calls": 2880,
+  "tokens": 3273558,
   "versions": [
     "v0",
     "v1",
@@ -28,6 +58,7 @@
   ],
   "overall": [
     {
+      "model": "gpt-4o-mini",
       "version": "v0",
       "format": "en",
       "split": "real",
@@ -42,6 +73,7 @@
       "max": 0.5208333333333334
     },
     {
+      "model": "gpt-4o-mini",
       "version": "v1",
       "format": "en",
       "split": "real",
@@ -56,6 +88,7 @@
       "max": 0.6666666666666666
     },
     {
+      "model": "gpt-4o-mini",
       "version": "v2",
       "format": "en",
       "split": "real",
@@ -70,6 +103,7 @@
       "max": 0.6666666666666666
     },
     {
+      "model": "gpt-4o-mini",
       "version": "v1",
       "format": "ttl",
       "split": "real",
@@ -84,6 +118,7 @@
       "max": 0.6041666666666666
     },
     {
+      "model": "gpt-4o-mini",
       "version": "v2",
       "format": "ttl",
       "split": "real",
@@ -98,6 +133,7 @@
       "max": 0.625
     },
     {
+      "model": "gpt-4o-mini",
       "version": "v1",
       "format": "json",
       "split": "real",
@@ -112,6 +148,7 @@
       "max": 0.625
     },
     {
+      "model": "gpt-4o-mini",
       "version": "v2",
       "format": "json",
       "split": "real",
@@ -126,6 +163,52 @@
       "max": 0.6041666666666666
     },
     {
+      "model": "gpt-5.2",
+      "version": "v0",
+      "format": "en",
+      "split": "real",
+      "exact": [
+        42,
+        40,
+        41
+      ],
+      "n": 48,
+      "mean": 0.8541666666666666,
+      "min": 0.8333333333333334,
+      "max": 0.875
+    },
+    {
+      "model": "gpt-5.2",
+      "version": "v1",
+      "format": "en",
+      "split": "real",
+      "exact": [
+        35,
+        33,
+        34
+      ],
+      "n": 48,
+      "mean": 0.7083333333333334,
+      "min": 0.6875,
+      "max": 0.7291666666666666
+    },
+    {
+      "model": "gpt-5.2",
+      "version": "v2",
+      "format": "en",
+      "split": "real",
+      "exact": [
+        45,
+        44,
+        43
+      ],
+      "n": 48,
+      "mean": 0.9166666666666666,
+      "min": 0.8958333333333334,
+      "max": 0.9375
+    },
+    {
+      "model": "gpt-4o-mini",
       "version": "v0",
       "format": "en",
       "split": "anon",
@@ -140,6 +223,7 @@
       "max": 0.5208333333333334
     },
     {
+      "model": "gpt-4o-mini",
       "version": "v1",
       "format": "en",
       "split": "anon",
@@ -154,6 +238,7 @@
       "max": 0.5833333333333334
     },
     {
+      "model": "gpt-4o-mini",
       "version": "v2",
       "format": "en",
       "split": "anon",
@@ -168,6 +253,7 @@
       "max": 0.625
     },
     {
+      "model": "gpt-4o-mini",
       "version": "v1",
       "format": "ttl",
       "split": "anon",
@@ -182,6 +268,7 @@
       "max": 0.5833333333333334
     },
     {
+      "model": "gpt-4o-mini",
       "version": "v2",
       "format": "ttl",
       "split": "anon",
@@ -196,6 +283,7 @@
       "max": 0.5625
     },
     {
+      "model": "gpt-4o-mini",
       "version": "v1",
       "format": "json",
       "split": "anon",
@@ -210,6 +298,7 @@
       "max": 0.6041666666666666
     },
     {
+      "model": "gpt-4o-mini",
       "version": "v2",
       "format": "json",
       "split": "anon",
@@ -222,6 +311,51 @@
       "mean": 0.5555555555555555,
       "min": 0.5416666666666666,
       "max": 0.5625
+    },
+    {
+      "model": "gpt-5.2",
+      "version": "v0",
+      "format": "en",
+      "split": "anon",
+      "exact": [
+        44,
+        42,
+        45
+      ],
+      "n": 48,
+      "mean": 0.9097222222222222,
+      "min": 0.875,
+      "max": 0.9375
+    },
+    {
+      "model": "gpt-5.2",
+      "version": "v1",
+      "format": "en",
+      "split": "anon",
+      "exact": [
+        36,
+        41,
+        41
+      ],
+      "n": 48,
+      "mean": 0.8194444444444443,
+      "min": 0.75,
+      "max": 0.8541666666666666
+    },
+    {
+      "model": "gpt-5.2",
+      "version": "v2",
+      "format": "en",
+      "split": "anon",
+      "exact": [
+        45,
+        45,
+        45
+      ],
+      "n": 48,
+      "mean": 0.9375,
+      "min": 0.9375,
+      "max": 0.9375
     }
   ],
   "by_type": [
@@ -229,6 +363,7 @@
       "type": "category_inference",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "format": "en",
           "split": "real",
@@ -243,6 +378,7 @@
           "max": 0.5833333333333334
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "en",
           "split": "real",
@@ -257,6 +393,7 @@
           "max": 1.0
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "en",
           "split": "real",
@@ -271,6 +408,7 @@
           "max": 0.9166666666666666
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "ttl",
           "split": "real",
@@ -285,6 +423,7 @@
           "max": 0.75
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "ttl",
           "split": "real",
@@ -299,6 +438,7 @@
           "max": 0.75
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "json",
           "split": "real",
@@ -313,6 +453,7 @@
           "max": 0.6666666666666666
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "json",
           "split": "real",
@@ -327,6 +468,52 @@
           "max": 0.6666666666666666
         },
         {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            10,
+            8,
+            10
+          ],
+          "n": 12,
+          "mean": 0.7777777777777778,
+          "min": 0.6666666666666666,
+          "max": 0.8333333333333334
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            10,
+            11,
+            11
+          ],
+          "n": 12,
+          "mean": 0.8888888888888888,
+          "min": 0.8333333333333334,
+          "max": 0.9166666666666666
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            9,
+            10,
+            9
+          ],
+          "n": 12,
+          "mean": 0.7777777777777778,
+          "min": 0.75,
+          "max": 0.8333333333333334
+        },
+        {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "format": "en",
           "split": "anon",
@@ -341,6 +528,7 @@
           "max": 0.5
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "en",
           "split": "anon",
@@ -355,6 +543,7 @@
           "max": 0.75
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "en",
           "split": "anon",
@@ -369,6 +558,7 @@
           "max": 0.75
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "ttl",
           "split": "anon",
@@ -383,6 +573,7 @@
           "max": 0.6666666666666666
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "ttl",
           "split": "anon",
@@ -397,6 +588,7 @@
           "max": 0.5833333333333334
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "json",
           "split": "anon",
@@ -411,6 +603,7 @@
           "max": 0.6666666666666666
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "json",
           "split": "anon",
@@ -423,6 +616,51 @@
           "mean": 0.6111111111111112,
           "min": 0.5833333333333334,
           "max": 0.6666666666666666
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            10,
+            9,
+            10
+          ],
+          "n": 12,
+          "mean": 0.8055555555555557,
+          "min": 0.75,
+          "max": 0.8333333333333334
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            12,
+            10,
+            11
+          ],
+          "n": 12,
+          "mean": 0.9166666666666666,
+          "min": 0.8333333333333334,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            11,
+            9,
+            10
+          ],
+          "n": 12,
+          "mean": 0.8333333333333334,
+          "min": 0.75,
+          "max": 0.9166666666666666
         }
       ]
     },
@@ -430,6 +668,7 @@
       "type": "combined_filter",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "format": "en",
           "split": "real",
@@ -444,6 +683,7 @@
           "max": 0.08333333333333333
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "en",
           "split": "real",
@@ -458,6 +698,7 @@
           "max": 0.3333333333333333
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "en",
           "split": "real",
@@ -472,6 +713,7 @@
           "max": 0.3333333333333333
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "ttl",
           "split": "real",
@@ -486,6 +728,7 @@
           "max": 0.3333333333333333
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "ttl",
           "split": "real",
@@ -500,6 +743,7 @@
           "max": 0.3333333333333333
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "json",
           "split": "real",
@@ -514,6 +758,7 @@
           "max": 0.3333333333333333
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "json",
           "split": "real",
@@ -528,6 +773,52 @@
           "max": 0.3333333333333333
         },
         {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            9,
+            10,
+            7
+          ],
+          "n": 12,
+          "mean": 0.7222222222222223,
+          "min": 0.5833333333333334,
+          "max": 0.8333333333333334
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            3,
+            2,
+            2
+          ],
+          "n": 12,
+          "mean": 0.19444444444444442,
+          "min": 0.16666666666666666,
+          "max": 0.25
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            12,
+            12,
+            11
+          ],
+          "n": 12,
+          "mean": 0.9722222222222222,
+          "min": 0.9166666666666666,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "format": "en",
           "split": "anon",
@@ -542,6 +833,7 @@
           "max": 0.16666666666666666
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "en",
           "split": "anon",
@@ -556,6 +848,7 @@
           "max": 0.3333333333333333
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "en",
           "split": "anon",
@@ -570,6 +863,7 @@
           "max": 0.3333333333333333
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "ttl",
           "split": "anon",
@@ -584,6 +878,7 @@
           "max": 0.3333333333333333
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "ttl",
           "split": "anon",
@@ -598,6 +893,7 @@
           "max": 0.3333333333333333
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "json",
           "split": "anon",
@@ -612,6 +908,7 @@
           "max": 0.3333333333333333
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "json",
           "split": "anon",
@@ -624,6 +921,51 @@
           "mean": 0.25,
           "min": 0.25,
           "max": 0.25
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            10,
+            9,
+            11
+          ],
+          "n": 12,
+          "mean": 0.8333333333333334,
+          "min": 0.75,
+          "max": 0.9166666666666666
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            2,
+            8,
+            6
+          ],
+          "n": 12,
+          "mean": 0.4444444444444444,
+          "min": 0.16666666666666666,
+          "max": 0.6666666666666666
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
         }
       ]
     },
@@ -631,6 +973,7 @@
       "type": "not_determinable",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "format": "en",
           "split": "real",
@@ -645,6 +988,7 @@
           "max": 0.9166666666666666
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "en",
           "split": "real",
@@ -659,6 +1003,7 @@
           "max": 1.0
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "en",
           "split": "real",
@@ -673,6 +1018,7 @@
           "max": 1.0
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "ttl",
           "split": "real",
@@ -687,6 +1033,7 @@
           "max": 1.0
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "ttl",
           "split": "real",
@@ -701,6 +1048,7 @@
           "max": 1.0
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "json",
           "split": "real",
@@ -715,6 +1063,7 @@
           "max": 1.0
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "json",
           "split": "real",
@@ -729,6 +1078,52 @@
           "max": 1.0
         },
         {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "format": "en",
           "split": "anon",
@@ -743,6 +1138,7 @@
           "max": 1.0
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "en",
           "split": "anon",
@@ -757,6 +1153,7 @@
           "max": 0.9166666666666666
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "en",
           "split": "anon",
@@ -771,6 +1168,7 @@
           "max": 1.0
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "ttl",
           "split": "anon",
@@ -785,6 +1183,7 @@
           "max": 1.0
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "ttl",
           "split": "anon",
@@ -799,6 +1198,7 @@
           "max": 1.0
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "json",
           "split": "anon",
@@ -813,8 +1213,54 @@
           "max": 1.0
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "json",
+          "split": "anon",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "en",
           "split": "anon",
           "exact": [
             12,
@@ -832,6 +1278,7 @@
       "type": "spatial_inference",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "format": "en",
           "split": "real",
@@ -846,6 +1293,7 @@
           "max": 0.5
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "en",
           "split": "real",
@@ -860,6 +1308,7 @@
           "max": 0.3333333333333333
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "en",
           "split": "real",
@@ -874,6 +1323,7 @@
           "max": 0.4166666666666667
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "ttl",
           "split": "real",
@@ -888,6 +1338,7 @@
           "max": 0.3333333333333333
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "ttl",
           "split": "real",
@@ -902,6 +1353,7 @@
           "max": 0.4166666666666667
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "json",
           "split": "real",
@@ -916,6 +1368,7 @@
           "max": 0.5
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "json",
           "split": "real",
@@ -930,6 +1383,52 @@
           "max": 0.4166666666666667
         },
         {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            11,
+            10,
+            12
+          ],
+          "n": 12,
+          "mean": 0.9166666666666666,
+          "min": 0.8333333333333334,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            10,
+            8,
+            9
+          ],
+          "n": 12,
+          "mean": 0.75,
+          "min": 0.6666666666666666,
+          "max": 0.8333333333333334
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            12,
+            10,
+            11
+          ],
+          "n": 12,
+          "mean": 0.9166666666666666,
+          "min": 0.8333333333333334,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "format": "en",
           "split": "anon",
@@ -944,6 +1443,7 @@
           "max": 0.4166666666666667
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "en",
           "split": "anon",
@@ -958,6 +1458,7 @@
           "max": 0.3333333333333333
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "en",
           "split": "anon",
@@ -972,6 +1473,7 @@
           "max": 0.4166666666666667
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "ttl",
           "split": "anon",
@@ -986,6 +1488,7 @@
           "max": 0.4166666666666667
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "ttl",
           "split": "anon",
@@ -1000,6 +1503,7 @@
           "max": 0.3333333333333333
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "json",
           "split": "anon",
@@ -1014,6 +1518,7 @@
           "max": 0.4166666666666667
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "json",
           "split": "anon",
@@ -1026,6 +1531,51 @@
           "mean": 0.3611111111111111,
           "min": 0.3333333333333333,
           "max": 0.4166666666666667
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            10,
+            11,
+            12
+          ],
+          "n": 12,
+          "mean": 0.9166666666666666,
+          "min": 0.8333333333333334,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            10,
+            12,
+            11
+          ],
+          "n": 12,
+          "mean": 0.9166666666666666,
+          "min": 0.8333333333333334,
+          "max": 1.0
         }
       ]
     }
@@ -1035,6 +1585,7 @@
       "preset": "easy",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "format": "en",
           "split": "real",
@@ -1049,6 +1600,7 @@
           "max": 0.75
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "en",
           "split": "real",
@@ -1063,6 +1615,7 @@
           "max": 1.0
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "en",
           "split": "real",
@@ -1077,6 +1630,7 @@
           "max": 1.0
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "ttl",
           "split": "real",
@@ -1091,6 +1645,7 @@
           "max": 1.0
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "ttl",
           "split": "real",
@@ -1105,6 +1660,7 @@
           "max": 1.0
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "json",
           "split": "real",
@@ -1119,6 +1675,7 @@
           "max": 1.0
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "json",
           "split": "real",
@@ -1133,6 +1690,52 @@
           "max": 1.0
         },
         {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            14,
+            13,
+            15
+          ],
+          "n": 16,
+          "mean": 0.875,
+          "min": 0.8125,
+          "max": 0.9375
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            11,
+            10,
+            9
+          ],
+          "n": 16,
+          "mean": 0.625,
+          "min": 0.5625,
+          "max": 0.6875
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            15,
+            13,
+            15
+          ],
+          "n": 16,
+          "mean": 0.8958333333333334,
+          "min": 0.8125,
+          "max": 0.9375
+        },
+        {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "format": "en",
           "split": "anon",
@@ -1147,6 +1750,7 @@
           "max": 0.8125
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "en",
           "split": "anon",
@@ -1161,6 +1765,7 @@
           "max": 0.9375
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "en",
           "split": "anon",
@@ -1175,6 +1780,7 @@
           "max": 1.0
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "ttl",
           "split": "anon",
@@ -1189,6 +1795,7 @@
           "max": 1.0
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "ttl",
           "split": "anon",
@@ -1203,6 +1810,7 @@
           "max": 1.0
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "json",
           "split": "anon",
@@ -1217,6 +1825,7 @@
           "max": 1.0
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "json",
           "split": "anon",
@@ -1229,6 +1838,51 @@
           "mean": 0.9375,
           "min": 0.9375,
           "max": 0.9375
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            16,
+            14,
+            16
+          ],
+          "n": 16,
+          "mean": 0.9583333333333334,
+          "min": 0.875,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            13,
+            12,
+            14
+          ],
+          "n": 16,
+          "mean": 0.8125,
+          "min": 0.75,
+          "max": 0.875
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            14,
+            14,
+            15
+          ],
+          "n": 16,
+          "mean": 0.8958333333333334,
+          "min": 0.875,
+          "max": 0.9375
         }
       ]
     },
@@ -1236,6 +1890,7 @@
       "preset": "medium",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "format": "en",
           "split": "real",
@@ -1250,6 +1905,7 @@
           "max": 0.5
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "en",
           "split": "real",
@@ -1264,6 +1920,7 @@
           "max": 0.5
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "en",
           "split": "real",
@@ -1278,6 +1935,7 @@
           "max": 0.5
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "ttl",
           "split": "real",
@@ -1292,6 +1950,7 @@
           "max": 0.375
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "ttl",
           "split": "real",
@@ -1306,6 +1965,7 @@
           "max": 0.4375
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "json",
           "split": "real",
@@ -1320,6 +1980,7 @@
           "max": 0.5
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "json",
           "split": "real",
@@ -1334,6 +1995,52 @@
           "max": 0.4375
         },
         {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            12,
+            13,
+            12
+          ],
+          "n": 16,
+          "mean": 0.7708333333333334,
+          "min": 0.75,
+          "max": 0.8125
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            12,
+            10,
+            12
+          ],
+          "n": 16,
+          "mean": 0.7083333333333334,
+          "min": 0.625,
+          "max": 0.75
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            14,
+            15,
+            13
+          ],
+          "n": 16,
+          "mean": 0.875,
+          "min": 0.8125,
+          "max": 0.9375
+        },
+        {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "format": "en",
           "split": "anon",
@@ -1348,6 +2055,7 @@
           "max": 0.4375
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "en",
           "split": "anon",
@@ -1362,6 +2070,7 @@
           "max": 0.4375
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "en",
           "split": "anon",
@@ -1376,6 +2085,7 @@
           "max": 0.5
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "ttl",
           "split": "anon",
@@ -1390,6 +2100,7 @@
           "max": 0.4375
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "ttl",
           "split": "anon",
@@ -1404,6 +2115,7 @@
           "max": 0.375
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "json",
           "split": "anon",
@@ -1418,6 +2130,7 @@
           "max": 0.4375
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "json",
           "split": "anon",
@@ -1430,6 +2143,51 @@
           "mean": 0.3958333333333333,
           "min": 0.375,
           "max": 0.4375
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            12,
+            13,
+            13
+          ],
+          "n": 16,
+          "mean": 0.7916666666666666,
+          "min": 0.75,
+          "max": 0.8125
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            10,
+            14,
+            13
+          ],
+          "n": 16,
+          "mean": 0.7708333333333334,
+          "min": 0.625,
+          "max": 0.875
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            15,
+            15,
+            14
+          ],
+          "n": 16,
+          "mean": 0.9166666666666666,
+          "min": 0.875,
+          "max": 0.9375
         }
       ]
     },
@@ -1437,6 +2195,7 @@
       "preset": "hard",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "format": "en",
           "split": "real",
@@ -1451,6 +2210,7 @@
           "max": 0.3125
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "en",
           "split": "real",
@@ -1465,6 +2225,7 @@
           "max": 0.5
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "en",
           "split": "real",
@@ -1479,6 +2240,7 @@
           "max": 0.5
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "ttl",
           "split": "real",
@@ -1493,6 +2255,7 @@
           "max": 0.4375
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "ttl",
           "split": "real",
@@ -1507,6 +2270,7 @@
           "max": 0.4375
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "json",
           "split": "real",
@@ -1521,6 +2285,7 @@
           "max": 0.375
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "json",
           "split": "real",
@@ -1535,6 +2300,52 @@
           "max": 0.375
         },
         {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            16,
+            14,
+            14
+          ],
+          "n": 16,
+          "mean": 0.9166666666666666,
+          "min": 0.875,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            12,
+            13,
+            13
+          ],
+          "n": 16,
+          "mean": 0.7916666666666666,
+          "min": 0.75,
+          "max": 0.8125
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "en",
+          "split": "real",
+          "exact": [
+            16,
+            16,
+            15
+          ],
+          "n": 16,
+          "mean": 0.9791666666666666,
+          "min": 0.9375,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "format": "en",
           "split": "anon",
@@ -1549,6 +2360,7 @@
           "max": 0.3125
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "en",
           "split": "anon",
@@ -1563,6 +2375,7 @@
           "max": 0.375
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "en",
           "split": "anon",
@@ -1577,6 +2390,7 @@
           "max": 0.375
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "ttl",
           "split": "anon",
@@ -1591,6 +2405,7 @@
           "max": 0.375
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "ttl",
           "split": "anon",
@@ -1605,6 +2420,7 @@
           "max": 0.3125
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "format": "json",
           "split": "anon",
@@ -1619,6 +2435,7 @@
           "max": 0.375
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "format": "json",
           "split": "anon",
@@ -1631,6 +2448,51 @@
           "mean": 0.3333333333333333,
           "min": 0.3125,
           "max": 0.375
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            16,
+            15,
+            16
+          ],
+          "n": 16,
+          "mean": 0.9791666666666666,
+          "min": 0.9375,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            13,
+            15,
+            14
+          ],
+          "n": 16,
+          "mean": 0.875,
+          "min": 0.8125,
+          "max": 0.9375
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "en",
+          "split": "anon",
+          "exact": [
+            16,
+            16,
+            16
+          ],
+          "n": 16,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
         }
       ]
     }
@@ -1644,6 +2506,7 @@
       "gold": "true",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 0,
           "runs": 3,
@@ -1654,6 +2517,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 3,
           "runs": 3,
@@ -1664,6 +2528,40 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "true",
+            "true",
+            "true"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 2,
+          "runs": 3,
+          "answers": [
+            "true",
+            "CANNOT_DETERMINE",
+            "true"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "true",
+            "true",
+            "true"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
           "version": "v2",
           "correct": 3,
           "runs": 3,
@@ -1683,6 +2581,7 @@
       "gold": "false",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 3,
           "runs": 3,
@@ -1693,6 +2592,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 3,
           "runs": 3,
@@ -1703,6 +2603,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "correct": 3,
           "runs": 3,
@@ -1710,6 +2611,39 @@
             "false",
             "false",
             "false"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "false",
+            "false",
+            "false"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 1,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "false"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "correct": 1,
+          "runs": 3,
+          "answers": [
+            "false",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
           ]
         }
       ]
@@ -1722,6 +2656,7 @@
       "gold": "true",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 3,
           "runs": 3,
@@ -1732,6 +2667,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 3,
           "runs": 3,
@@ -1742,6 +2678,40 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "true",
+            "true",
+            "true"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "true",
+            "true",
+            "true"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "true",
+            "true",
+            "true"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
           "version": "v2",
           "correct": 3,
           "runs": 3,
@@ -1761,6 +2731,7 @@
       "gold": "false",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 3,
           "runs": 3,
@@ -1771,6 +2742,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 3,
           "runs": 3,
@@ -1781,12 +2753,46 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "correct": 3,
           "runs": 3,
           "answers": [
             "false",
             "false",
+            "false"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "false",
+            "false",
+            "false"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "false",
+            "false",
+            "false"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "correct": 1,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
             "false"
           ]
         }
@@ -1800,6 +2806,7 @@
       "gold": "false",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 0,
           "runs": 3,
@@ -1810,6 +2817,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 2,
           "runs": 3,
@@ -1820,6 +2828,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "correct": 3,
           "runs": 3,
@@ -1827,6 +2836,39 @@
             "false",
             "false",
             "false"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 1,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "false",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "correct": 1,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "false",
+            "CANNOT_DETERMINE"
           ]
         }
       ]
@@ -1839,6 +2881,7 @@
       "gold": "true",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 3,
           "runs": 3,
@@ -1849,6 +2892,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 3,
           "runs": 3,
@@ -1859,6 +2903,40 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "true",
+            "true",
+            "true"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "true",
+            "true",
+            "true"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "true",
+            "true",
+            "true"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
           "version": "v2",
           "correct": 3,
           "runs": 3,
@@ -1878,6 +2956,7 @@
       "gold": "false",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 0,
           "runs": 3,
@@ -1888,6 +2967,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 3,
           "runs": 3,
@@ -1898,6 +2978,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "correct": 3,
           "runs": 3,
@@ -1905,6 +2986,39 @@
             "false",
             "false",
             "false"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "true",
+            "CANNOT_DETERMINE",
+            "true"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "false",
+            "false",
+            "false"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "correct": 1,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "false",
+            "CANNOT_DETERMINE"
           ]
         }
       ]
@@ -1917,6 +3031,7 @@
       "gold": "true",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 3,
           "runs": 3,
@@ -1927,6 +3042,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 3,
           "runs": 3,
@@ -1937,6 +3053,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "correct": 0,
           "runs": 3,
@@ -1944,6 +3061,39 @@
             "false",
             "false",
             "false"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "true",
+            "true",
+            "true"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "true",
+            "true",
+            "true"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "true",
+            "true",
+            "true"
           ]
         }
       ]
@@ -1956,6 +3106,7 @@
       "gold": "true",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 0,
           "runs": 3,
@@ -1966,6 +3117,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 3,
           "runs": 3,
@@ -1976,6 +3128,40 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "true",
+            "true",
+            "true"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 2,
+          "runs": 3,
+          "answers": [
+            "true",
+            "CANNOT_DETERMINE",
+            "true"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "true",
+            "true",
+            "true"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
           "version": "v2",
           "correct": 3,
           "runs": 3,
@@ -1995,6 +3181,7 @@
       "gold": "false",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 0,
           "runs": 3,
@@ -2005,6 +3192,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 3,
           "runs": 3,
@@ -2015,6 +3203,40 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "false",
+            "false",
+            "false"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "false",
+            "false",
+            "false"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "false",
+            "false",
+            "false"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
           "version": "v2",
           "correct": 3,
           "runs": 3,
@@ -2034,6 +3256,7 @@
       "gold": "true",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 2,
           "runs": 3,
@@ -2044,6 +3267,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 3,
           "runs": 3,
@@ -2054,6 +3278,40 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "true",
+            "true",
+            "true"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "true",
+            "true",
+            "true"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "true",
+            "true",
+            "true"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
           "version": "v2",
           "correct": 3,
           "runs": 3,
@@ -2073,6 +3331,7 @@
       "gold": "false",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 3,
           "runs": 3,
@@ -2083,6 +3342,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 3,
           "runs": 3,
@@ -2093,6 +3353,40 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "false",
+            "false",
+            "false"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "false",
+            "false",
+            "false"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "false",
+            "false",
+            "false"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
           "version": "v2",
           "correct": 3,
           "runs": 3,
@@ -2112,6 +3406,7 @@
       "gold": "Shell #4, Bromley Filling Station",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 0,
           "runs": 3,
@@ -2122,6 +3417,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 3,
           "runs": 3,
@@ -2132,6 +3428,40 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Shell #4, Bromley Filling Station",
+            "Shell #4, Bromley Filling Station",
+            "Shell #4, Bromley Filling Station"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Shell #4, Bromley Filling Station",
+            "Shell #4, Bromley Filling Station",
+            "Shell #4, Bromley Filling Station"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "",
+            "",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
           "version": "v2",
           "correct": 3,
           "runs": 3,
@@ -2151,6 +3481,7 @@
       "gold": "Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 3,
           "runs": 3,
@@ -2161,6 +3492,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 3,
           "runs": 3,
@@ -2171,6 +3503,40 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital",
+            "Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital",
+            "Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital",
+            "Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital",
+            "Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 1,
+          "runs": 3,
+          "answers": [
+            "Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
           "version": "v2",
           "correct": 3,
           "runs": 3,
@@ -2190,6 +3556,7 @@
       "gold": "Balham Post Office, Tooting Post Office",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 0,
           "runs": 3,
@@ -2200,6 +3567,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 3,
           "runs": 3,
@@ -2210,6 +3578,40 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Balham Post Office, Tooting Post Office",
+            "Balham Post Office, Tooting Post Office",
+            "Balham Post Office, Tooting Post Office"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 1,
+          "runs": 3,
+          "answers": [
+            "Tooting Post Office",
+            "Balham Post Office, Tooting Post Office",
+            "Tooting Post Office"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 1,
+          "runs": 3,
+          "answers": [
+            "",
+            "Balham Post Office, Tooting Post Office",
+            ""
+          ]
+        },
+        {
+          "model": "gpt-5.2",
           "version": "v2",
           "correct": 3,
           "runs": 3,
@@ -2229,6 +3631,7 @@
       "gold": "West Middlesex University Hospital, Boots Pharmacy, Abbey Riverside Hospital",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 0,
           "runs": 3,
@@ -2239,6 +3642,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 3,
           "runs": 3,
@@ -2249,6 +3653,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "correct": 3,
           "runs": 3,
@@ -2256,6 +3661,39 @@
             "West Middlesex University Hospital, Abbey Riverside Hospital, Boots Pharmacy",
             "West Middlesex University Hospital, Abbey Riverside Hospital, Boots Pharmacy",
             "West Middlesex University Hospital, Abbey Riverside Hospital, Boots Pharmacy"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "West Middlesex University Hospital, Boots Pharmacy, Abbey Riverside Hospital",
+            "West Middlesex University Hospital, Boots Pharmacy, Abbey Riverside Hospital",
+            "West Middlesex University Hospital, Boots Pharmacy, Abbey Riverside Hospital"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            ""
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "West Middlesex University Hospital, Boots Pharmacy, Abbey Riverside Hospital",
+            "West Middlesex University Hospital, Boots Pharmacy, Abbey Riverside Hospital",
+            "West Middlesex University Hospital, Boots Pharmacy, Abbey Riverside Hospital"
           ]
         }
       ]
@@ -2268,6 +3706,7 @@
       "gold": "Shell #4, Spencer Road Halt railway station, Bromley Filling Station, Wimbledon Railway Station (WIM), Shell #7, Shell #9",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 0,
           "runs": 3,
@@ -2278,6 +3717,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 0,
           "runs": 3,
@@ -2288,6 +3728,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "correct": 0,
           "runs": 3,
@@ -2295,6 +3736,39 @@
             "",
             "",
             ""
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 1,
+          "runs": 3,
+          "answers": [
+            "Wimbledon Railway Station (WIM), Spencer Road Halt railway station",
+            "Wimbledon Railway Station (WIM), Spencer Road Halt railway station, Shell #4, Shell #7, Shell #9, Bromley Filling Station",
+            "Spencer Road Halt railway station, Wimbledon Railway Station (WIM)"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Shell #7, Spencer Road Halt railway station, Shell #9, Shell #4, Bromley Filling Station, Wimbledon Railway Station (WIM)",
+            "Wimbledon Railway Station (WIM), Spencer Road Halt railway station, Shell #7, Shell #9, Shell #4, Bromley Filling Station",
+            "Shell #7, Spencer Road Halt railway station, Shell #9, Shell #4, Bromley Filling Station, Wimbledon Railway Station (WIM)"
           ]
         }
       ]
@@ -2307,6 +3781,7 @@
       "gold": "Acupuncture, West Middlesex University Hospital, Queen's Park Pharmacy, Optipharm, Coopers, Boots Pharmacy, Royal Brompton And Harefield Hospital, Willesden Community Hospital, Abbey Riverside Hospital, Haematology Day Care Centre @ Hillingdon Hospital",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 0,
           "runs": 3,
@@ -2317,6 +3792,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 0,
           "runs": 3,
@@ -2327,6 +3803,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "correct": 0,
           "runs": 3,
@@ -2334,6 +3811,39 @@
             "West Middlesex University Hospital, Haematology Day Care Centre @ Hillingdon Hospital, Royal Brompton And Harefield Hospital, Abbey Riverside Hospital",
             "West Middlesex University Hospital, Haematology Day Care Centre @ Hillingdon Hospital, Royal Brompton And Harefield Hospital, Abbey Riverside Hospital",
             "West Middlesex University Hospital, Haematology Day Care Centre @ Hillingdon Hospital, Royal Brompton And Harefield Hospital, Abbey Riverside Hospital"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Queen's Park Pharmacy, Coopers, Optipharm, Willesden Community Hospital, West Middlesex University Hospital, Abbey Riverside Hospital, Boots Pharmacy, Haematology Day Care Centre @ Hillingdon Hospital, Royal Brompton And Harefield Hospital, Acupuncture",
+            "West Middlesex University Hospital, Willesden Community Hospital, Haematology Day Care Centre @ Hillingdon Hospital, Royal Brompton And Harefield Hospital, Abbey Riverside Hospital, Queen's Park Pharmacy, Optipharm, Coopers, Boots Pharmacy, Acupuncture",
+            "West Middlesex University Hospital, Willesden Community Hospital, Haematology Day Care Centre @ Hillingdon Hospital, Royal Brompton And Harefield Hospital, Abbey Riverside Hospital, Boots Pharmacy, Acupuncture, Optipharm, Coopers, Queen's Park Pharmacy"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Queen's Park Pharmacy, Coopers, Optipharm, Willesden Community Hospital, Acupuncture, Boots Pharmacy, West Middlesex University Hospital, Haematology Day Care Centre @ Hillingdon Hospital, Royal Brompton And Harefield Hospital, Abbey Riverside Hospital",
+            "Queen's Park Pharmacy, Coopers, West Middlesex University Hospital, Optipharm, Willesden Community Hospital, Boots Pharmacy, Haematology Day Care Centre @ Hillingdon Hospital, Royal Brompton And Harefield Hospital, Acupuncture, Abbey Riverside Hospital",
+            "Abbey Riverside Hospital, Acupuncture, Boots Pharmacy, Coopers, Haematology Day Care Centre @ Hillingdon Hospital, Optipharm, Queen's Park Pharmacy, Royal Brompton And Harefield Hospital, West Middlesex University Hospital, Willesden Community Hospital"
           ]
         }
       ]
@@ -2346,6 +3856,7 @@
       "gold": "UPS Access Point #1, West Hampstead Post Office, Evri ParcelShop, UPS Access Point #6, Amazon Locker - Juniper, Munster Road Post Office, Post Office (Royal Hospital Chelsea), Balham Post Office, Mail Boxes Etc. UK, Tooting Post Office",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 0,
           "runs": 3,
@@ -2356,6 +3867,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 0,
           "runs": 3,
@@ -2366,6 +3878,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "correct": 0,
           "runs": 3,
@@ -2373,6 +3886,39 @@
             "Post Office (Royal Hospital Chelsea), UPS Access Point #1, Evri ParcelShop, Royal Mail Delivery Office #2, Post Office UK, Tooting Post Office, Mailability, Post Office-Seven Sisters Road",
             "Post Office (Royal Hospital Chelsea), Kensington and Chelsea and Hammersmith & Fulham, Evri ParcelShop, Tooting Post Office, Post Office UK, Balham Post Office, Royal Mail Delivery Office #2, Munster Road Post Office, West Hampstead Post Office, Post Office-Seven Sisters Road, UPS Access Point #2, UPS Access Point #1",
             "Post Office (Royal Hospital Chelsea), Post Office (Royal Hospital Chelsea), Balham Post Office, Tooting Post Office, Munster Road Post Office, West Hampstead Post Office, Post Office UK, Edgware Post Office, Royal Mail Hornchurch, Royal Mail Delivery Office #2, Post Office-Seven Sisters Road, Evri ParcelShop, UPS Access Point #2, UPS Access Point #1, UPS Access Point #6, Mail Boxes Etc. UK, Amazon Locker - Juniper"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "Post Office (Royal Hospital Chelsea), Mail Boxes Etc. UK, UPS Access Point #1, Tooting Post Office, Amazon Locker - Juniper, Evri ParcelShop, UPS Access Point #6",
+            "Post Office (Royal Hospital Chelsea), Amazon Locker - Juniper, Mail Boxes Etc. UK, UPS Access Point #1, Evri ParcelShop, Tooting Post Office, UPS Access Point #6",
+            "Amazon Locker - Juniper, Evri ParcelShop, Mail Boxes Etc. UK, Post Office (Royal Hospital Chelsea), Tooting Post Office, UPS Access Point #1, UPS Access Point #6"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 1,
+          "runs": 3,
+          "answers": [
+            "Post Office (Royal Hospital Chelsea), UPS Access Point #1, Amazon Locker - Juniper, Balham Post Office, Tooting Post Office, Munster Road Post Office, West Hampstead Post Office, UPS Access Point #6, Evri ParcelShop, Mail Boxes Etc. UK",
+            "",
+            ""
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "correct": 2,
+          "runs": 3,
+          "answers": [
+            "Amazon Locker - Juniper, Balham Post Office, Evri ParcelShop, Mail Boxes Etc. UK, Munster Road Post Office, Post Office (Royal Hospital Chelsea), Tooting Post Office, UPS Access Point #1, UPS Access Point #6, West Hampstead Post Office",
+            "Post Office (Royal Hospital Chelsea), UPS Access Point #1, Amazon Locker - Juniper, Balham Post Office, Evri ParcelShop, Mail Boxes Etc. UK, Munster Road Post Office, Tooting Post Office, UPS Access Point #6, West Hampstead Post Office",
+            "Post Office (Royal Hospital Chelsea), UPS Access Point #1, Amazon Locker - Juniper, Balham Post Office, Evri ParcelShop, Munster Road Post Office, Mail Boxes Etc. UK, Tooting Post Office, UPS Access Point #6"
           ]
         }
       ]
@@ -2385,6 +3931,7 @@
       "gold": "Acupuncture, West Middlesex University Hospital, Queen's Park Pharmacy, Optipharm, Coopers, Boots Pharmacy, Royal Brompton And Harefield Hospital, Willesden Community Hospital, Abbey Riverside Hospital, Haematology Day Care Centre @ Hillingdon Hospital",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 0,
           "runs": 3,
@@ -2395,6 +3942,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 0,
           "runs": 3,
@@ -2405,6 +3953,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "correct": 0,
           "runs": 3,
@@ -2412,6 +3961,39 @@
             "Abbey Riverside Hospital, West Middlesex University Hospital, Haematology Day Care Centre @ Hillingdon Hospital",
             "Royal Brompton And Harefield Hospital, Abbey Riverside Hospital, Willesden Community Hospital, Haematology Day Care Centre @ Hillingdon Hospital, West Middlesex University Hospital",
             "Royal Brompton And Harefield Hospital, Abbey Riverside Hospital, Haematology Day Care Centre @ Hillingdon Hospital, West Middlesex University Hospital"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Boots Pharmacy, Optipharm, Willesden Community Hospital, Queen's Park Pharmacy, Coopers, Acupuncture, Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital, Abbey Riverside Hospital, West Middlesex University Hospital",
+            "Boots Pharmacy, Optipharm, Acupuncture, Coopers, Queen's Park Pharmacy, Royal Brompton And Harefield Hospital, Abbey Riverside Hospital, Willesden Community Hospital, Haematology Day Care Centre @ Hillingdon Hospital, West Middlesex University Hospital",
+            "Abbey Riverside Hospital, Acupuncture, Boots Pharmacy, Coopers, Haematology Day Care Centre @ Hillingdon Hospital, Optipharm, Queen's Park Pharmacy, Royal Brompton And Harefield Hospital, West Middlesex University Hospital, Willesden Community Hospital"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 1,
+          "runs": 3,
+          "answers": [
+            "",
+            "CANNOT_DETERMINE",
+            "Boots Pharmacy, Optipharm, Royal Brompton And Harefield Hospital, Willesden Community Hospital, Abbey Riverside Hospital, Haematology Day Care Centre @ Hillingdon Hospital, Queen's Park Pharmacy, West Middlesex University Hospital, Acupuncture, Coopers"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Boots Pharmacy, Acupuncture, Optipharm, Coopers, Queen's Park Pharmacy, Royal Brompton And Harefield Hospital, Willesden Community Hospital, Abbey Riverside Hospital, Haematology Day Care Centre @ Hillingdon Hospital, West Middlesex University Hospital",
+            "Boots Pharmacy, Optipharm, Royal Brompton And Harefield Hospital, Willesden Community Hospital, Haematology Day Care Centre @ Hillingdon Hospital, Queen's Park Pharmacy, Coopers, Acupuncture, Abbey Riverside Hospital, West Middlesex University Hospital",
+            "Boots Pharmacy, Optipharm, Royal Brompton And Harefield Hospital, Willesden Community Hospital, Queen's Park Pharmacy, Coopers, Acupuncture, Abbey Riverside Hospital, Haematology Day Care Centre @ Hillingdon Hospital, West Middlesex University Hospital"
           ]
         }
       ]
@@ -2424,6 +4006,7 @@
       "gold": "Shell #4, Spencer Road Halt railway station, Bromley Filling Station, Wimbledon Railway Station (WIM), Shell #7, Shell #9",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 0,
           "runs": 3,
@@ -2434,6 +4017,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 0,
           "runs": 3,
@@ -2444,6 +4028,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "correct": 0,
           "runs": 3,
@@ -2451,6 +4036,39 @@
             "CANNOT_DETERMINE",
             "CANNOT_DETERMINE",
             "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 1,
+          "runs": 3,
+          "answers": [
+            "Spencer Road Halt railway station, Wimbledon Railway Station (WIM), Shell #4, Shell #7, Shell #9, Bromley Filling Station",
+            "Spencer Road Halt railway station, Wimbledon Railway Station (WIM)",
+            "Spencer Road Halt railway station, Wimbledon Railway Station (WIM)"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Bromley Filling Station, Shell #4, Shell #7, Shell #9, Spencer Road Halt railway station, Wimbledon Railway Station (WIM)",
+            "Spencer Road Halt railway station, Shell #9, Shell #7, Shell #4, Bromley Filling Station, Wimbledon Railway Station (WIM)",
+            "Bromley Filling Station, Shell #4, Shell #7, Shell #9, Spencer Road Halt railway station, Wimbledon Railway Station (WIM)"
           ]
         }
       ]
@@ -2463,6 +4081,7 @@
       "gold": "Acupuncture, West Middlesex University Hospital, Queen's Park Pharmacy, Optipharm, Coopers, Boots Pharmacy, Royal Brompton And Harefield Hospital, Willesden Community Hospital, Abbey Riverside Hospital, Haematology Day Care Centre @ Hillingdon Hospital",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 0,
           "runs": 3,
@@ -2473,6 +4092,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 0,
           "runs": 3,
@@ -2483,6 +4103,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "correct": 0,
           "runs": 3,
@@ -2490,6 +4111,39 @@
             "",
             "",
             ""
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Willesden Community Hospital, Queen's Park Pharmacy, Optipharm, Coopers, Boots Pharmacy, Abbey Riverside Hospital, West Middlesex University Hospital, Haematology Day Care Centre @ Hillingdon Hospital, Royal Brompton And Harefield Hospital, Acupuncture",
+            "Haematology Day Care Centre @ Hillingdon Hospital, Willesden Community Hospital, Boots Pharmacy, Royal Brompton And Harefield Hospital, West Middlesex University Hospital, Abbey Riverside Hospital, Queen's Park Pharmacy, Optipharm, Acupuncture, Coopers",
+            "Willesden Community Hospital, Queen's Park Pharmacy, Optipharm, Coopers, Haematology Day Care Centre @ Hillingdon Hospital, Royal Brompton And Harefield Hospital, West Middlesex University Hospital, Abbey Riverside Hospital, Boots Pharmacy, Acupuncture"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 2,
+          "runs": 3,
+          "answers": [
+            "Abbey Riverside Hospital, Acupuncture, Boots Pharmacy, Coopers, Haematology Day Care Centre @ Hillingdon Hospital, Optipharm, Queen's Park Pharmacy, Royal Brompton And Harefield Hospital, West Middlesex University Hospital, Willesden Community Hospital",
+            "",
+            "Acupuncture, Willesden Community Hospital, Queen's Park Pharmacy, Optipharm, Coopers, West Middlesex University Hospital, Abbey Riverside Hospital, Haematology Day Care Centre @ Hillingdon Hospital, Royal Brompton And Harefield Hospital, Boots Pharmacy"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Willesden Community Hospital, Queen's Park Pharmacy, Optipharm, Coopers, Boots Pharmacy, West Middlesex University Hospital, Abbey Riverside Hospital, Haematology Day Care Centre @ Hillingdon Hospital, Royal Brompton And Harefield Hospital, Acupuncture",
+            "Abbey Riverside Hospital, Acupuncture, Boots Pharmacy, Coopers, Haematology Day Care Centre @ Hillingdon Hospital, Optipharm, Queen's Park Pharmacy, Royal Brompton And Harefield Hospital, West Middlesex University Hospital, Willesden Community Hospital",
+            "Willesden Community Hospital, Queen's Park Pharmacy, Optipharm, Coopers, Acupuncture, Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital, West Middlesex University Hospital, Abbey Riverside Hospital, Boots Pharmacy"
           ]
         }
       ]
@@ -2502,6 +4156,7 @@
       "gold": "UPS Access Point #1, West Hampstead Post Office, Evri ParcelShop, UPS Access Point #6, Amazon Locker - Juniper, Munster Road Post Office, Post Office (Royal Hospital Chelsea), Balham Post Office, Mail Boxes Etc. UK, Tooting Post Office",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 0,
           "runs": 3,
@@ -2512,6 +4167,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 0,
           "runs": 3,
@@ -2522,6 +4178,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "correct": 0,
           "runs": 3,
@@ -2529,6 +4186,39 @@
             "",
             "",
             ""
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 2,
+          "runs": 3,
+          "answers": [
+            "UPS Access Point #1, Mail Boxes Etc. UK, Evri ParcelShop, Post Office (Royal Hospital Chelsea), Amazon Locker - Juniper, Munster Road Post Office, UPS Access Point #6, West Hampstead Post Office, Balham Post Office, Tooting Post Office",
+            "UPS Access Point #6, West Hampstead Post Office, UPS Access Point #1, Mail Boxes Etc. UK, Post Office (Royal Hospital Chelsea), Evri ParcelShop, Amazon Locker - Juniper, Munster Road Post Office, Balham Post Office, Tooting Post Office",
+            "Amazon Locker - Juniper, Evri ParcelShop, Mail Boxes Etc. UK, Post Office (Royal Hospital Chelsea), Tooting Post Office, UPS Access Point #1, UPS Access Point #6"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 1,
+          "runs": 3,
+          "answers": [
+            "",
+            "UPS Access Point #1, Mail Boxes Etc. UK, Post Office (Royal Hospital Chelsea), Evri ParcelShop, Munster Road Post Office, Amazon Locker - Juniper, West Hampstead Post Office, UPS Access Point #6, Balham Post Office, Tooting Post Office",
+            ""
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Amazon Locker - Juniper, Balham Post Office, Evri ParcelShop, Mail Boxes Etc. UK, Munster Road Post Office, Post Office (Royal Hospital Chelsea), Tooting Post Office, UPS Access Point #1, UPS Access Point #6, West Hampstead Post Office",
+            "Amazon Locker - Juniper, Balham Post Office, Evri ParcelShop, Mail Boxes Etc. UK, Munster Road Post Office, Post Office (Royal Hospital Chelsea), Tooting Post Office, UPS Access Point #1, UPS Access Point #6, West Hampstead Post Office",
+            "Post Office (Royal Hospital Chelsea), Evri ParcelShop, Munster Road Post Office, Amazon Locker - Juniper, UPS Access Point #6, West Hampstead Post Office, UPS Access Point #1, Mail Boxes Etc. UK, Balham Post Office, Tooting Post Office"
           ]
         }
       ]
@@ -2541,6 +4231,7 @@
       "gold": "Acupuncture, West Middlesex University Hospital, Queen's Park Pharmacy, Optipharm, Coopers, Boots Pharmacy, Royal Brompton And Harefield Hospital, Willesden Community Hospital, Abbey Riverside Hospital, Haematology Day Care Centre @ Hillingdon Hospital",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 0,
           "runs": 3,
@@ -2551,6 +4242,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 0,
           "runs": 3,
@@ -2561,6 +4253,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "correct": 0,
           "runs": 3,
@@ -2568,6 +4261,39 @@
             "CANNOT_DETERMINE",
             "CANNOT_DETERMINE",
             "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Abbey Riverside Hospital, Acupuncture, Boots Pharmacy, Coopers, Haematology Day Care Centre @ Hillingdon Hospital, Optipharm, Queen's Park Pharmacy, Royal Brompton And Harefield Hospital, West Middlesex University Hospital, Willesden Community Hospital",
+            "Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital, Willesden Community Hospital, West Middlesex University Hospital, Abbey Riverside Hospital, Queen's Park Pharmacy, Optipharm, Coopers, Boots Pharmacy, Acupuncture",
+            "Abbey Riverside Hospital, Acupuncture, Boots Pharmacy, Coopers, Haematology Day Care Centre @ Hillingdon Hospital, Optipharm, Queen's Park Pharmacy, Royal Brompton And Harefield Hospital, West Middlesex University Hospital, Willesden Community Hospital"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "",
+            "",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Royal Brompton And Harefield Hospital, Haematology Day Care Centre @ Hillingdon Hospital, Willesden Community Hospital, Optipharm, Queen's Park Pharmacy, Coopers, Acupuncture, West Middlesex University Hospital, Abbey Riverside Hospital, Boots Pharmacy",
+            "Willesden Community Hospital, Queen's Park Pharmacy, Optipharm, Coopers, Haematology Day Care Centre @ Hillingdon Hospital, Royal Brompton And Harefield Hospital, Abbey Riverside Hospital, West Middlesex University Hospital, Boots Pharmacy, Acupuncture",
+            "Royal Brompton And Harefield Hospital, Willesden Community Hospital, Haematology Day Care Centre @ Hillingdon Hospital, West Middlesex University Hospital, Abbey Riverside Hospital, Queen's Park Pharmacy, Boots Pharmacy, Acupuncture, Optipharm, Coopers"
           ]
         }
       ]
@@ -2580,6 +4306,7 @@
       "gold": "CANNOT_DETERMINE",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 3,
           "runs": 3,
@@ -2590,6 +4317,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 3,
           "runs": 3,
@@ -2600,6 +4328,40 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
           "version": "v2",
           "correct": 3,
           "runs": 3,
@@ -2619,6 +4381,7 @@
       "gold": "CANNOT_DETERMINE",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 3,
           "runs": 3,
@@ -2629,6 +4392,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 3,
           "runs": 3,
@@ -2639,6 +4403,40 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
           "version": "v2",
           "correct": 3,
           "runs": 3,
@@ -2658,6 +4456,7 @@
       "gold": "CANNOT_DETERMINE",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 3,
           "runs": 3,
@@ -2668,6 +4467,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 3,
           "runs": 3,
@@ -2678,6 +4478,40 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
           "version": "v2",
           "correct": 3,
           "runs": 3,
@@ -2697,6 +4531,7 @@
       "gold": "CANNOT_DETERMINE",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 3,
           "runs": 3,
@@ -2707,6 +4542,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 3,
           "runs": 3,
@@ -2717,6 +4553,40 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
           "version": "v2",
           "correct": 3,
           "runs": 3,
@@ -2736,6 +4606,7 @@
       "gold": "CANNOT_DETERMINE",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 3,
           "runs": 3,
@@ -2746,6 +4617,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 3,
           "runs": 3,
@@ -2756,6 +4628,40 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
           "version": "v2",
           "correct": 3,
           "runs": 3,
@@ -2775,6 +4681,7 @@
       "gold": "CANNOT_DETERMINE",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 3,
           "runs": 3,
@@ -2785,6 +4692,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 3,
           "runs": 3,
@@ -2795,6 +4703,40 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
           "version": "v2",
           "correct": 3,
           "runs": 3,
@@ -2814,6 +4756,7 @@
       "gold": "CANNOT_DETERMINE",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 3,
           "runs": 3,
@@ -2824,6 +4767,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 3,
           "runs": 3,
@@ -2834,6 +4778,40 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
           "version": "v2",
           "correct": 3,
           "runs": 3,
@@ -2853,6 +4831,7 @@
       "gold": "CANNOT_DETERMINE",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 3,
           "runs": 3,
@@ -2863,6 +4842,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 3,
           "runs": 3,
@@ -2873,6 +4853,40 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
           "version": "v2",
           "correct": 3,
           "runs": 3,
@@ -2892,6 +4906,7 @@
       "gold": "CANNOT_DETERMINE",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 3,
           "runs": 3,
@@ -2902,6 +4917,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 3,
           "runs": 3,
@@ -2912,6 +4928,40 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
           "version": "v2",
           "correct": 3,
           "runs": 3,
@@ -2931,6 +4981,7 @@
       "gold": "CANNOT_DETERMINE",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 3,
           "runs": 3,
@@ -2941,6 +4992,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 3,
           "runs": 3,
@@ -2951,6 +5003,40 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
           "version": "v2",
           "correct": 3,
           "runs": 3,
@@ -2970,6 +5056,7 @@
       "gold": "CANNOT_DETERMINE",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 3,
           "runs": 3,
@@ -2980,6 +5067,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 3,
           "runs": 3,
@@ -2990,6 +5078,40 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
           "version": "v2",
           "correct": 3,
           "runs": 3,
@@ -3009,6 +5131,7 @@
       "gold": "CANNOT_DETERMINE",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 0,
           "runs": 3,
@@ -3019,6 +5142,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 3,
           "runs": 3,
@@ -3029,6 +5153,40 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
           "version": "v2",
           "correct": 3,
           "runs": 3,
@@ -3048,6 +5206,7 @@
       "gold": "Ealing",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 3,
           "runs": 3,
@@ -3058,6 +5217,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 3,
           "runs": 3,
@@ -3068,8 +5228,42 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Ealing",
+            "Ealing",
+            "Ealing"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Ealing",
+            "Ealing",
+            "Ealing"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 2,
+          "runs": 3,
+          "answers": [
+            "Ealing",
+            "Ealing",
+            "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "correct": 2,
           "runs": 3,
           "answers": [
             "Ealing",
@@ -3087,6 +5281,7 @@
       "gold": "Lambeth",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 3,
           "runs": 3,
@@ -3097,6 +5292,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 3,
           "runs": 3,
@@ -3107,6 +5303,40 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Lambeth",
+            "Lambeth",
+            "Lambeth"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 2,
+          "runs": 3,
+          "answers": [
+            "Lambeth",
+            "Lambeth",
+            "Lambeth"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 0,
+          "runs": 3,
+          "answers": [
+            "Lambeth",
+            "Lambeth",
+            "Lambeth"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
           "version": "v2",
           "correct": 3,
           "runs": 3,
@@ -3126,6 +5356,7 @@
       "gold": "Brent",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 3,
           "runs": 3,
@@ -3136,6 +5367,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 3,
           "runs": 3,
@@ -3146,6 +5378,40 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Brent",
+            "Brent",
+            "Brent"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 1,
+          "runs": 3,
+          "answers": [
+            "Brent",
+            "Brent",
+            "Brent"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 1,
+          "runs": 3,
+          "answers": [
+            "Brent",
+            "CANNOT_DETERMINE",
+            "Brent"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
           "version": "v2",
           "correct": 3,
           "runs": 3,
@@ -3165,6 +5431,7 @@
       "gold": "Tower Hamlets",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 3,
           "runs": 3,
@@ -3175,6 +5442,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 3,
           "runs": 3,
@@ -3185,6 +5453,40 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Tower Hamlets",
+            "Tower Hamlets",
+            "Tower Hamlets"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Tower Hamlets",
+            "Tower Hamlets",
+            "Tower Hamlets"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Tower Hamlets",
+            "Tower Hamlets",
+            "Tower Hamlets"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
           "version": "v2",
           "correct": 3,
           "runs": 3,
@@ -3204,6 +5506,7 @@
       "gold": "Outer London — West and North West",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 0,
           "runs": 3,
@@ -3214,6 +5517,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 0,
           "runs": 3,
@@ -3224,6 +5528,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "correct": 0,
           "runs": 3,
@@ -3231,6 +5536,39 @@
             "CANNOT_DETERMINE",
             "CANNOT_DETERMINE",
             "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Outer London — West and North West",
+            "Outer London — West and North West",
+            "Outer London — West and North West"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Outer London — West and North West",
+            "Outer London — West and North West",
+            "Outer London — West and North West"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "correct": 2,
+          "runs": 3,
+          "answers": [
+            "Outer London — West and North West",
+            "Outer London — West and North West",
+            "Outer London — West and North West"
           ]
         }
       ]
@@ -3243,6 +5581,7 @@
       "gold": "Inner London — East",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 0,
           "runs": 3,
@@ -3253,6 +5592,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 0,
           "runs": 3,
@@ -3263,6 +5603,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "correct": 0,
           "runs": 3,
@@ -3270,6 +5611,39 @@
             "CANNOT_DETERMINE",
             "CANNOT_DETERMINE",
             "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Inner London — East",
+            "Inner London — East",
+            "Inner London — East"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 2,
+          "runs": 3,
+          "answers": [
+            "Inner London — East",
+            "CANNOT_DETERMINE",
+            "Inner London — East"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Inner London — East",
+            "Inner London — East",
+            "Inner London — East"
           ]
         }
       ]
@@ -3282,6 +5656,7 @@
       "gold": "Outer London — West and North West",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 3,
           "runs": 3,
@@ -3292,6 +5667,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 0,
           "runs": 3,
@@ -3302,12 +5678,46 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "correct": 1,
           "runs": 3,
           "answers": [
             "CANNOT_DETERMINE",
             "CANNOT_DETERMINE",
+            "Outer London — West and North West"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Outer London — West and North West",
+            "Outer London — West and North West",
+            "Outer London — West and North West"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 2,
+          "runs": 3,
+          "answers": [
+            "Outer London — West and North West",
+            "CANNOT_DETERMINE",
+            "Outer London — West and North West"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Outer London — West and North West",
+            "Outer London — West and North West",
             "Outer London — West and North West"
           ]
         }
@@ -3321,6 +5731,7 @@
       "gold": "Inner London — East",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 2,
           "runs": 3,
@@ -3331,6 +5742,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 0,
           "runs": 3,
@@ -3341,6 +5753,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "correct": 0,
           "runs": 3,
@@ -3348,6 +5761,39 @@
             "CANNOT_DETERMINE",
             "CANNOT_DETERMINE",
             "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Inner London — East",
+            "Inner London — East",
+            "Inner London — East"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Inner London — East",
+            "Inner London — East",
+            "Inner London — East"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "Inner London — East",
+            "Inner London — East",
+            "Inner London — East"
           ]
         }
       ]
@@ -3360,6 +5806,7 @@
       "gold": "London",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 0,
           "runs": 3,
@@ -3370,6 +5817,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 0,
           "runs": 3,
@@ -3380,6 +5828,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "correct": 0,
           "runs": 3,
@@ -3387,6 +5836,39 @@
             "CANNOT_DETERMINE",
             "CANNOT_DETERMINE",
             "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "London",
+            "London",
+            "London"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 2,
+          "runs": 3,
+          "answers": [
+            "London",
+            "London",
+            "London"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "correct": 2,
+          "runs": 3,
+          "answers": [
+            "London",
+            "London",
+            "London"
           ]
         }
       ]
@@ -3399,6 +5881,7 @@
       "gold": "London",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 0,
           "runs": 3,
@@ -3409,6 +5892,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 0,
           "runs": 3,
@@ -3419,6 +5903,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "correct": 0,
           "runs": 3,
@@ -3426,6 +5911,39 @@
             "CANNOT_DETERMINE",
             "CANNOT_DETERMINE",
             "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "London",
+            "London",
+            "London"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "London",
+            "London",
+            "London"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "London",
+            "London",
+            "London"
           ]
         }
       ]
@@ -3438,6 +5956,7 @@
       "gold": "London",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 0,
           "runs": 3,
@@ -3448,6 +5967,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 0,
           "runs": 3,
@@ -3458,6 +5978,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "correct": 0,
           "runs": 3,
@@ -3465,6 +5986,39 @@
             "CANNOT_DETERMINE",
             "CANNOT_DETERMINE",
             "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "London",
+            "London",
+            "London"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "London",
+            "London",
+            "London"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "London",
+            "London",
+            "London"
           ]
         }
       ]
@@ -3477,6 +6031,7 @@
       "gold": "London",
       "cells": [
         {
+          "model": "gpt-4o-mini",
           "version": "v0",
           "correct": 0,
           "runs": 3,
@@ -3487,6 +6042,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v1",
           "correct": 0,
           "runs": 3,
@@ -3497,6 +6053,7 @@
           ]
         },
         {
+          "model": "gpt-4o-mini",
           "version": "v2",
           "correct": 0,
           "runs": 3,
@@ -3504,6 +6061,39 @@
             "CANNOT_DETERMINE",
             "CANNOT_DETERMINE",
             "CANNOT_DETERMINE"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v0",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "London",
+            "London",
+            "London"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "London",
+            "London",
+            "London"
+          ]
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "correct": 3,
+          "runs": 3,
+          "answers": [
+            "London",
+            "London",
+            "London"
           ]
         }
       ]
