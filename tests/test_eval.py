@@ -132,3 +132,26 @@ def test_aggregate_keeps_models_apart():
     assert by_model == {"gpt-4o-mini": 0.0, "gpt-5.2": 1.0}
     assert [info["name"] for info in result["models"]] == ["gpt-4o-mini", "gpt-5.2"]
     assert {cell["model"] for cell in result["tasks"][0]["cells"]} == {"gpt-4o-mini", "gpt-5.2"}
+
+
+def test_one_item_list_scores_like_the_value():
+    entities = _entities()
+    spatial = _task("spatial_inference__d2_x0_log__0000")
+    gold_name = entities[spatial["answer"]]["name"]
+    assert score_task(spatial, json.dumps({"answer": [gold_name]}), entities)["exact"] == 1
+    missing = _task("not_determinable__d2_x0_log__0000")
+    assert score_task(missing, json.dumps({"answer": ["CANNOT_DETERMINE"]}), entities)["exact"] == 1
+
+
+def test_every_version_gets_the_same_instruction():
+    """Only the ontology block may differ between versions."""
+    entities = _entities()
+    task = _task("category_inference__dx_x0_log__0000")
+    prompts = {version: render_prompt(task, version, "en", entities) for version in ("v0", "v1", "v2")}
+    for prompt in prompts.values():
+        assert "Each place has exactly one type" in prompt
+        assert "No inference rules" not in prompt
+    for fmt in ("ttl", "json"):
+        assert "No inference rules" not in render_prompt(task, "v1", fmt, entities)
+    instruction = lambda prompt: prompt.split("\n", 1)[1].split("\n\n", 1)[0]
+    assert instruction(prompts["v0"]) == instruction(prompts["v1"]) == instruction(prompts["v2"])

@@ -893,7 +893,7 @@ ${INSTRUCTION}</div>
     const ontologyFiles = { en: "en.md", json: "ontology.json", ttl: "ontology.ttl" };
     // Same in every version (src/ontology/render.py), so only the ontology block differs.
     const INSTRUCTION = [
-      "Use ONLY the information provided for where places are and how regions are linked. Do not use outside knowledge about specific places or regions. You may use your general understanding of what type words such as Hospital or Healthcare mean.",
+      "Use ONLY the information provided for where places are and how regions are linked. Do not use outside knowledge about specific places or regions. You may use your general understanding of what type words such as Hospital or Healthcare mean. Each place has exactly one type, and the five groups (Retail, Mobility, ParcelServices, Healthcare, Education) do not overlap.",
       'If the answer cannot be derived, answer "CANNOT_DETERMINE".',
       'If the facts contain a contradiction, answer "CONTRADICTION".',
     ].join("\n");

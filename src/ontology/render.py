@@ -38,7 +38,8 @@ def render_prompt(task: dict, version: str, fmt: str = "en", entities: dict | No
         f"You are given facts about places and regions{clause}.\n"
         "Use ONLY the information provided for where places are and how regions are linked. "
         "Do not use outside knowledge about specific places or regions. "
-        "You may use your general understanding of what type words such as Hospital or Healthcare mean.\n"
+        "You may use your general understanding of what type words such as Hospital or Healthcare mean. "
+        "Each place has exactly one type, and the five groups (Retail, Mobility, ParcelServices, Healthcare, Education) do not overlap.\n"
         'If the answer cannot be derived, answer "CANNOT_DETERMINE".\n'
         'If the facts contain a contradiction, answer "CONTRADICTION".\n'
         "\n"

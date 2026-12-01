@@ -1,5 +1,5 @@
 {
-  "intro": "What was run, what looked like a result, what turned out to be a bug, and what changed. Newest step last. Attempts 1 and 2 are exact-match counts on the first 48-task set; attempt 3 uses the cleaned task set, with 3 runs per condition.",
+  "intro": "What was run, what looked like a result, what turned out to be a bug, and what changed. Newest step last. Attempts 1 and 2 used the first 48-task set; attempts 3–5 use the cleaned set with 3 runs per condition. The Metrics page shows attempt 5.",
   "runs": [
     {
       "id": "attempt1",
@@ -177,15 +177,107 @@
       "id": "findings"
     },
     {
-      "date": "2026-11-30",
+      "id": "attempt4",
+      "date": "2026-12-01",
+      "kind": "run",
+      "title": "Attempt 4: gpt-5.2, a larger reasoning model",
+      "body": [
+        "gpt-5.2 with reasoning effort medium, English v0/v1/v2, real and anonymised names, 3 runs: 864 calls for $3.73. GPT-5 models take no temperature setting, so they run at their own default sampling.",
+        "Real names, English, re-scored with the corrected scorer: v0 88%, v1 74%, v2 94%, against 51%, 66% and 65% for gpt-4o-mini. Hard tasks reach 98% with v2, and correct \"can't tell\" answers are 100% in every version.",
+        "But v1 scored below v0, almost entirely on list-places questions (72% → 19% → 97%). That was the first sign of a problem in our own prompts, not in the model."
+      ]
+    },
+    {
+      "id": "review2",
+      "date": "2026-12-01",
+      "kind": "review",
+      "title": "A more literal model exposed three gaps in our prompts",
+      "body": [
+        "gpt-4o-mini fills gaps with common-sense assumptions: it chains locations whatever the text says, and assumes a supermarket is not a parcel service. gpt-5.2 follows the text, so wherever the prompt was underspecified it gave the strictly correct answer, which our key marked wrong."
+      ]
+    },
+    {
+      "id": "bug5",
+      "date": "2026-12-01",
+      "kind": "bug",
+      "title": "Bug 5: v1 told the model there were no rules",
+      "body": [
+        "The English v1 ontology ended with \"No inference rules are stated in this version.\" It was meant to say that v1 has definitions only. gpt-5.2 read it as an instruction not to chain within links, so for \"Which Mobility places are within Bromley?\" it answered [] (no place is directly within a NUTS3 region). The Turtle and JSON v1 files never had the sentence."
+      ],
+      "evidence": "v1 ontology (English), last line:\nNo inference rules are stated in this version.\n\nQuestion: Which Mobility places are within Bromley?\n→ []      gold: 2 places, each within a borough of Bromley"
+    },
+    {
+      "id": "bug6",
+      "date": "2026-12-01",
+      "kind": "bug",
+      "title": "Bug 6: the scorer rejected a correct answer in a list",
+      "body": [
+        "\"Which NUTS3 region is Sainsbury's Local #2 within?\" → [\"Lambeth\"] is the right region, but a list was not accepted where one value was expected. 16 gpt-5.2 answers were affected and no gpt-4o-mini answers."
+      ]
+    },
+    {
+      "id": "bug7",
+      "date": "2026-12-01",
+      "kind": "bug",
+      "title": "Bug 7: nothing said that the categories don't overlap",
+      "body": [
+        "\"Is Iceland #2 a ParcelServices place?\" has gold answer false. But no ontology or instruction says that a supermarket cannot also be a parcel service, so \"can't tell\" is the strictly correct answer. Both models gave it often, gpt-4o-mini more than expected. Half of the category questions have a false answer, so this distorted the category scores for both models."
+      ]
+    },
+    {
+      "id": "fix567",
+      "date": "2026-12-01",
+      "kind": "fix",
+      "title": "Fix: one new prompt for both models, and a lenient scorer",
+      "body": [
+        "The v1 sentence is deleted, so v1 is still definitions only but no longer forbids reasoning. The instruction shared by every version gains one sentence: \"Each place has exactly one type, and the five groups (Retail, Mobility, ParcelServices, Healthcare, Education) do not overlap.\" A test checks that v0, v1 and v2 get exactly the same instruction.",
+        "The scorer accepts a single answer wrapped in a list. Stored answers can be scored again with the current scorer (aggregate --rescore), so archived runs are marked the same way.",
+        "A prompt change must apply to both models or the comparison is unfair, so gpt-4o-mini (2,016 calls) and gpt-5.2 (864 calls) are both rerun on the new prompts."
+      ]
+    },
+    {
+      "id": "attempt5",
+      "date": "2026-12-01",
+      "kind": "run",
+      "title": "Attempt 5: both models on the same corrected prompts",
+      "body": [
+        "gpt-4o-mini (2,016 calls, temperature 0.7, English, Turtle and JSON) and gpt-5.2 (864 calls, reasoning effort medium, English) were rerun on the corrected prompts, with real and anonymised names, 3 runs each. Cost: $0.36 and $3.71. The Metrics page shows this run.",
+        "Real names, English: gpt-4o-mini 56%, 67%, 64% and gpt-5.2 97%, 99%, 100% for v0, v1, v2. No answers failed to parse."
+      ]
+    },
+    {
+      "id": "rawcheck5",
+      "date": "2026-12-01",
+      "kind": "check",
+      "title": "Raw answers checked",
+      "body": [
+        "gpt-5.2 v1 now chains: its list-places score went from 19% to 94% once the \"no rules\" sentence was gone.",
+        "gpt-5.2 got only 7 of 864 answers wrong, all on list questions. Four are a place missed from a long list. The other three are the same v0 question run three times: petrol stations left out of \"Mobility\", a category word the facts alone don't define.",
+        "gpt-4o-mini's misses are the same as before: it gives up on long chains (CANNOT_DETERMINE), returns empty or partial lists, and picks near-miss distractors."
+      ]
+    },
+    {
+      "id": "findings5",
+      "date": "2026-12-01",
+      "kind": "finding",
+      "title": "What attempt 5 shows",
+      "body": [
+        "The ontology helps the small model and hardly matters to the large one. gpt-4o-mini gains 11 points from definitions; rules add nothing. gpt-5.2 is at 97–100% in every version.",
+        "What the definitions add is vocabulary. Both models need them for our own category words (\"Mobility\" includes petrol stations). Neither model gets reasoning from them: gpt-4o-mini still fails long chains and long lists with or without an ontology, and gpt-5.2 solves them without one.",
+        "No overconfidence with either model, and no sign of memorised London geography. Plain English is the best format for gpt-4o-mini.",
+        "For a strong model, this benchmark is now at its ceiling. To measure an ontology effect there, the tasks must get harder: longer chains, more distractors, and the rule-trap tasks (adjacency is not transitive, contradictions)."
+      ]
+    },
+    {
+      "id": "next",
+      "date": "2026-12-01",
       "kind": "next",
       "title": "Next",
       "body": [
-        "A second, stronger model on English (v0/v1/v2), to see whether the give-up behaviour on long chains is a gpt-4o-mini limit.",
-        "More base tasks for spatial, combined filter and not determinable. Each has 4 distinct questions, so the task count, not run noise, limits what can be claimed.",
-        "Read the spatial failures by depth and distractor count separately. That is the one-dial-at-a-time sweep the design already describes."
-      ],
-      "id": "next"
+        "Harder tasks for strong models: depth beyond 4 steps through added levels, several hundred distractors, and the adjacency-trap and contradiction tasks the design already describes. These are where rules (v2) should matter.",
+        "Sweep one dial at a time (depth, distractors, order) to find where gpt-4o-mini breaks and whether the ontology moves that point.",
+        "Run gpt-5.2 in Turtle and JSON as well, to check whether the format finding holds for a strong model."
+      ]
     },
     {
       "date": "2026-11-30",
@@ -319,8 +411,9 @@
         "h": 92,
         "title": "Model",
         "lines": [
-          "gpt-4o-mini",
-          "3 runs at temperature 0.7"
+          "gpt-4o-mini, temperature 0.7",
+          "gpt-5.2, reasoning effort medium",
+          "3 runs each, same prompts"
         ],
         "scope": "in"
       },
@@ -371,8 +464,8 @@
         "h": 92,
         "title": "Other models & tools",
         "lines": [
-          "stronger models, SPARQL and",
-          "agent tools — next steps"
+          "more models and providers, SPARQL",
+          "and agent tools — next steps"
         ],
         "scope": "out"
       },
@@ -395,11 +488,11 @@
         "y": 450,
         "w": 225,
         "h": 92,
-        "title": "Findings · attempt 3",
+        "title": "Findings · attempt 5",
         "lines": [
-          "definitions help (51→66%), rules",
-          "add nothing; English beats",
-          "TTL/JSON; no overconfidence"
+          "4o-mini: definitions +11 pts;",
+          "gpt-5.2: 97–100% in any version;",
+          "no overconfidence, no memory"
         ],
         "scope": "in"
       }
@@ -464,11 +557,11 @@
             261
           ],
           [
-            132.5,
+            80,
             261
           ],
           [
-            132.5,
+            80,
             300
           ]
         ]
@@ -669,6 +762,27 @@
         "kind": "bug",
         "text": "Turtle/JSON scores came from out-of-date prompts (0 of 192 matched the code)",
         "entry": "bug3"
+      },
+      {
+        "node": "prompt",
+        "label": "B5",
+        "kind": "bug",
+        "text": "v1 said \"No inference rules are stated\", so a literal model refused to chain",
+        "entry": "bug5"
+      },
+      {
+        "node": "prompt",
+        "label": "B7",
+        "kind": "bug",
+        "text": "Categories were never stated to be non-overlapping, so false-category answers were really \"can't tell\"",
+        "entry": "bug7"
+      },
+      {
+        "node": "scoring",
+        "label": "B6",
+        "kind": "bug",
+        "text": "A correct answer wrapped in a list, e.g. [\"Lambeth\"], was marked wrong",
+        "entry": "bug6"
       }
     ]
   }

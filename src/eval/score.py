@@ -29,6 +29,9 @@ def score_task(task: dict, text: str, entities: dict) -> dict:
     mentioned = _mentioned(task)
     if kind == "set":
         return _score_set(gold, predicted, entities, mentioned)
+    if isinstance(predicted, list) and len(predicted) == 1:
+        # A single answer wrapped in a list, e.g. ["Lambeth"], is still that answer.
+        predicted = predicted[0]
     if kind == "bool":
         exact = int(_as_bool(predicted) is bool(gold))
         return {"parsed": True, "exact": exact, "precision": None, "recall": None, "f1": None, "predicted": predicted}

@@ -157,15 +157,35 @@ def aggregate(rows: list[dict], entities: dict) -> dict:
     }
 
 
+def rescore(rows: list[dict], entities: dict) -> int:
+    """Score every row again from its stored response with the current scorer. Returns rows changed."""
+    from src.eval.score import score_task
+
+    tasks: dict[tuple[str, str], dict] = {}
+    changed = 0
+    for row in rows:
+        key = (row["split"], row["task_id"])
+        if key not in tasks:
+            tasks[key] = json.loads((ROOT / "tasks" / key[0] / f"{key[1]}.json").read_text(encoding="utf-8"))
+        scored = score_task(tasks[key], row["response"], entities)
+        changed += int(scored["exact"] != row["exact"])
+        row.update(scored)
+    return changed
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("logs", nargs="+", type=Path)
     parser.add_argument("--out", type=Path, default=ROOT / "explore" / "data" / "results.json")
+    parser.add_argument("--rescore", action="store_true", help="Score stored responses again with the current scorer.")
     args = parser.parse_args()
     rows = load_rows(args.logs)
     for row in rows:
         row["split"] = split_of(row)
-    result = aggregate(rows, load_entities())
+    entities = load_entities()
+    if args.rescore:
+        print(f"re-scored: {rescore(rows, entities)} rows changed")
+    result = aggregate(rows, entities)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{args.out}: {result['calls']} calls, {result['n_runs']} runs, splits {result['splits']}")

@@ -21,5 +21,3 @@ Relations:
 - `adjacent_to` — two regions of the same level share a boundary.
 
 A VeterinaryClinic is an AnimalServices place. It is not a Healthcare facility.
-
-No inference rules are stated in this version.
