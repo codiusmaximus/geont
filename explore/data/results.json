@@ -19,10 +19,12 @@
       "temperature": null,
       "reasoning_effort": "medium",
       "n_runs": 3,
-      "calls": 864,
-      "tokens": 1004724,
+      "calls": 2016,
+      "tokens": 2710857,
       "formats": [
-        "en"
+        "en",
+        "ttl",
+        "json"
       ],
       "when": "1 Dec 2026"
     }
@@ -37,11 +39,13 @@
     "20261201T092346Z-gpt-4o-mini",
     "20261201T092348Z-gpt-4o-mini",
     "20261201T092350Z-gpt-5.2",
-    "20261201T092352Z-gpt-5.2"
+    "20261201T092352Z-gpt-5.2",
+    "20261201T101006Z-gpt-5.2",
+    "20261201T102157Z-gpt-5.2"
   ],
   "n_tasks": 48,
-  "calls": 2880,
-  "tokens": 3343471,
+  "calls": 4032,
+  "tokens": 5049604,
   "versions": [
     "v0",
     "v1",
@@ -208,6 +212,66 @@
       "max": 1.0
     },
     {
+      "model": "gpt-5.2",
+      "version": "v1",
+      "format": "ttl",
+      "split": "real",
+      "exact": [
+        48,
+        48,
+        48
+      ],
+      "n": 48,
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    {
+      "model": "gpt-5.2",
+      "version": "v2",
+      "format": "ttl",
+      "split": "real",
+      "exact": [
+        48,
+        48,
+        48
+      ],
+      "n": 48,
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    {
+      "model": "gpt-5.2",
+      "version": "v1",
+      "format": "json",
+      "split": "real",
+      "exact": [
+        48,
+        48,
+        48
+      ],
+      "n": 48,
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    {
+      "model": "gpt-5.2",
+      "version": "v2",
+      "format": "json",
+      "split": "real",
+      "exact": [
+        48,
+        48,
+        47
+      ],
+      "n": 48,
+      "mean": 0.9930555555555555,
+      "min": 0.9791666666666666,
+      "max": 1.0
+    },
+    {
       "model": "gpt-4o-mini",
       "version": "v0",
       "format": "en",
@@ -355,6 +419,66 @@
       "n": 48,
       "mean": 0.9930555555555555,
       "min": 0.9791666666666666,
+      "max": 1.0
+    },
+    {
+      "model": "gpt-5.2",
+      "version": "v1",
+      "format": "ttl",
+      "split": "anon",
+      "exact": [
+        48,
+        48,
+        48
+      ],
+      "n": 48,
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    {
+      "model": "gpt-5.2",
+      "version": "v2",
+      "format": "ttl",
+      "split": "anon",
+      "exact": [
+        48,
+        48,
+        48
+      ],
+      "n": 48,
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    {
+      "model": "gpt-5.2",
+      "version": "v1",
+      "format": "json",
+      "split": "anon",
+      "exact": [
+        48,
+        46,
+        48
+      ],
+      "n": 48,
+      "mean": 0.9861111111111112,
+      "min": 0.9583333333333334,
+      "max": 1.0
+    },
+    {
+      "model": "gpt-5.2",
+      "version": "v2",
+      "format": "json",
+      "split": "anon",
+      "exact": [
+        46,
+        47,
+        48
+      ],
+      "n": 48,
+      "mean": 0.9791666666666666,
+      "min": 0.9583333333333334,
       "max": 1.0
     }
   ],
@@ -513,6 +637,66 @@
           "max": 1.0
         },
         {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "ttl",
+          "split": "real",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "ttl",
+          "split": "real",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "json",
+          "split": "real",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "json",
+          "split": "real",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
           "model": "gpt-4o-mini",
           "version": "v0",
           "format": "en",
@@ -651,6 +835,66 @@
           "model": "gpt-5.2",
           "version": "v2",
           "format": "en",
+          "split": "anon",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "ttl",
+          "split": "anon",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "ttl",
+          "split": "anon",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "json",
+          "split": "anon",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "json",
           "split": "anon",
           "exact": [
             12,
@@ -818,6 +1062,66 @@
           "max": 1.0
         },
         {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "ttl",
+          "split": "real",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "ttl",
+          "split": "real",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "json",
+          "split": "real",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "json",
+          "split": "real",
+          "exact": [
+            12,
+            12,
+            11
+          ],
+          "n": 12,
+          "mean": 0.9722222222222222,
+          "min": 0.9166666666666666,
+          "max": 1.0
+        },
+        {
           "model": "gpt-4o-mini",
           "version": "v0",
           "format": "en",
@@ -965,6 +1269,66 @@
           "n": 12,
           "mean": 0.9722222222222222,
           "min": 0.9166666666666666,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "ttl",
+          "split": "anon",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "ttl",
+          "split": "anon",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "json",
+          "split": "anon",
+          "exact": [
+            12,
+            10,
+            12
+          ],
+          "n": 12,
+          "mean": 0.9444444444444445,
+          "min": 0.8333333333333334,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "json",
+          "split": "anon",
+          "exact": [
+            10,
+            11,
+            12
+          ],
+          "n": 12,
+          "mean": 0.9166666666666666,
+          "min": 0.8333333333333334,
           "max": 1.0
         }
       ]
@@ -1123,6 +1487,66 @@
           "max": 1.0
         },
         {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "ttl",
+          "split": "real",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "ttl",
+          "split": "real",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "json",
+          "split": "real",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "json",
+          "split": "real",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
           "model": "gpt-4o-mini",
           "version": "v0",
           "format": "en",
@@ -1261,6 +1685,66 @@
           "model": "gpt-5.2",
           "version": "v2",
           "format": "en",
+          "split": "anon",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "ttl",
+          "split": "anon",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "ttl",
+          "split": "anon",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "json",
+          "split": "anon",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "json",
           "split": "anon",
           "exact": [
             12,
@@ -1428,6 +1912,66 @@
           "max": 1.0
         },
         {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "ttl",
+          "split": "real",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "ttl",
+          "split": "real",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "json",
+          "split": "real",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "json",
+          "split": "real",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
           "model": "gpt-4o-mini",
           "version": "v0",
           "format": "en",
@@ -1566,6 +2110,66 @@
           "model": "gpt-5.2",
           "version": "v2",
           "format": "en",
+          "split": "anon",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "ttl",
+          "split": "anon",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "ttl",
+          "split": "anon",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "json",
+          "split": "anon",
+          "exact": [
+            12,
+            12,
+            12
+          ],
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "json",
           "split": "anon",
           "exact": [
             12,
@@ -1735,6 +2339,66 @@
           "max": 1.0
         },
         {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "ttl",
+          "split": "real",
+          "exact": [
+            16,
+            16,
+            16
+          ],
+          "n": 16,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "ttl",
+          "split": "real",
+          "exact": [
+            16,
+            16,
+            16
+          ],
+          "n": 16,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "json",
+          "split": "real",
+          "exact": [
+            16,
+            16,
+            16
+          ],
+          "n": 16,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "json",
+          "split": "real",
+          "exact": [
+            16,
+            16,
+            16
+          ],
+          "n": 16,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
           "model": "gpt-4o-mini",
           "version": "v0",
           "format": "en",
@@ -1873,6 +2537,66 @@
           "model": "gpt-5.2",
           "version": "v2",
           "format": "en",
+          "split": "anon",
+          "exact": [
+            16,
+            16,
+            16
+          ],
+          "n": 16,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "ttl",
+          "split": "anon",
+          "exact": [
+            16,
+            16,
+            16
+          ],
+          "n": 16,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "ttl",
+          "split": "anon",
+          "exact": [
+            16,
+            16,
+            16
+          ],
+          "n": 16,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "json",
+          "split": "anon",
+          "exact": [
+            16,
+            16,
+            16
+          ],
+          "n": 16,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "json",
           "split": "anon",
           "exact": [
             16,
@@ -2040,6 +2764,66 @@
           "max": 1.0
         },
         {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "ttl",
+          "split": "real",
+          "exact": [
+            16,
+            16,
+            16
+          ],
+          "n": 16,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "ttl",
+          "split": "real",
+          "exact": [
+            16,
+            16,
+            16
+          ],
+          "n": 16,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "json",
+          "split": "real",
+          "exact": [
+            16,
+            16,
+            16
+          ],
+          "n": 16,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "json",
+          "split": "real",
+          "exact": [
+            16,
+            16,
+            16
+          ],
+          "n": 16,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
           "model": "gpt-4o-mini",
           "version": "v0",
           "format": "en",
@@ -2178,6 +2962,66 @@
           "model": "gpt-5.2",
           "version": "v2",
           "format": "en",
+          "split": "anon",
+          "exact": [
+            16,
+            16,
+            16
+          ],
+          "n": 16,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "ttl",
+          "split": "anon",
+          "exact": [
+            16,
+            16,
+            16
+          ],
+          "n": 16,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "ttl",
+          "split": "anon",
+          "exact": [
+            16,
+            16,
+            16
+          ],
+          "n": 16,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "json",
+          "split": "anon",
+          "exact": [
+            16,
+            16,
+            16
+          ],
+          "n": 16,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "json",
           "split": "anon",
           "exact": [
             16,
@@ -2345,6 +3189,66 @@
           "max": 1.0
         },
         {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "ttl",
+          "split": "real",
+          "exact": [
+            16,
+            16,
+            16
+          ],
+          "n": 16,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "ttl",
+          "split": "real",
+          "exact": [
+            16,
+            16,
+            16
+          ],
+          "n": 16,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "json",
+          "split": "real",
+          "exact": [
+            16,
+            16,
+            16
+          ],
+          "n": 16,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "json",
+          "split": "real",
+          "exact": [
+            16,
+            16,
+            15
+          ],
+          "n": 16,
+          "mean": 0.9791666666666666,
+          "min": 0.9375,
+          "max": 1.0
+        },
+        {
           "model": "gpt-4o-mini",
           "version": "v0",
           "format": "en",
@@ -2492,6 +3396,66 @@
           "n": 16,
           "mean": 0.9791666666666666,
           "min": 0.9375,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "ttl",
+          "split": "anon",
+          "exact": [
+            16,
+            16,
+            16
+          ],
+          "n": 16,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "ttl",
+          "split": "anon",
+          "exact": [
+            16,
+            16,
+            16
+          ],
+          "n": 16,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v1",
+          "format": "json",
+          "split": "anon",
+          "exact": [
+            16,
+            14,
+            16
+          ],
+          "n": 16,
+          "mean": 0.9583333333333334,
+          "min": 0.875,
+          "max": 1.0
+        },
+        {
+          "model": "gpt-5.2",
+          "version": "v2",
+          "format": "json",
+          "split": "anon",
+          "exact": [
+            14,
+            15,
+            16
+          ],
+          "n": 16,
+          "mean": 0.9375,
+          "min": 0.875,
           "max": 1.0
         }
       ]

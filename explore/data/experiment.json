@@ -264,8 +264,18 @@
       "body": [
         "The ontology helps the small model and hardly matters to the large one. gpt-4o-mini gains 11 points from definitions; rules add nothing. gpt-5.2 is at 97–100% in every version.",
         "What the definitions add is vocabulary. Both models need them for our own category words (\"Mobility\" includes petrol stations). Neither model gets reasoning from them: gpt-4o-mini still fails long chains and long lists with or without an ontology, and gpt-5.2 solves them without one.",
-        "No overconfidence with either model, and no sign of memorised London geography. Plain English is the best format for gpt-4o-mini.",
+        "No overconfidence with either model, and no sign of memorised London geography. The ontology's format matters only for gpt-4o-mini, where plain English works best; gpt-5.2 scores 98–100% in English, Turtle and JSON.",
         "For a strong model, this benchmark is now at its ceiling. To measure an ontology effect there, the tasks must get harder: longer chains, more distractors, and the rule-trap tasks (adjacency is not transitive, contradictions)."
+      ]
+    },
+    {
+      "id": "formats52",
+      "date": "2026-12-01",
+      "kind": "run",
+      "title": "gpt-5.2 in Turtle and JSON",
+      "body": [
+        "To complete the format comparison, gpt-5.2 also ran v1 and v2 in Turtle and JSON, with real and anonymised names, 3 runs each: 1,152 calls for $5.90.",
+        "It scores 98–100% in every format, and 100% on category questions in Turtle and JSON as well as English. Its 6 misses are all partial lists, all in JSON. The format gap seen with gpt-4o-mini, which applies the category tree less reliably from Turtle or JSON, does not appear for the stronger model."
       ]
     },
     {
@@ -275,8 +285,7 @@
       "title": "Next",
       "body": [
         "Harder tasks for strong models: depth beyond 4 steps through added levels, several hundred distractors, and the adjacency-trap and contradiction tasks the design already describes. These are where rules (v2) should matter.",
-        "Sweep one dial at a time (depth, distractors, order) to find where gpt-4o-mini breaks and whether the ontology moves that point.",
-        "Run gpt-5.2 in Turtle and JSON as well, to check whether the format finding holds for a strong model."
+        "Sweep one dial at a time (depth, distractors, order) to find where gpt-4o-mini breaks and whether the ontology moves that point."
       ]
     },
     {
