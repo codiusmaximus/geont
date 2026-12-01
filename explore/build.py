@@ -118,7 +118,8 @@ def main() -> None:
     tasks = _task_index()
     counts = _counts()
     sha = _git("rev-parse", "--short", "HEAD") or "none"
-    dirty = bool(_git("status", "--porcelain"))
+    # The build writes explore/data itself, so its own output does not count as a change.
+    dirty = bool(_git("status", "--porcelain", "--", ".", ":!explore/data", ":!dist"))
     manifest = {
         "sha": sha,
         "dirty": dirty,
